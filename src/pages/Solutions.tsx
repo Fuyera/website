@@ -200,7 +200,7 @@ export function Canvas() {
           </div>
           <figure className="canvas-presentation">
             <img
-              src="/images/laofu-canvas-scenes.png"
+              src="/images/laofu-canvas-scenes.webp"
               alt={t("Illustrated examples of laofu canvas used over a video, slides, a PDF and a web page")}
               width="1586"
               height="992"

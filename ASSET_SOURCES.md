@@ -16,7 +16,7 @@ These images show the listed app, not a website-generated product concept. Store
 
 ## laofu canvas
 
-`public/images/laofu-canvas-scenes.png` is the approved English scene illustration from the laofu canvas 0.3.0 launch materials, reused without image editing. It illustrates supported screen-annotation scenarios; it is a marketing illustration, not a captured application session. Product behaviour is cross-checked against the current product materials and [official support page](https://laofuai.com/products/laofu-canvas/support).
+`public/images/laofu-canvas-scenes.webp` (converted from `design/source/laofu-canvas-scenes.png`) is the approved English scene illustration from the laofu canvas 0.3.0 launch materials, reused without changes to the picture. It illustrates supported screen-annotation scenarios; it is a marketing illustration, not a captured application session. Product behaviour is cross-checked against the current product materials and [official support page](https://laofuai.com/products/laofu-canvas/support).
 
 ## Professional system diagrams
 

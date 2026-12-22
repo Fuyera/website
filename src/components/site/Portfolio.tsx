@@ -202,7 +202,7 @@ export function DesktopProducts() {
           aria-label={t("Explore laofu canvas")}
         >
           <img
-            src="/images/laofu-canvas-scenes.png"
+            src="/images/laofu-canvas-scenes.webp"
             alt={t("laofu canvas illustration showing annotations over videos, slides, PDFs and web pages")}
             width="1586"
             height="992"
