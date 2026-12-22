@@ -1,7 +1,7 @@
 import { useLanguage } from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { site } from "../../content";
+import { site, storeHref } from "../../content";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -30,7 +30,7 @@ export function LinkButton({
   );
 }
 export function Header({ path }: { path: string }) {
-  const { localHref, t } = useLanguage();
+  const { locale, localHref, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -63,9 +63,10 @@ export function Header({ path }: { path: string }) {
           aria-label={t("Main navigation")}
         >
           {[
-            ["Products & Solutions", "/products"],
+            ["Store", storeHref("/", locale)],
+            ["Custom engineering", "/services"],
+            ["Projects & software", "/products"],
             ["Engineering", "/technology"],
-            ["Work with us", "/services"],
             ["About", "/company"],
           ].map(([label, href]) => (
             <a
@@ -100,7 +101,7 @@ export function Header({ path }: { path: string }) {
   );
 }
 export function Footer() {
-  const { localHref, t } = useLanguage();
+  const { locale, localHref, t } = useLanguage();
   return (
     <footer className="site-footer">
       <div className="container">
@@ -108,12 +109,13 @@ export function Footer() {
           <div>
             <a className="wordmark" href={localHref("/")}>{t("Fuyera")}<span className="brand-dot" />
             </a>
-            <p>{t("Professional systems.")}<br />{t("Everyday software.")}</p>
+            <p>{t("From a single board")}<br />{t("to a working system.")}</p>
           </div>
           <div className="footer-group">
             <span>{t("Explore")}</span>
-            <a href={localHref("/products")}>{t("Products & Solutions")}</a>
-            <a href={localHref("/services")}>{t("Work with us")}</a>
+            <a href={storeHref("/", locale)}>{t("Store")}</a>
+            <a href={localHref("/services")}>{t("Custom engineering")}</a>
+            <a href={localHref("/products")}>{t("Projects & software")}</a>
             <a href={localHref("/company")}>{t("About")}</a>
           </div>
           <div className="footer-group">

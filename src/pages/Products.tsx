@@ -17,8 +17,8 @@ export function Products() {
   return (
     <>
       <PageIntro
-        eyebrow={t("PRODUCTS & SOLUTIONS")}
-        title={t("Professional systems. Everyday software.")}
+        eyebrow={t("PROJECTS & SOFTWARE")}
+        title={t("Projects and software.")}
       >
         <p>{t("Explore what each product does, who it serves and how to get started. Availability and project requirements are shown for each product.")}</p>
       </PageIntro>

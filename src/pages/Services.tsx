@@ -14,7 +14,7 @@ export function Services() {
   return (
     <>
       <PageIntro eyebrow={t("ENGINEERING SERVICES")} title={t("Bring a real workflow.")}>
-        <p>{t("Adapt an existing product, connect it to your systems or develop a prototype. We define the work, deliverables and validation around your needs.")}</p>
+        <p>{t("Change a board, adapt an existing product, connect it to your systems or develop a prototype. We define the work, deliverables and validation around your needs.")}</p>
         <LinkButton href={localHref("/contact")}>{t("Discuss a project")}</LinkButton>
       </PageIntro>
       <section className="section section-after-intro">

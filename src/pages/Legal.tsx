@@ -10,7 +10,7 @@ export function Privacy() {
         <p>{t("This notice covers the Fuyera company website. Individual products have their own privacy information.")}</p>
       </PageIntro>
       <article className="legal-copy container">
-        <p className="legal-date">{t("Last updated: 20 September 2026")}</p>
+        <p className="legal-date">{t("Last updated: 22 December 2026")}</p>
         <h2>{t("Who operates this website")}</h2>
         <p>{t("This website is operated by Fuyera Intelligence Limited. For questions about this website or information you have sent us, contact")}{t(" ")}
           <a href={localHref(`mailto:${site.email}`)}>{t(site.email)}</a>.
@@ -27,6 +27,7 @@ export function Privacy() {
         <h2>{t("Products and external links")}</h2>
         <p>{t("Links to product websites, app stores and other providers take you to separate services. Those services have their own data practices. This notice does not describe how the Anchor app processes data. Review")}{t(" ")}
           <a href={localHref(site.anchorPrivacy)}>{t("Anchor’s product privacy information")}</a>{t(" ")}{t("and its ")}<a href={localHref(site.appStore)}>{t("App Store privacy disclosure")}</a>{t(" ")}{t("separately.")}</p>
+        <p>{t("The Fuyera store handles orders, payment and delivery details separately and has its own privacy notice.")}</p>
         <h2>{t("Changes")}</h2>
         <p>{t("This notice should reflect the website’s actual features. We will update it when the way this website handles information changes.")}</p>
       </article>
@@ -41,11 +42,12 @@ export function Terms() {
         <p>{t("Information about using this company website and where to find terms for products or projects.")}</p>
       </PageIntro>
       <article className="legal-copy container">
-        <p className="legal-date">{t("Last updated: 20 September 2026")}</p>
+        <p className="legal-date">{t("Last updated: 22 December 2026")}</p>
         <h2>{t("About the website")}</h2>
         <p>{t("This website introduces Fuyera Intelligence Limited, its products and its engineering services. Company and service descriptions are provided to help you assess a product or start a conversation.")}</p>
         <h2>{t("Products")}</h2>
         <p>{t("A product’s current features, availability, platform requirements and purchase terms are provided through its product information and distribution channel. An App Store link does not guarantee availability in every country or compatibility with every device.")}</p>
+        <p>{t("Hardware bought from the Fuyera store is covered by the terms of sale shown there.")}</p>
         <h2>{t("Engineering engagements")}</h2>
         <p>{t("Service examples describe possible areas of work. Deliverables, acceptance criteria, fees, data access, intellectual property arrangements and maintenance responsibilities are agreed separately for each engagement. Sending an enquiry does not create a project agreement.")}</p>
         <h2>{t("Website content")}</h2>

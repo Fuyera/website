@@ -114,6 +114,14 @@ test("preview and production indexing policies are internally consistent", async
   assert.equal((sitemap.match(/<loc>/g) || []).length, paths.length * 3);
   assert.doesNotMatch(sitemap, /404/);
 });
+test("the store is linked from every page, in the closest language", async () => {
+  for (const [prefix, language] of [["", ""], ["zh-hant", "/zh-hant"], ["zh-hans", "/zh-hant"]]) for (const path of paths) {
+    const html = await readFile(fileFor(prefix ? localizedPath(prefix, path) : path), "utf8");
+    assert.match(html, new RegExp(`<nav id="main-navigation"[^>]*><a href="https?://[^"/]+${language || "/"}"`), `${prefix}${path}`);
+  }
+  const home = await readFile("dist/index.html", "utf8");
+  for (const path of ["modules", "chips", "systems", "custom"]) assert.match(home, new RegExp(`href="https?://[^"/]+/${path}"`));
+});
 test("contact and support use genuine email actions without pretend submission", async () => {
   for (const path of ["/contact", "/support"]) {
     const html = await readFile(fileFor(path), "utf8");

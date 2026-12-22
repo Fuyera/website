@@ -2578,5 +2578,257 @@
   "Select the original event, then open the correction to compare its time and source.": [
     "选择原始事件，再打开更正记录，对比时间与来源。",
     "選擇原始事件，再開啟更正記錄，對比時間與來源。"
+  ],
+  "Modules & boards": [
+    "模块与开发板",
+    "模組與開發板"
+  ],
+  "ESP32 modules, development boards, displays and wireless parts.": [
+    "ESP32 模块、开发板、显示屏和无线产品。",
+    "ESP32 模組、開發板、顯示屏和無線產品。"
+  ],
+  "Small quantities welcome.": [
+    "欢迎少量订购。",
+    "歡迎少量訂購。"
+  ],
+  "Chips & BOM sourcing": [
+    "芯片与 BOM 配单",
+    "晶片與 BOM 配單"
+  ],
+  "Send your parts list and board files, and get one quote back.": [
+    "提交物料清单和电路板文件，一次拿到完整报价。",
+    "提交物料清單和電路板檔案，一次取得完整報價。"
+  ],
+  "A sourcing service for complete builds.": [
+    "为整个项目配齐物料的服务。",
+    "為整個項目配齊物料的服務。"
+  ],
+  "Industrial & AI computers": [
+    "工业与 AI 计算机",
+    "工業與 AI 電腦"
+  ],
+  "Computers for machine control, edge vision and desktop AI.": [
+    "用于设备控制、边缘视觉和桌面 AI 的计算机。",
+    "用於設備控制、邊緣視覺和桌面 AI 的電腦。"
+  ],
+  "Quoted for your destination.": [
+    "按送货地点报价。",
+    "按送貨地點報價。"
+  ],
+  "Custom hardware": [
+    "定制硬件",
+    "定制硬件"
+  ],
+  "Change one part of a product, or start from your own idea.": [
+    "改动产品的一部分，或从您的想法开始。",
+    "改動產品的一部分，或從您的想法開始。"
+  ],
+  "Send a sketch or a reference product.": [
+    "可提供草图或参考产品。",
+    "可提供草圖或參考產品。"
+  ],
+  "AI hardware, software & systems engineering — Fuyera": [
+    "AI 硬件、软件与系统工程 — Fuyera",
+    "AI 硬件、軟體與系統工程 — Fuyera"
+  ],
+  "Buy modules and boards, source a complete BOM, or have Fuyera build custom hardware, software and AI systems around your needs.": [
+    "选购模块和开发板，配齐整张 BOM，或由 Fuyera 按您的需求开发定制硬件、软件和 AI 系统。",
+    "選購模組和開發板，配齊整張 BOM，或由 Fuyera 按您的需求開發定制硬件、軟體和 AI 系統。"
+  ],
+  "Projects & software — Fuyera": [
+    "项目与软件 — Fuyera",
+    "項目與軟體 — Fuyera"
+  ],
+  "Custom hardware, software & integration — Fuyera": [
+    "定制硬件、软件与集成 — Fuyera",
+    "定制硬件、軟體與整合 — Fuyera"
+  ],
+  "Change a board, adapt a product, connect a workflow or build a prototype. Explore hardware, software and integration services with Fuyera.": [
+    "改动电路板、适配产品、连接流程或开发原型。了解 Fuyera 的硬件、软件与集成服务。",
+    "改動電路板、適配產品、連接流程或開發原型。了解 Fuyera 的硬件、軟體與整合服務。"
+  ],
+  "Meet Fuyera, a company registered in Hong Kong. We work on hardware, software and AI systems, from a single board to a complete project.": [
+    "认识 Fuyera：一家注册于香港的公司，从单块电路板到完整项目，从事硬件、软件和 AI 系统工作。",
+    "認識 Fuyera：一家註冊於香港的公司，從單塊電路板到完整項目，從事硬件、軟體和 AI 系統工作。"
+  ],
+  "Hardware customisation": [
+    "硬件定制",
+    "硬件定制"
+  ],
+  "Change a board, display, enclosure or firmware to fit your product.": [
+    "按您的产品改动电路板、显示屏、外壳或固件。",
+    "按您的產品改動電路板、顯示屏、外殼或韌體。"
+  ],
+  "Hardware that fits the job.": [
+    "合用的硬件。",
+    "合用的硬件。"
+  ],
+  "Teams that need something an off-the-shelf board does not offer.": [
+    "适合现成开发板满足不了需求的团队。",
+    "適合現成開發板滿足不了需求的團隊。"
+  ],
+  "A reference product or sketch, the interfaces you need, target quantity and operating conditions.": [
+    "参考产品或草图、所需接口、目标数量和使用环境。",
+    "參考產品或草圖、所需介面、目標數量和使用環境。"
+  ],
+  "Prototypes, with the design files and production terms agreed for the project.": [
+    "样机，以及项目约定的设计文件和生产条款。",
+    "樣機，以及項目約定的設計檔案和生產條款。"
+  ],
+  "Check the prototype against the agreed functions, dimensions and test conditions.": [
+    "按约定的功能、尺寸和测试条件检查样机。",
+    "按約定的功能、尺寸和測試條件檢查樣機。"
+  ],
+  "Certification, tooling, minimum quantities and file ownership are quoted and agreed for each project.": [
+    "认证、模具、最低数量和文件归属，按项目报价并约定。",
+    "認證、模具、最低數量和檔案歸屬，按項目報價並約定。"
+  ],
+  "HARDWARE, SOFTWARE & AI ENGINEERING": [
+    "硬件、软件与 AI 工程",
+    "硬件、軟體與 AI 工程"
+  ],
+  "From a development board": [
+    "从一块开发板，",
+    "從一塊開發板，"
+  ],
+  "to a working AI system.": [
+    "到能用的 AI 系统。",
+    "到能用的 AI 系統。"
+  ],
+  "Buy the parts, have a whole BOM sourced, or ask us to build the hardware and software around your task.": [
+    "您可以直接选购部件，让我们配齐整张 BOM，也可以由我们按您的任务开发硬件和软件。",
+    "您可以直接選購部件，讓我們配齊整張 BOM，也可以由我們按您的任務開發硬件和軟體。"
+  ],
+  "Shop hardware": [
+    "选购硬件",
+    "選購硬件"
+  ],
+  "Boards & modules · Custom hardware · Edge AI · Software": [
+    "开发板与模块 · 定制硬件 · 边缘 AI · 软件",
+    "開發板與模組 · 定制硬件 · 邊緣 AI · 軟體"
+  ],
+  "HARDWARE STORE": [
+    "硬件商店",
+    "硬件商店"
+  ],
+  "Start with one part": [
+    "从一个部件开始，",
+    "從一個部件開始，"
+  ],
+  "or the whole build.": [
+    "或配齐整个项目。",
+    "或配齊整個項目。"
+  ],
+  "Visit the store": [
+    "进入商店",
+    "進入商店"
+  ],
+  "PROJECTS & SOFTWARE": [
+    "项目与软件",
+    "項目與軟體"
+  ],
+  "Projects & software": [
+    "项目与软件",
+    "項目與軟體"
+  ],
+  "See what we": [
+    "看看我们",
+    "看看我們"
+  ],
+  "are building.": [
+    "正在做什么。",
+    "正在做甚麼。"
+  ],
+  "View all projects": [
+    "查看全部项目",
+    "查看全部項目"
+  ],
+  "Change a board, adapt a product, connect a workflow or develop a prototype. Choose the starting point that fits your project.": [
+    "改动电路板、适配产品、连接流程或开发原型，选择适合您项目的起点。",
+    "改動電路板、適配產品、連接流程或開發原型，選擇適合您項目的起點。"
+  ],
+  "Hardware, software": [
+    "硬件、软件",
+    "硬件、軟體"
+  ],
+  "and working systems.": [
+    "和能用的系统。",
+    "和能用的系統。"
+  ],
+  "Fuyera supplies hardware, develops software and builds AI systems for engineering teams, businesses and individual users.": [
+    "Fuyera 为工程团队、企业和个人用户供应硬件、开发软件并构建 AI 系统。",
+    "Fuyera 為工程團隊、企業和個人用戶供應硬件、開發軟體並構建 AI 系統。"
+  ],
+  "Store": [
+    "商店",
+    "商店"
+  ],
+  "Custom engineering": [
+    "定制工程",
+    "定制工程"
+  ],
+  "From a single board": [
+    "从一块电路板，",
+    "從一塊電路板，"
+  ],
+  "to a working system.": [
+    "到一套能用的系统。",
+    "到一套能用的系統。"
+  ],
+  "Projects": [
+    "项目",
+    "項目"
+  ],
+  "Systems in prototype or pilot, for operational teams and integrators.": [
+    "处于原型或试点阶段的系统，面向一线团队和集成商。",
+    "處於原型或試點階段的系統，面向一線團隊和整合商。"
+  ],
+  "Software": [
+    "软件",
+    "軟體"
+  ],
+  "Projects and software.": [
+    "项目与软件。",
+    "項目與軟體。"
+  ],
+  "Hardware, software and working systems.": [
+    "硬件、软件和能用的系统。",
+    "硬件、軟體和能用的系統。"
+  ],
+  "Three lines of work.": [
+    "三个业务方向。",
+    "三個業務方向。"
+  ],
+  "We supply modules, boards and sourced parts, build custom hardware and software, and take AI systems from prototype to pilot.": [
+    "我们供应模块、开发板和配单物料，开发定制硬件与软件，并把 AI 系统从原型推进到试点。",
+    "我們供應模組、開發板和配單物料，開發定制硬件與軟體，並把 AI 系統從原型推進到試點。"
+  ],
+  "Project work covers ambulance mission records and operator assistance. Our own apps cover Mac screen annotation and intentional phone use. Each has its own users, release status and support arrangements.": [
+    "项目涵盖救护任务记录和坐席辅助，自有应用涵盖 Mac 屏幕批注和有意识地使用手机。各有自己的用户、发布状态和支持安排。",
+    "項目涵蓋救護任務記錄和坐席輔助，自有應用涵蓋 Mac 螢幕批註和有意識地使用手機。各有自己的用戶、發佈狀態和支援安排。"
+  ],
+  "Hardware": [
+    "硬件",
+    "硬件"
+  ],
+  "Modules, boards and computers are sold through the Fuyera store. Parts lists, quantities and custom hardware are quoted for each request.": [
+    "模块、开发板和计算机在 Fuyera 商店销售。物料清单、批量和定制硬件按需求报价。",
+    "模組、開發板和電腦在 Fuyera 商店銷售。物料清單、批量和定制硬件按需求報價。"
+  ],
+  "Hardware bought from the Fuyera store is covered by the terms of sale shown there.": [
+    "在 Fuyera 商店购买的硬件，适用商店内列明的销售条款。",
+    "在 Fuyera 商店購買的硬件，適用商店內列明的銷售條款。"
+  ],
+  "The Fuyera store handles orders, payment and delivery details separately and has its own privacy notice.": [
+    "Fuyera 商店单独处理订单、付款和送货资料，并有自己的隐私说明。",
+    "Fuyera 商店單獨處理訂單、付款和送貨資料，並有自己的私隱說明。"
+  ],
+  "Last updated: 22 December 2026": [
+    "最后更新：2026 年 12 月 22 日",
+    "最後更新：2026 年 12 月 22 日"
+  ],
+  "Change a board, adapt an existing product, connect it to your systems or develop a prototype. We define the work, deliverables and validation around your needs.": [
+    "改动电路板、适配现有产品、接入您的系统或开发原型。我们按您的需求确定工作内容、交付物和验证方式。",
+    "改動電路板、適配現有產品、接入您的系統或開發原型。我們按您的需求確定工作內容、交付物和驗證方式。"
   ]
 }

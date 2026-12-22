@@ -285,7 +285,8 @@ html:lang(zh) .eyebrow { letter-spacing: 0.08em; }
 .main-navigation {
   display: flex;
   align-items: center;
-  gap: 38px;
+  gap: 28px;
+  white-space: nowrap;
   font-size: 16px;
 }
 .main-navigation a {
@@ -546,6 +547,9 @@ html:lang(zh) .eyebrow { letter-spacing: 0.08em; }
 .service-row:hover > .arrow {
   transform: translate(3px, -3px);
   color: var(--blue);
+}
+.project-section {
+  border-top: 1px solid var(--rule);
 }
 .service-row:hover h3 {
   color: var(--link);
@@ -2686,7 +2690,8 @@ html:lang(zh) .eyebrow { letter-spacing: 0.08em; }
 .evidence-note p { margin: 0; color: var(--muted); }
 .engineering-evidence-list .text-link { justify-self: start; }
 @media (max-width: 1150px) and (min-width: 961px) {
-  .main-navigation { gap: 18px; }
+  .main-navigation { gap: 16px; font-size: 15px; }
+  .main-navigation .nav-contact { padding-inline: 14px; gap: 10px; }
   .main-navigation .nav-contact { margin-left: 0; }
 }
 @media (max-width: 760px) {
@@ -2696,6 +2701,7 @@ html:lang(zh) .eyebrow { letter-spacing: 0.08em; }
 }
 @media (max-width: 640px) {
   .hero h1 { font-size: clamp(36px, 8vw, 48px); }
+  .hero h1:lang(zh) { font-size: clamp(26px, 8.6vw, 44px); }
   .hero .lead { font-size: 18px; }
   .overview-card h4 { font-size: 25px; }
 }

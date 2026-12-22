@@ -51,6 +51,10 @@ For review after a production-build check, run `npm run build` again to restore 
 
 The website uses email links and a copy-address button. It has no contact submission backend, account system, payment integration or marketing analytics. Product services and subdomains are separate systems.
 
+## Store
+
+The hardware store at `store.fuyera.com` is a separate system with its own repository, orders and payments. This site links to it from the navigation, homepage and footer (`site.store`, `storeLines` in `src/content.ts`). The store must be live before a build with these links is published. For local review, set `VITE_STORE_URL=http://127.0.0.1:8140` when building.
+
 ## Product portfolio
 
 The catalogue includes Ambulance AI System, Intelligent Operator Assistant, laofu canvas and Anchor. Professional systems have their own project-stage descriptions; English-language editions and integrations are scoped through Fuyera. Canvas remains marked release pending until a public release is verified. Interactive engineering examples show event corrections, operator review and a separate drawing layer using synthetic content. They are labelled illustrations, not product screenshots, live telemetry or running AI services. Compact capability maps complement these examples in the catalogue.

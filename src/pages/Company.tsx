@@ -7,19 +7,19 @@ export default function Company() {
     <>
       <PageIntro
         eyebrow={t("FUYERA INTELLIGENCE")}
-        title={t("Professional systems. Everyday software.")}
+        title={t("Hardware, software and working systems.")}
       >
-        <p>{t("Fuyera brings intelligent systems and focused software products to professional teams and individual users, with product adaptation, integration and engineering services.")}</p>
+        <p>{t("Fuyera supplies hardware, develops software and builds AI systems for engineering teams, businesses and individual users.")}</p>
       </PageIntro>
       <section className="section section-after-intro">
         <div className="container company-editorial">
           <div className="company-statement">
             <p className="eyebrow">{t("OUR FOCUS")}</p>
-            <h2>{t("Two product directions.")}<br />{t("Clear responsibilities.")}</h2>
+            <h2>{t("Three lines of work.")}<br />{t("Clear responsibilities.")}</h2>
           </div>
           <div>
-            <p className="large-copy">{t("Our work includes software product development and operation, alongside commercial enquiries, adaptation and delivery coordination for professional systems.")}</p>
-            <p>{t("The portfolio covers ambulance mission records, operator assistance, Mac screen annotation and intentional phone use. Each product has its own users, release status and support arrangements.")}</p>
+            <p className="large-copy">{t("We supply modules, boards and sourced parts, build custom hardware and software, and take AI systems from prototype to pilot.")}</p>
+            <p>{t("Project work covers ambulance mission records and operator assistance. Our own apps cover Mac screen annotation and intentional phone use. Each has its own users, release status and support arrangements.")}</p>
             <a className="text-link" href={localHref("/products")}>{t("Explore our products")}<Arrow />
             </a>
           </div>
@@ -30,16 +30,16 @@ export default function Company() {
           <p className="eyebrow">{t("WHAT WE WORK ON")}</p>
           <div className="company-principles">
             <article>
+              <h2>{t("Hardware")}</h2>
+              <p>{t("Modules, boards and computers are sold through the Fuyera store. Parts lists, quantities and custom hardware are quoted for each request.")}</p>
+            </article>
+            <article>
               <h2>{t("Software products")}</h2>
               <p>{t("Anchor is available on the App Store. laofu canvas is prepared for public release. Their product pages provide platform, feature and support information.")}</p>
             </article>
             <article>
               <h2>{t("Professional systems")}</h2>
               <p>{t("Ambulance AI System and Intelligent Operator Assistant are discussed as project solutions, with adaptation and validation for the intended environment.")}</p>
-            </article>
-            <article>
-              <h2>{t("Engineering services")}</h2>
-              <p>{t("Product adaptation, system integration and prototype development connect these product directions to specific customer requirements.")}</p>
             </article>
           </div>
           <a className="text-link section-link" href={localHref("/technology")}>{t("Explore our engineering capabilities")}<Arrow />

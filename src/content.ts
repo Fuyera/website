@@ -1,21 +1,55 @@
 import { basePath } from "./i18n";
+import type { Locale } from "./i18n";
 
 export const site = {
   name: "Fuyera Intelligence",
   origin: "https://fuyera.com",
+  // The store is a separate system. Local review builds can point to its preview.
+  store: import.meta.env.VITE_STORE_URL || "https://store.fuyera.com",
   email: "hello@fuyera.com",
   appStore: "https://apps.apple.com/gb/app/fuyera-anchor/id6761323790",
   anchorPrivacy: "https://anchor.fuyera.com/privacy",
 };
 
+/** The store has English and Traditional Chinese; both Chinese editions link to the latter. */
+export const storeHref = (path: string, locale: Locale) =>
+  site.store + (locale === "en" ? "" : "/zh-hant") + (path === "/" && locale !== "en" ? "" : path);
+
+export const storeLines = [
+  {
+    path: "/modules",
+    name: "Modules & boards",
+    short: "ESP32 modules, development boards, displays and wireless parts.",
+    detail: "Small quantities welcome.",
+  },
+  {
+    path: "/chips",
+    name: "Chips & BOM sourcing",
+    short: "Send your parts list and board files, and get one quote back.",
+    detail: "A sourcing service for complete builds.",
+  },
+  {
+    path: "/systems",
+    name: "Industrial & AI computers",
+    short: "Computers for machine control, edge vision and desktop AI.",
+    detail: "Quoted for your destination.",
+  },
+  {
+    path: "/custom",
+    name: "Custom hardware",
+    short: "Change one part of a product, or start from your own idea.",
+    detail: "Send a sketch or a reference product.",
+  },
+] as const;
+
 export const pages = {
   "/": {
-    title: "Intelligent systems & everyday software — Fuyera",
+    title: "AI hardware, software & systems engineering — Fuyera",
     description:
-      "Explore Fuyera’s professional systems and applications: ambulance mission intelligence, operator assistance, native desktop tools and product engineering.",
+      "Buy modules and boards, source a complete BOM, or have Fuyera build custom hardware, software and AI systems around your needs.",
   },
   "/products": {
-    title: "Products — Fuyera",
+    title: "Projects & software — Fuyera",
     description:
       "Explore Ambulance AI System, Intelligent Operator Assistant, laofu canvas and Anchor. Product capabilities, release status and project-based delivery through Fuyera.",
   },
@@ -40,9 +74,9 @@ export const pages = {
       "A native macOS screen annotation tool. Write, highlight and explain over existing content with eight tools and local persistence. Release pending.",
   },
   "/services": {
-    title: "Product adaptation & engineering services — Fuyera",
+    title: "Custom hardware, software & integration — Fuyera",
     description:
-      "Adapt a product, connect a workflow or build a prototype. Explore product adaptation, system integration and software development with Fuyera.",
+      "Change a board, adapt a product, connect a workflow or build a prototype. Explore hardware, software and integration services with Fuyera.",
   },
   "/technology": {
     title: "Engineering capabilities — Fuyera",
@@ -52,7 +86,7 @@ export const pages = {
   "/company": {
     title: "Company — Fuyera Intelligence",
     description:
-      "Meet Fuyera: professional intelligent systems, everyday software products and related adaptation, integration and engineering services.",
+      "Meet Fuyera, a company registered in Hong Kong. We work on hardware, software and AI systems, from a single board to a complete project.",
   },
   "/contact": {
     title: "Contact — Fuyera",
@@ -90,6 +124,23 @@ export function resolvePath(pathname: string): PagePath {
 }
 
 export const services = [
+  {
+    id: "hardware-engineering",
+    name: "Hardware customisation",
+    short: "Change a board, display, enclosure or firmware to fit your product.",
+    outcome: "Hardware that fits the job.",
+    audience:
+      "Teams that need something an off-the-shelf board does not offer.",
+    input:
+      "A reference product or sketch, the interfaces you need, target quantity and operating conditions.",
+    deliverable:
+      "Prototypes, with the design files and production terms agreed for the project.",
+    acceptance:
+      "Check the prototype against the agreed functions, dimensions and test conditions.",
+    boundary:
+      "Certification, tooling, minimum quantities and file ownership are quoted and agreed for each project.",
+    icon: "hardware",
+  },
   {
     id: "workflow-engineering",
     name: "Product adaptation",

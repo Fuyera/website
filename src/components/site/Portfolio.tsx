@@ -11,8 +11,8 @@ export function ProductOverview() {
   return (
     <div className="product-overview">
       <div className="overview-group">
-        <h3>{t("Professional systems")}</h3>
-        <p>{t("For operational teams and system integrators.")}</p>
+        <h3>{t("Projects")}</h3>
+        <p>{t("Systems in prototype or pilot, for operational teams and integrators.")}</p>
         {engineeringCases.slice(0, 2).map((item) => <article className="overview-card" key={item.id}>
           <p className="eyebrow">{t(item.purpose)}</p>
           <h4><a href={localHref(item.href)}>{t(item.product)}</a></h4>
@@ -22,7 +22,7 @@ export function ProductOverview() {
         </article>)}
       </div>
       <div className="overview-group">
-        <h3>{t("Everyday software")}</h3>
+        <h3>{t("Software")}</h3>
         <p>{t("Independent apps for explaining and staying focused.")}</p>
         <article className="overview-card">
           <p className="eyebrow">{t("Screen annotation on Mac")}</p>
