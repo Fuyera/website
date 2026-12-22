@@ -1,5 +1,6 @@
 import { useLanguage } from "../i18n";
 import { site, services } from "../content";
+import { flagship, otherSolutions } from "../solutions";
 import { engineeringCases } from "../portfolio";
 import { useBrowserLocation } from "../browser-location";
 import {
@@ -15,12 +16,13 @@ export function Contact() {
   const topicId = new URL(location || "/contact", site.origin).searchParams.get("topic");
   const service = services.find((entry) => entry.id === topicId);
   const product = engineeringCases.find((entry) => entry.href.split("/").pop() === topicId);
-  const topic = service?.name ?? product?.product ?? (topicId === "anchor" ? "Anchor" : undefined);
+  const solution = [flagship, ...otherSolutions].find((entry) => entry.id === topicId);
+  const topic = service?.name ?? solution?.name ?? product?.product ?? (topicId === "anchor" ? "Anchor" : undefined);
   const subject = topic ? `${t(topic)} — ${t("Project enquiry")}` : t("Project enquiry");
   return (
     <>
       <PageIntro eyebrow={t("CONTACT")} title={t("Tell us what you want to make work.")}>
-        <p>{t("A product enquiry, an adaptation request or an integration challenge. Start with the task and the outcome you have in mind.")}</p>
+        <p>{t("A solution for your site, something to build, or hardware to buy. Start with the job and the result you want.")}</p>
       </PageIntro>
       <section className="section section-after-intro">
         <div className="container contact-grid">
@@ -102,13 +104,15 @@ export function Support() {
           </article>
           <article className="support-product" id="laofu-canvas">
             <div>
-              <span className="eyebrow">{t("MACOS · RELEASE PENDING")}</span>
+              <span className="eyebrow">{t("MACOS")}</span>
               <h2>{t("laofu canvas")}</h2>
               <p>{t("Find information about screen annotation, Ink mode, local drawings and supported configurations.")}</p>
               <LinkButton href={localHref("https://laofuai.com/products/laofu-canvas/support")}>{t("Canvas support")}</LinkButton>
             </div>
             <div className="resource-links">
               <a href={localHref("/products/laofu-canvas")}>{t("Product overview")}<Arrow />
+              </a>
+              <a href={site.macAppStore}>{t("View on the Mac App Store")}<Arrow diagonal />
               </a>
               <a href={localHref("https://laofuai.com/products/laofu-canvas/privacy")}>{t("Canvas privacy information")}<Arrow diagonal />
               </a>

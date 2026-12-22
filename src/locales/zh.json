@@ -2830,5 +2830,709 @@
   "Change a board, adapt an existing product, connect it to your systems or develop a prototype. We define the work, deliverables and validation around your needs.": [
     "改动电路板、适配现有产品、接入您的系统或开发原型。我们按您的需求确定工作内容、交付物和验证方式。",
     "改動電路板、適配現有產品、接入您的系統或開發原型。我們按您的需求確定工作內容、交付物和驗證方式。"
+  ],
+  "Solutions": [
+    "行业方案",
+    "行業方案"
+  ],
+  "AI & custom development": [
+    "AI 与定制开发",
+    "AI 與定制開發"
+  ],
+  "Hardware store": [
+    "硬件商店",
+    "硬件商店"
+  ],
+  "We build smart devices": [
+    "我们做智能设备",
+    "我們做智能設備"
+  ],
+  "and AI systems.": [
+    "和 AI 系统。",
+    "和 AI 系統。"
+  ],
+  "Controllers, cloud software, mobile apps and AI workflows, built as one system by one team. Use a ready-made solution, have us build yours, or just buy the hardware.": [
+    "控制器、云端后台、手机端和 AI 流程，由同一个团队做成一套。你可以直接用现成方案，也可以找我们定制，或只买硬件。",
+    "控制器、雲端後台、手機端和 AI 流程，由同一個團隊做成一套。你可以直接用現成方案，也可以找我們定制，或只買硬件。"
+  ],
+  "Tell us what you need": [
+    "说说你的需求",
+    "說說你的需求"
+  ],
+  "See our solutions": [
+    "看行业方案",
+    "看行業方案"
+  ],
+  "Devices": [
+    "设备管理",
+    "設備管理"
+  ],
+  "Overview": [
+    "总览",
+    "總覽"
+  ],
+  "Vehicles": [
+    "车辆",
+    "車輛"
+  ],
+  "Run history": [
+    "运行记录",
+    "運行記錄"
+  ],
+  "Alarms": [
+    "报警",
+    "警報"
+  ],
+  "Accounts": [
+    "账号",
+    "帳戶"
+  ],
+  "Vehicles today": [
+    "今天的车辆",
+    "今天的車輛"
+  ],
+  "devices": [
+    "设备",
+    "設備"
+  ],
+  "online": [
+    "在线",
+    "在線"
+  ],
+  "alarm": [
+    "报警",
+    "警報"
+  ],
+  "Vehicle": [
+    "车辆",
+    "車輛"
+  ],
+  "Details": [
+    "说明",
+    "說明"
+  ],
+  "Vehicle 03": [
+    "03 车",
+    "03 車"
+  ],
+  "Disinfecting": [
+    "消毒中",
+    "消毒中"
+  ],
+  "6 min 33 s left": [
+    "剩余 6 分 33 秒",
+    "剩餘 6 分 33 秒"
+  ],
+  "Vehicle 04": [
+    "04 车",
+    "04 車"
+  ],
+  "Settling": [
+    "静置",
+    "靜置"
+  ],
+  "15 min left": [
+    "剩余 15 分钟",
+    "剩餘 15 分鐘"
+  ],
+  "Vehicle 05": [
+    "05 车",
+    "05 車"
+  ],
+  "Standby": [
+    "待机",
+    "待機"
+  ],
+  "Fluid low": [
+    "药液余量低",
+    "藥液餘量低"
+  ],
+  "Vehicle 06": [
+    "06 车",
+    "06 車"
+  ],
+  "Complete": [
+    "已完成",
+    "已完成"
+  ],
+  "Today 14:11": [
+    "今天 14:11",
+    "今天 14:11"
+  ],
+  "Do not enter": [
+    "请勿进入",
+    "請勿進入"
+  ],
+  "This run": [
+    "本次记录",
+    "本次記錄"
+  ],
+  "Standard mode": [
+    "标准模式",
+    "標準模式"
+  ],
+  "Started 14:42": [
+    "开始 14:42",
+    "開始 14:42"
+  ],
+  "Stop": [
+    "停止",
+    "停止"
+  ],
+  "One device, with the same status on every screen. Illustrative interface with fictional vehicles and data. The controller is a product render.": [
+    "同一台设备，在每个屏幕上看到的都是同一个状态。界面为示意，车辆和数据均为虚构，控制器为产品效果图。",
+    "同一台設備，在每個屏幕上看到的都是同一個狀態。介面為示意，車輛和數據均為虛構，控制器為產品效果圖。"
+  ],
+  "Three ways to work with us": [
+    "三种合作方式",
+    "三種合作方式"
+  ],
+  "Use a ready-made solution": [
+    "用现成方案",
+    "用現成方案"
+  ],
+  "Your site is close to one we already know, so we configure the existing system.": [
+    "场景和我们熟悉的接近，直接在现有系统上配置。",
+    "場景和我們熟悉的接近，直接在現有系統上配置。"
+  ],
+  "Quoted by site and number of devices": [
+    "按站点和设备数量报价",
+    "按站點和設備數量報價"
+  ],
+  "See solutions": [
+    "看方案",
+    "看方案"
+  ],
+  "Have it built": [
+    "定制开发",
+    "定制開發"
+  ],
+  "You need your own device, console or AI workflow. We take it from requirements to delivery.": [
+    "要做自己的设备、后台或 AI 流程，我们从需求做到交付。",
+    "要做自己的設備、後台或 AI 流程，我們從需求做到交付。"
+  ],
+  "Scope first, then a project quote": [
+    "先定范围，再按项目报价",
+    "先定範圍，再按項目報價"
+  ],
+  "See AI & custom development": [
+    "看 AI 与定制开发",
+    "看 AI 與定制開發"
+  ],
+  "Buy the hardware": [
+    "买硬件",
+    "買硬件"
+  ],
+  "You have your own developers and need controllers, modules, computers or parts.": [
+    "自己有开发能力，只需要控制器、模块、整机或配料。",
+    "自己有開發能力，只需要控制器、模組、整機或配料。"
+  ],
+  "Choose and request a quote in the store": [
+    "在商店选型和询价",
+    "在商店選型和查詢報價"
+  ],
+  "Go to the hardware store": [
+    "进入硬件商店",
+    "進入硬件商店"
+  ],
+  "Ambulance disinfection management": [
+    "急救车辆消毒管理",
+    "救護車消毒管理"
+  ],
+  "The unit in the vehicle runs the disinfection cycle, and the console records every run. Managers can see which vehicle is still due today, which run stopped early and which unit needs fluid.": [
+    "车上的设备完成雾化消毒，后台自动留下每一次记录。管理人员能看到哪辆车今天还没消毒、哪次中途停止、哪台需要补液。",
+    "車上的設備完成霧化消毒，後台自動留下每一次記錄。管理人員能看到哪輛車今天還沒消毒、哪次中途停止、哪台需要補液。"
+  ],
+  "The management console is live. The new vehicle unit is in prototype testing. Supply outside China depends on local product registration and certification.": [
+    "管理后台已上线，新款车载设备在样机验证阶段。中国以外的供货须先满足当地的产品注册和认证要求。",
+    "管理後台已上線，新款車載設備在樣機驗證階段。中國以外的供貨須先滿足當地的產品註冊和認證要求。"
+  ],
+  "See how it works": [
+    "看怎么运行",
+    "看怎樣運行"
+  ],
+  "In the vehicle": [
+    "车上",
+    "車上"
+  ],
+  "A touchscreen controller and misting unit that run with nobody inside and keep records when offline.": [
+    "触摸屏控制器和雾化主机，车内无人时运行，断网也保留记录。",
+    "觸控屏控制器和霧化主機，車內無人時運行，斷網也保留記錄。"
+  ],
+  "In the console": [
+    "后台",
+    "後台"
+  ],
+  "Access by organisation and role, with history, export and alarm handling.": [
+    "按单位和角色分权限，可查记录、导出和处理报警。",
+    "按單位和角色分權限，可查記錄、匯出和處理警報。"
+  ],
+  "On a phone": [
+    "手机",
+    "手機"
+  ],
+  "Status and records, with a required check that the vehicle is empty before a remote start.": [
+    "查看状态和记录，远程启动前必须确认车内无人。",
+    "查看狀態和記錄，遠程啟動前必須確認車內無人。"
+  ],
+  "Connected equipment": [
+    "设备联网与远程管理",
+    "設備聯網與遠程管理"
+  ],
+  "Add a screen, connectivity, a console and a mobile app to equipment you make or maintain. The same approach works for pump stations, cabinets and other field equipment.": [
+    "给你生产或运维的设备加上屏幕、联网、后台和手机端。同样的做法也能用在泵站、机柜和其他现场设备上。",
+    "為你生產或維護的設備加上屏幕、聯網、後台和手機端。同樣的做法也能用在泵站、機櫃和其他現場設備上。"
+  ],
+  "Built per project": [
+    "按项目定制",
+    "按項目定制"
+  ],
+  "Emergency mission and call records": [
+    "急救任务与通话记录",
+    "急救任務與通話記錄"
+  ],
+  "Mission timelines, call details and corrections in one place, with a person confirming the final record.": [
+    "把任务时间线、通话要点和更正记录整理在一起，由人员最后确认。",
+    "把任務時間線、通話要點和更正記錄整理在一起，由人員最後確認。"
+  ],
+  "Engineering prototype, open to pilots": [
+    "工程原型，可谈试点",
+    "工程原型，可商討試點"
+  ],
+  "AI and custom development": [
+    "AI 与定制开发",
+    "AI 與定制開發"
+  ],
+  "Start with one job that repeats every day and is easy to check. We build a working version, then you decide whether to extend it.": [
+    "从一件每天重复、结果好检查的工作开始。我们先做出能用的版本，再由你决定要不要扩大。",
+    "從一件每天重複、結果容易檢查的工作開始。我們先做出能用的版本，再由你決定要不要擴大。"
+  ],
+  "The job": [
+    "要做的事",
+    "要做的事"
+  ],
+  "What you have": [
+    "你现在有",
+    "你現在有"
+  ],
+  "What we build": [
+    "我们做成",
+    "我們做成"
+  ],
+  "Alarms and run history": [
+    "报警和运行记录",
+    "警報和運行記錄"
+  ],
+  "Too much data for anyone to read": [
+    "数据很多，没人逐条看",
+    "數據很多，沒人逐條看"
+  ],
+  "A daily summary of faults, with checks drafted from the manual": [
+    "每天汇总异常，对照手册写出检查建议",
+    "每天匯總異常，對照手冊寫出檢查建議"
+  ],
+  "Recordings and calls": [
+    "录音和通话",
+    "錄音和通話"
+  ],
+  "No time to listen to them all": [
+    "没时间从头听",
+    "沒時間從頭聽"
+  ],
+  "Text, key points and questions that were missed": [
+    "转成文字，列出要点和漏问的内容",
+    "轉成文字，列出要點和漏問的內容"
+  ],
+  "Documents and forms": [
+    "资料和表单",
+    "資料和表格"
+  ],
+  "Scattered content, typed in again and again": [
+    "内容分散，反复填写",
+    "內容分散，反覆填寫"
+  ],
+  "Answers with the original source, and forms filled in for a person to confirm": [
+    "回答附上原文出处，表单自动填好后由人确认",
+    "回答附上原文出處，表格自動填好後由人確認"
+  ],
+  "Equipment that is not connected": [
+    "还没联网的设备",
+    "還沒聯網的設備"
+  ],
+  "Someone has to go to the site": [
+    "只能到现场操作",
+    "只能到現場操作"
+  ],
+  "A control board, screen, console and mobile app": [
+    "加上控制板、屏幕、后台和手机端",
+    "加上控制板、屏幕、後台和手機端"
+  ],
+  "Controllers, displays and wireless modules of the kind our solutions use, sold on their own. If you need a change, we make it a custom job.": [
+    "方案里会用到的控制器、屏幕和无线模块这类硬件，可以单独买。需要改动时，再转为定制。",
+    "方案裡會用到的控制器、屏幕和無線模組這類硬件，可以單獨買。需要改動時，再轉為定制。"
+  ],
+  "Product renders, not photos. Sizes are approximate.": [
+    "产品效果图，并非照片，大小仅为近似。",
+    "產品效果圖，並非照片，大小僅為近似。"
+  ],
+  "How to start": [
+    "怎么开始",
+    "怎樣開始"
+  ],
+  "Tell us the problem": [
+    "告诉我们要解决什么",
+    "告訴我們要解決甚麼"
+  ],
+  "A few sentences will do. Drawings, parts lists or screenshots help.": [
+    "几句话就行，有图纸、料单或系统截图更好。",
+    "幾句話就行，有圖紙、料單或系統截圖更好。"
+  ],
+  "Agree scope, price and hosting": [
+    "定范围、价格和部署方式",
+    "定範圍、價格和部署方式"
+  ],
+  "The system can run in the cloud or on your own server.": [
+    "系统可以放在云端，也可以装在你自己的服务器上。",
+    "系統可以放在雲端，也可以裝在你自己的伺服器上。"
+  ],
+  "Try it, then extend it": [
+    "先试用，再扩大",
+    "先試用，再擴大"
+  ],
+  "Start with one device or one team, and roll it out once it proves useful.": [
+    "先在一台设备或一个小组里试用，确认有用再推广。",
+    "先在一台設備或一個小組裡試用，確認有用再推廣。"
+  ],
+  "What should your equipment do next?": [
+    "接下来，想让你的设备做什么？",
+    "接下來，想讓你的設備做甚麼？"
+  ],
+  "Tell us about the device, the site or the job that takes too long.": [
+    "说说你的设备、现场，或者哪件事太费时间。",
+    "說說你的設備、現場，或者哪件事太費時間。"
+  ],
+  "Smart devices": [
+    "智能设备",
+    "智能設備"
+  ],
+  "Our software": [
+    "自有软件",
+    "自有軟件"
+  ],
+  "Controller, development boards, wireless modules and a camera module laid out together": [
+    "平铺摆放的控制器、开发板、无线模块和摄像头模块",
+    "平鋪擺放的控制器、開發板、無線模組和鏡頭模組"
+  ],
+  "Smart devices and AI systems — Fuyera": [
+    "智能设备与 AI 系统 — Fuyera",
+    "智能設備與 AI 系統 — Fuyera"
+  ],
+  "Fuyera builds connected devices, cloud software and AI workflows. Use a ready-made solution, have a system built, or buy the hardware.": [
+    "Fuyera 开发联网设备、云端后台和 AI 流程。可以用现成方案，可以定制，也可以只买硬件。",
+    "Fuyera 開發聯網設備、雲端後台和 AI 流程。可以用現成方案，可以定制，也可以只買硬件。"
+  ],
+  "We build smart devices and AI systems.": [
+    "我们做智能设备和 AI 系统。",
+    "我們做智能設備和 AI 系統。"
+  ],
+  "Fuyera develops controllers, cloud software, mobile apps and AI workflows, and joins them into systems that people can operate.": [
+    "Fuyera 开发控制器、云端后台、手机端和 AI 流程，并把它们连成人能用好的系统。",
+    "Fuyera 開發控制器、雲端後台、手機端和 AI 流程，並把它們連成人能用好的系統。"
+  ],
+  "One system,": [
+    "做成一套，",
+    "做成一套，"
+  ],
+  "not separate parts.": [
+    "而不是零散的部件。",
+    "而不是零散的部件。"
+  ],
+  "A device is only useful when someone can see what it is doing, understand a problem and act on it. We work on that whole path.": [
+    "设备要真正有用，得有人能看到它在做什么、明白出了什么问题，并及时处理。这整条路我们都做。",
+    "設備要真正有用，得有人能看到它在做甚麼、明白出了甚麼問題，並及時處理。這整條路我們都做。"
+  ],
+  "You can start anywhere: use a solution we already have, ask us to build one, or buy a single board and do the rest yourself.": [
+    "从哪里开始都可以：用现成方案，找我们定制，或者只买一块板子，其余自己做。",
+    "從哪裡開始都可以：用現成方案，找我們定制，或者只買一塊板，其餘自己做。"
+  ],
+  "Ambulance disinfection management, connected equipment, and emergency mission and call records. Each is adapted and checked for its site.": [
+    "急救车辆消毒管理、设备联网与远程管理、急救任务与通话记录。每一项都按现场调整和验证。",
+    "救護車消毒管理、設備聯網與遠程管理、急救任務與通話記錄。每一項都按現場調整和驗證。"
+  ],
+  "AI workflows, consoles, apps, firmware and boards built for one customer’s job, with the scope and handover agreed first.": [
+    "为客户的具体工作开发 AI 流程、后台、手机端、固件和电路板，事先谈好范围和交接。",
+    "為客戶的具體工作開發 AI 流程、後台、手機端、韌體和電路板，事先談好範圍和交接。"
+  ],
+  "We also publish two apps for personal use, laofu canvas and Anchor.": [
+    "我们也发布两款个人软件：laofu canvas 和 Anchor。",
+    "我們也發佈兩款個人軟件：laofu canvas 和 Anchor。"
+  ],
+  "See our software": [
+    "看自有软件",
+    "看自有軟件"
+  ],
+  "Meet Fuyera, a company registered in Hong Kong. We build smart devices and the software and AI systems that work with them.": [
+    "认识 Fuyera，一家在香港注册的公司。我们做智能设备，以及配套的软件和 AI 系统。",
+    "認識 Fuyera，一家在香港註冊的公司。我們做智能設備，以及配套的軟件和 AI 系統。"
+  ],
+  "A solution for your site, something to build, or hardware to buy. Start with the job and the result you want.": [
+    "用方案、做定制或买硬件都可以。先说要做的事和想要的结果。",
+    "用方案、做定制或買硬件都可以。先說要做的事和想要的結果。"
+  ],
+  "OUR SOFTWARE": [
+    "自有软件",
+    "自有軟件"
+  ],
+  "Apps we make and publish.": [
+    "我们开发和发布的软件。",
+    "我們開發和發佈的軟件。"
+  ],
+  "Two independent apps for personal use. Each has its own platform, price and support information.": [
+    "两款独立的个人软件，各有自己的平台、价格和支持信息。",
+    "兩款獨立的個人軟件，各有自己的平台、價格和支援資訊。"
+  ],
+  "On the Mac App Store": [
+    "已上架 Mac App Store",
+    "已上架 Mac App Store"
+  ],
+  "View on the Mac App Store": [
+    "在 Mac App Store 查看",
+    "在 Mac App Store 查看"
+  ],
+  "Looking for a system for your team or equipment?": [
+    "想为团队或设备找一套系统？",
+    "想為團隊或設備找一套系統？"
+  ],
+  "Our software — Fuyera": [
+    "自有软件 — Fuyera",
+    "自有軟件 — Fuyera"
+  ],
+  "Apps published by Fuyera: laofu canvas for marking up your Mac screen, and Anchor for intentional phone use.": [
+    "Fuyera 发布的软件：用于 Mac 屏幕标注的 laofu canvas，和帮助有目的使用手机的 Anchor。",
+    "Fuyera 發佈的軟件：用於 Mac 屏幕標註的 laofu canvas，和幫助有目的使用手機的 Anchor。"
+  ],
+  "AI & CUSTOM DEVELOPMENT": [
+    "AI 与定制开发",
+    "AI 與定制開發"
+  ],
+  "Start with one job worth improving.": [
+    "从一件值得改进的事开始。",
+    "從一件值得改進的事開始。"
+  ],
+  "Pick something that repeats every day and is easy to check. We build the AI workflow, software or hardware for it, then you decide whether to extend it.": [
+    "选一件每天重复、结果好检查的事。我们为它开发 AI 流程、软件或硬件，再由你决定要不要扩大。",
+    "選一件每天重複、結果容易檢查的事。我們為它開發 AI 流程、軟件或硬件，再由你決定要不要擴大。"
+  ],
+  "What we can take on": [
+    "我们能承接的工作",
+    "我們能承接的工作"
+  ],
+  "AI & custom development — Fuyera": [
+    "AI 与定制开发 — Fuyera",
+    "AI 與定制開發 — Fuyera"
+  ],
+  "Have AI workflows, connected equipment, software or custom hardware built around one clear job.": [
+    "围绕一件明确的工作，开发 AI 流程、联网设备、软件或定制硬件。",
+    "圍繞一件明確的工作，開發 AI 流程、聯網設備、軟件或定制硬件。"
+  ],
+  "Solutions for equipment and field teams.": [
+    "面向设备和现场团队的方案。",
+    "面向設備和現場團隊的方案。"
+  ],
+  "Devices, software and workflow put together for your site. Each solution states what is ready today and what still has to be confirmed.": [
+    "按你的现场，把设备、软件和流程配成一套。每个方案都写明现在能用什么、还有什么需要确认。",
+    "按你的現場，把設備、軟件和流程配成一套。每個方案都寫明現在能用甚麼、還有甚麼需要確認。"
+  ],
+  "Discuss your equipment": [
+    "聊聊你的设备",
+    "談談你的設備"
+  ],
+  "On the device": [
+    "设备上",
+    "設備上"
+  ],
+  "A control board and touchscreen that connect to your existing machine, with firmware for its functions.": [
+    "控制板和触摸屏接到现有设备上，并按设备功能开发固件。",
+    "控制板和觸控屏接到現有設備上，並按設備功能開發韌體。"
+  ],
+  "Remotely": [
+    "远程",
+    "遠程"
+  ],
+  "Live status, run history, alarms and permissions in a web console and on a phone.": [
+    "在电脑后台和手机上查看实时状态、运行记录、报警，并管理权限。",
+    "在電腦後台和手機上查看實時狀態、運行記錄、警報，並管理權限。"
+  ],
+  "With AI": [
+    "加上 AI",
+    "加上 AI"
+  ],
+  "Summaries of alarms and run history can be added once the data is reliable.": [
+    "数据稳定可靠后，可以再加上报警和运行记录的汇总分析。",
+    "數據穩定可靠後，可以再加上警報和運行記錄的匯總分析。"
+  ],
+  "Hosting": [
+    "部署",
+    "部署"
+  ],
+  "Solutions — Fuyera": [
+    "行业方案 — Fuyera",
+    "行業方案 — Fuyera"
+  ],
+  "Ambulance disinfection management, connected equipment, and emergency mission and call records, with the current stage of each solution.": [
+    "急救车辆消毒管理、设备联网与远程管理、急救任务与通话记录，并写明每个方案的当前阶段。",
+    "救護車消毒管理、設備聯網與遠程管理、急救任務與通話記錄，並寫明每個方案的當前階段。"
+  ],
+  "MACOS": [
+    "macOS",
+    "macOS"
+  ],
+  "Native macOS software with drawing, pass-through and local recovery. Available on the Mac App Store; the scene image is an illustration.": [
+    "原生 macOS 软件，支持书写、鼠标穿透和本地恢复。已上架 Mac App Store；场景图为示意。",
+    "原生 macOS 軟件，支援書寫、滑鼠穿透和本機恢復。已上架 Mac App Store；場景圖為示意。"
+  ],
+  "Available on the Mac App Store. The first version supports one display and on-screen annotation; AI and OCR are outside this version.": [
+    "已上架 Mac App Store。首个版本支持一台显示器和屏幕标注，不含 AI 和文字识别。",
+    "已上架 Mac App Store。首個版本支援一部顯示器和屏幕標註，不含 AI 和文字識別。"
+  ],
+  "← All solutions": [
+    "← 全部方案",
+    "← 全部方案"
+  ],
+  "← Our software": [
+    "← 自有软件",
+    "← 自有軟件"
+  ],
+  "Available on the Mac App Store. Price and regional availability are shown there.": [
+    "已上架 Mac App Store，价格和可下载地区以商店显示为准。",
+    "已上架 Mac App Store，價格和可下載地區以商店顯示為準。"
+  ],
+  "A native macOS screen annotation tool. Write, highlight and explain over existing content with eight tools and local persistence. Available on the Mac App Store.": [
+    "原生 macOS 屏幕标注工具。用八种工具在现有内容上书写、标亮和讲解，并保存在本地。已上架 Mac App Store。",
+    "原生 macOS 屏幕標註工具。用八種工具在現有內容上書寫、標亮和講解，並儲存在本機。已上架 Mac App Store。"
+  ],
+  "One run, from start to record": [
+    "一次消毒，从启动到记录",
+    "一次消毒，從啟動到記錄"
+  ],
+  "Choose a mode": [
+    "选择模式",
+    "選擇模式"
+  ],
+  "Select standard, intensive or a custom mode on the touchscreen.": [
+    "在触摸屏上选择标准、强效或自定义模式。",
+    "在觸控屏上選擇標準、強效或自訂模式。"
+  ],
+  "Leave the vehicle": [
+    "人员离开",
+    "人員離開"
+  ],
+  "Confirm that the vehicle is empty. A countdown gives people time to leave and close the doors.": [
+    "确认车内无人后启动，倒计时内离开并关好车门。",
+    "確認車內無人後啟動，倒數期間離開並關好車門。"
+  ],
+  "Misting": [
+    "喷雾",
+    "噴霧"
+  ],
+  "The unit runs by itself while the screen shows the time left and a do-not-enter message.": [
+    "设备自动喷雾，屏幕显示剩余时间和“请勿进入”。",
+    "設備自動噴霧，屏幕顯示剩餘時間和「請勿進入」。"
+  ],
+  "The vehicle stays closed until the settling time ends. Only then is the run complete.": [
+    "车辆保持密闭，静置时间结束后，本次消毒才算完成。",
+    "車輛保持密閉，靜置時間結束後，本次消毒才算完成。"
+  ],
+  "Record": [
+    "记录",
+    "記錄"
+  ],
+  "Time, mode and result go to the console. If the connection drops, the unit keeps the record and sends it later.": [
+    "时间、模式和结果上传到后台。断网时先存在设备上，联网后补传。",
+    "時間、模式和結果上傳到後台。斷網時先存在設備上，聯網後補傳。"
+  ],
+  "What managers can do": [
+    "管理人员能做什么",
+    "管理人員能做甚麼"
+  ],
+  "Today": [
+    "当天",
+    "當天"
+  ],
+  "Check each vehicle against the daily requirement and see which ones are overdue.": [
+    "逐车核对当天要求，看到哪些车到点还没完成。",
+    "逐車核對當天要求，看到哪些車到時還沒完成。"
+  ],
+  "History": [
+    "历史",
+    "歷史"
+  ],
+  "Filter runs by date and vehicle, export them, and compare totals by day, month or device.": [
+    "按日期和车辆筛选、导出记录，并按天、月或设备统计。",
+    "按日期和車輛篩選、匯出記錄，並按日、月或設備統計。"
+  ],
+  "See the cause and time of each alarm, and keep a note of how it was handled.": [
+    "查看每条报警的原因和时间，并留下处理记录。",
+    "查看每條警報的原因和時間，並留下處理記錄。"
+  ],
+  "Access": [
+    "权限",
+    "權限"
+  ],
+  "Administrators, maintainers and users have separate roles. Each organisation sees only its own devices.": [
+    "管理员、运维和使用者权限分开，各单位只能看到自己的设备。",
+    "管理員、維護人員和使用者權限分開，各單位只能看到自己的設備。"
+  ],
+  "Remote start": [
+    "远程启动",
+    "遠程啟動"
+  ],
+  "A person must confirm that the vehicle is empty. Commands are not sent to a device that is offline.": [
+    "必须由人确认车内无人；设备离线时不会下发指令。",
+    "必須由人確認車內無人；設備離線時不會發出指令。"
+  ],
+  "Ready now, and still to confirm": [
+    "现在能用的，和还要确认的",
+    "現在能用的，和還要確認的"
+  ],
+  "Console": [
+    "后台",
+    "後台"
+  ],
+  "Live and in Chinese today. The English version is prepared as part of an international project.": [
+    "已上线，目前为中文版。英文版随国际项目一起准备。",
+    "已上線，目前為中文版。英文版隨國際項目一起準備。"
+  ],
+  "Vehicle unit": [
+    "车载设备",
+    "車載設備"
+  ],
+  "The new unit is in prototype testing. Final specifications follow the installed configuration.": [
+    "新款设备在样机验证阶段，最终规格以装机配置为准。",
+    "新款設備在樣機驗證階段，最終規格以裝機配置為準。"
+  ],
+  "Your market": [
+    "所在市场",
+    "所在市場"
+  ],
+  "Disinfectant, electrical and vehicle rules differ by country. We confirm them before quoting for supply.": [
+    "各国对消毒剂、电气和车辆的规定不同，我们会先确认再报供货价。",
+    "各國對消毒劑、電氣和車輛的規定不同，我們會先確認再報供貨價。"
+  ],
+  "Use": [
+    "使用",
+    "使用"
+  ],
+  "The vehicle must be empty during a run. Your infection-control team decides the product, dose and procedure.": [
+    "运行时车内必须无人。药剂、剂量和流程由使用单位的感控人员决定。",
+    "運行時車內必須無人。藥劑、劑量和流程由使用單位的感染控制人員決定。"
+  ],
+  "Ambulance disinfection management — Fuyera": [
+    "急救车辆消毒管理 — Fuyera",
+    "救護車消毒管理 — Fuyera"
+  ],
+  "Run disinfection from a touchscreen in the vehicle and follow every run in a web console or on a phone.": [
+    "在车上的触摸屏启动消毒，在电脑后台或手机上查看每一次记录。",
+    "在車上的觸控屏啟動消毒，在電腦後台或手機上查看每一次記錄。"
   ]
 }

@@ -79,7 +79,7 @@ export function Solution({ kind }: { kind: "ambulance" | "operator" }) {
     <>
       <section className="solution-hero">
         <div className="container">
-          <a className="breadcrumb" href={localHref("/products")}>{t("← All products & solutions")}</a>
+          <a className="breadcrumb" href={localHref("/solutions")}>{t("← All solutions")}</a>
           <div className="solution-hero-grid">
             <div>
               <p className="eyebrow">{t(item.product)}</p>
@@ -186,16 +186,16 @@ export function Canvas() {
     <>
       <section className="canvas-intro section">
         <div className="container">
-          <a className="breadcrumb" href={localHref("/products")}>{t("← All products & solutions")}</a>
+          <a className="breadcrumb" href={localHref("/products")}>{t("← Our software")}</a>
           <div className="canvas-heading">
             <div>
               <p className="eyebrow">{t("LAOFU CANVAS · MACOS")}</p>
               <h1>{t("Your screen.")}<br />{t("Your thinking space.")}</h1>
             </div>
             <div>
-              <span className="portfolio-status">{t("Release pending")}</span>
+              <span className="portfolio-status">{t("On the Mac App Store")}</span>
               <p className="lead">{t("Write, highlight and explain over videos, slides, PDFs and web pages. Keep the content you are working with in view.")}</p>
-              <LinkButton href={localHref("#canvas-details")}>{t("Explore the experience")}</LinkButton>
+              <LinkButton href={site.macAppStore}>{t("View on the Mac App Store")}</LinkButton>
             </div>
           </div>
           <figure className="canvas-presentation">
@@ -267,7 +267,7 @@ export function Canvas() {
               </div>
               <div>
                 <dt>{t("Status")}</dt>
-                <dd>{t("Prepared for release. Public download availability will be added when the release is live.")}</dd>
+                <dd>{t("Available on the Mac App Store. Price and regional availability are shown there.")}</dd>
               </div>
               <div>
                 <dt>{t("Behaviour")}</dt>

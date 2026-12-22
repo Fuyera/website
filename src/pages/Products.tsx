@@ -1,8 +1,6 @@
 import { useLanguage } from "../i18n";
 import {
-  ProfessionalProducts,
   DesktopProducts,
-  PortfolioRelationship,
 } from "../components/site/Portfolio";
 import { site } from "../content";
 import {
@@ -13,30 +11,18 @@ import {
 } from "../components/site/Site";
 
 export function Products() {
-  const { t } = useLanguage();
+  const { t, localHref } = useLanguage();
   return (
     <>
-      <PageIntro
-        eyebrow={t("PROJECTS & SOFTWARE")}
-        title={t("Projects and software.")}
-      >
-        <p>{t("Explore what each product does, who it serves and how to get started. Availability and project requirements are shown for each product.")}</p>
+      <PageIntro eyebrow="OUR SOFTWARE" title="Apps we make and publish.">
+        <p>{t("Two independent apps for personal use. Each has its own platform, price and support information.")}</p>
       </PageIntro>
       <section className="section section-after-intro">
         <div className="container">
-          <div className="portfolio-subheading">
-            <h2>{t("Professional systems")}</h2>
-            <p>{t("For operational teams, with adaptation and integration defined for each project.")}</p>
-          </div>
-          <ProfessionalProducts />
-          <div className="portfolio-subheading">
-            <h2>{t("Everyday software")}</h2>
-            <p>{t("Focused applications with their own platform and release information.")}</p>
-          </div>
           <DesktopProducts />
+          <p className="closing-note">{t("Looking for a system for your team or equipment?")} <a href={localHref("/solutions")}>{t("See our solutions")}</a></p>
         </div>
       </section>
-      <PortfolioRelationship />
       <ProjectCTA />
     </>
   );
@@ -47,7 +33,7 @@ export function Anchor() {
     <>
       <section className="anchor-intro">
         <div className="container">
-          <a className="breadcrumb" href={localHref("/products")}>{t("← All products")}</a>
+          <a className="breadcrumb" href={localHref("/products")}>{t("← Our software")}</a>
           <div className="anchor-grid">
             <div>
               <p className="eyebrow">{t("FUYERA ANCHOR")}{t(" ")}

@@ -2,6 +2,7 @@ import { useLanguage } from "../i18n";
 import { SystemDiagram } from "../components/site/Portfolio";
 import { engineeringCases } from "../portfolio";
 import { services } from "../content";
+import { AiWork } from "../components/site/System";
 import {
   Arrow,
   LinkButton,
@@ -13,12 +14,14 @@ export function Services() {
   const { t, localHref } = useLanguage();
   return (
     <>
-      <PageIntro eyebrow={t("ENGINEERING SERVICES")} title={t("Bring a real workflow.")}>
-        <p>{t("Change a board, adapt an existing product, connect it to your systems or develop a prototype. We define the work, deliverables and validation around your needs.")}</p>
+      <PageIntro eyebrow={t("AI & CUSTOM DEVELOPMENT")} title={t("Start with one job worth improving.")}>
+        <p>{t("Pick something that repeats every day and is easy to check. We build the AI workflow, software or hardware for it, then you decide whether to extend it.")}</p>
         <LinkButton href={localHref("/contact")}>{t("Discuss a project")}</LinkButton>
       </PageIntro>
       <section className="section section-after-intro">
         <div className="container">
+          <AiWork />
+          <h2 className="services-title">{t("What we can take on")}</h2>
           <nav className="section-nav" aria-label={t("Services")}>
             {services.map((s) => (
               <a key={s.id} href={localHref(`#${s.id}`)}>

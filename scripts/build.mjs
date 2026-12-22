@@ -52,7 +52,7 @@ try {
       `<meta property="og:description" content="${escape(page.description)}">`,
       `<meta property="og:url" content="${url}">`,
       `<meta property="og:image" content="${origin}/images/social-card.png">`,
-      `<meta property="og:image:alt" content="Fuyera — From a development board to a working AI system.">`,
+      `<meta property="og:image:alt" content="Fuyera — We build smart devices and AI systems.">`,
       `<meta name="twitter:card" content="summary_large_image">`,
     ].join("\n    ");
     const html = template
@@ -98,7 +98,7 @@ try {
           fontSize: 70,
           fontWeight: 600,
         },
-        "From a development board",
+        "We build smart devices",
       ),
       createElement(
         "text",
@@ -110,7 +110,7 @@ try {
           fontSize: 70,
           fontWeight: 600,
         },
-        "to a working AI system.",
+        "and AI systems.",
       ),
       createElement("rect", {
         x: 76,

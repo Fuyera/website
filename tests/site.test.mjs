@@ -4,6 +4,8 @@ import { readFile, access } from "node:fs/promises";
 import { once } from "node:events";
 const paths = [
   "/",
+  "/solutions",
+  "/solutions/vehicle-disinfection",
   "/products",
   "/products/anchor",
   "/products/ambulance-ai",
@@ -118,7 +120,7 @@ test("preview and production indexing policies are internally consistent", async
 test("the store is linked from every page, in the closest language", async () => {
   for (const [prefix, language] of [["", ""], ["zh-hant", "/zh-hant"], ["zh-hans", "/zh-hant"]]) for (const path of paths) {
     const html = await readFile(fileFor(prefix ? localizedPath(prefix, path) : path), "utf8");
-    assert.match(html, new RegExp(`<nav id="main-navigation"[^>]*><a href="https?://[^"/]+${language || "/"}"`), `${prefix}${path}`);
+    assert.match(html, new RegExp(`<nav id="main-navigation"(?:(?!</nav>)[\\s\\S])*<a href="https?://[^"/]+${language || "/"}"`), `${prefix}${path}`);
   }
   const home = await readFile("dist/index.html", "utf8");
   for (const path of ["modules", "chips", "systems", "custom"]) assert.match(home, new RegExp(`href="https?://[^"/]+/${path}"`));
@@ -151,21 +153,36 @@ test("no analytics, remote fonts or internal design documents ship in HTML", asy
   }
 });
 
-test("professional products and unreleased Canvas keep an honest route to enquiry", async () => {
-  const catalogue = await readFile("dist/products.html", "utf8");
-  for (const slug of ["ambulance-ai", "intelligent-operator", "laofu-canvas", "anchor"]) {
-    assert.ok(catalogue.includes(`href="/products/${slug}"`));
-  }
+test("solutions state their stage, apps link to their stores, and every solution leads to an enquiry", async () => {
+  const software = await readFile("dist/products.html", "utf8");
+  for (const slug of ["laofu-canvas", "anchor"]) assert.ok(software.includes(`href="/products/${slug}"`));
+  const solutions = await readFile("dist/solutions.html", "utf8");
   for (const slug of ["ambulance-ai", "intelligent-operator"]) {
+    assert.ok(solutions.includes(`href="/products/${slug}"`));
     const html = await readFile(`dist/products/${slug}.html`, "utf8");
     assert.match(html, /Current capabilities/);
     assert.match(html, /English-language adaptation/);
     assert.match(html, /mailto:hello@fuyera.com\?subject=/);
     assert.doesNotMatch(html, /Buy now|Download now|clinically validated|certified medical/i);
   }
+  for (const file of ["index", "solutions", "solutions/vehicle-disinfection"]) {
+    const html = await readFile(`dist/${file}.html`, "utf8");
+    assert.match(html, /prototype testing/);
+    assert.doesNotMatch(html, /kills|99\.9|sterili|certified for|CE marked/i);
+  }
+  const detail = await readFile("dist/solutions/vehicle-disinfection.html", "utf8");
+  assert.match(detail, /href="\/contact\?topic=vehicle-disinfection"/);
+  assert.match(detail, /rules differ by country/);
   const canvas = await readFile("dist/products/laofu-canvas.html", "utf8");
-  assert.match(canvas, /Release pending/);
-  assert.doesNotMatch(canvas, /href="https:\/\/apps.apple.com/);
+  assert.match(canvas, /href="https:\/\/apps.apple.com\/app\/laofu-canvas\/id6812587926"/);
+  assert.doesNotMatch(canvas, /pending/i);
+});
+
+test("the English edition contains no Chinese outside the company name and language menu", async () => {
+  for (const path of [...paths, "/404"]) {
+    const html = (await readFile(fileFor(path), "utf8")).replace(/<details class="language-switcher"[\s\S]*?<\/details>/g, "").replaceAll("孚烨纳智能科技有限公司", "");
+    assert.doesNotMatch(html, /[\u3400-\u9fff]/, path);
+  }
 });
 
 const languagePaths = ["zh-hant", "zh-hans"];

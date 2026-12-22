@@ -7,20 +7,20 @@ export default function Company() {
     <>
       <PageIntro
         eyebrow={t("FUYERA INTELLIGENCE")}
-        title={t("Hardware, software and working systems.")}
+        title={t("We build smart devices and AI systems.")}
       >
-        <p>{t("Fuyera supplies hardware, develops software and builds AI systems for engineering teams, businesses and individual users.")}</p>
+        <p>{t("Fuyera develops controllers, cloud software, mobile apps and AI workflows, and joins them into systems that people can operate.")}</p>
       </PageIntro>
       <section className="section section-after-intro">
         <div className="container company-editorial">
           <div className="company-statement">
             <p className="eyebrow">{t("OUR FOCUS")}</p>
-            <h2>{t("Three lines of work.")}<br />{t("Clear responsibilities.")}</h2>
+            <h2>{t("One system,")}<br />{t("not separate parts.")}</h2>
           </div>
           <div>
-            <p className="large-copy">{t("We supply modules, boards and sourced parts, build custom hardware and software, and take AI systems from prototype to pilot.")}</p>
-            <p>{t("Project work covers ambulance mission records and operator assistance. Our own apps cover Mac screen annotation and intentional phone use. Each has its own users, release status and support arrangements.")}</p>
-            <a className="text-link" href={localHref("/products")}>{t("Explore our products")}<Arrow />
+            <p className="large-copy">{t("A device is only useful when someone can see what it is doing, understand a problem and act on it. We work on that whole path.")}</p>
+            <p>{t("You can start anywhere: use a solution we already have, ask us to build one, or buy a single board and do the rest yourself.")}</p>
+            <a className="text-link" href={localHref("/solutions")}>{t("See our solutions")}<Arrow />
             </a>
           </div>
         </div>
@@ -30,20 +30,21 @@ export default function Company() {
           <p className="eyebrow">{t("WHAT WE WORK ON")}</p>
           <div className="company-principles">
             <article>
-              <h2>{t("Hardware")}</h2>
+              <h2>{t("Solutions")}</h2>
+              <p>{t("Ambulance disinfection management, connected equipment, and emergency mission and call records. Each is adapted and checked for its site.")}</p>
+            </article>
+            <article>
+              <h2>{t("AI & custom development")}</h2>
+              <p>{t("AI workflows, consoles, apps, firmware and boards built for one customer’s job, with the scope and handover agreed first.")}</p>
+            </article>
+            <article>
+              <h2>{t("Hardware store")}</h2>
               <p>{t("Modules, boards and computers are sold through the Fuyera store. Parts lists, quantities and custom hardware are quoted for each request.")}</p>
-            </article>
-            <article>
-              <h2>{t("Software products")}</h2>
-              <p>{t("Anchor is available on the App Store. laofu canvas is prepared for public release. Their product pages provide platform, feature and support information.")}</p>
-            </article>
-            <article>
-              <h2>{t("Professional systems")}</h2>
-              <p>{t("Ambulance AI System and Intelligent Operator Assistant are discussed as project solutions, with adaptation and validation for the intended environment.")}</p>
             </article>
           </div>
           <a className="text-link section-link" href={localHref("/technology")}>{t("Explore our engineering capabilities")}<Arrow />
           </a>
+          <p>{t("We also publish two apps for personal use, laofu canvas and Anchor.")} <a href={localHref("/products")}>{t("See our software")}</a></p>
         </div>
       </section>
       <section className="section">

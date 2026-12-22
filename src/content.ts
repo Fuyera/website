@@ -8,6 +8,7 @@ export const site = {
   store: import.meta.env.VITE_STORE_URL || "https://store.fuyera.com",
   email: "hello@fuyera.com",
   appStore: "https://apps.apple.com/gb/app/fuyera-anchor/id6761323790",
+  macAppStore: "https://apps.apple.com/app/laofu-canvas/id6812587926",
   anchorPrivacy: "https://anchor.fuyera.com/privacy",
 };
 
@@ -44,14 +45,24 @@ export const storeLines = [
 
 export const pages = {
   "/": {
-    title: "AI hardware, software & systems engineering — Fuyera",
+    title: "Smart devices and AI systems — Fuyera",
     description:
-      "Buy modules and boards, source a complete BOM, or have Fuyera build custom hardware, software and AI systems around your needs.",
+      "Fuyera builds connected devices, cloud software and AI workflows. Use a ready-made solution, have a system built, or buy the hardware.",
+  },
+  "/solutions": {
+    title: "Solutions — Fuyera",
+    description:
+      "Ambulance disinfection management, connected equipment, and emergency mission and call records, with the current stage of each solution.",
+  },
+  "/solutions/vehicle-disinfection": {
+    title: "Ambulance disinfection management — Fuyera",
+    description:
+      "Run disinfection from a touchscreen in the vehicle and follow every run in a web console or on a phone.",
   },
   "/products": {
-    title: "Projects & software — Fuyera",
+    title: "Our software — Fuyera",
     description:
-      "Explore Ambulance AI System, Intelligent Operator Assistant, laofu canvas and Anchor. Product capabilities, release status and project-based delivery through Fuyera.",
+      "Apps published by Fuyera: laofu canvas for marking up your Mac screen, and Anchor for intentional phone use.",
   },
   "/products/anchor": {
     title: "Anchor — Intentional phone use | Fuyera",
@@ -71,12 +82,12 @@ export const pages = {
   "/products/laofu-canvas": {
     title: "laofu canvas — Write and explain on screen | Fuyera",
     description:
-      "A native macOS screen annotation tool. Write, highlight and explain over existing content with eight tools and local persistence. Release pending.",
+      "A native macOS screen annotation tool. Write, highlight and explain over existing content with eight tools and local persistence. Available on the Mac App Store.",
   },
   "/services": {
-    title: "Custom hardware, software & integration — Fuyera",
+    title: "AI & custom development — Fuyera",
     description:
-      "Change a board, adapt a product, connect a workflow or build a prototype. Explore hardware, software and integration services with Fuyera.",
+      "Have AI workflows, connected equipment, software or custom hardware built around one clear job.",
   },
   "/technology": {
     title: "Engineering capabilities — Fuyera",
@@ -86,7 +97,7 @@ export const pages = {
   "/company": {
     title: "Company — Fuyera Intelligence",
     description:
-      "Meet Fuyera, a company registered in Hong Kong. We work on hardware, software and AI systems, from a single board to a complete project.",
+      "Meet Fuyera, a company registered in Hong Kong. We build smart devices and the software and AI systems that work with them.",
   },
   "/contact": {
     title: "Contact — Fuyera",

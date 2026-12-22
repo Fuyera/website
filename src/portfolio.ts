@@ -101,7 +101,7 @@ export const engineeringCases = [
     description: "Draw over slides, documents and videos on your Mac, then switch back to the app underneath.",
     action: "Explore Canvas",
     scenario: ["Explain a point while keeping a document or video in view.", "Draw on a separate layer, then hide the ink to return to the app.", "Bring the marks back when you want to continue explaining."],
-    evidence: "Native macOS software with drawing, pass-through and local recovery. Public release is pending; the scene image is an illustration.",
+    evidence: "Native macOS software with drawing, pass-through and local recovery. Available on the Mac App Store; the scene image is an illustration.",
     capabilities: [
       [
         "System-level interaction",
@@ -117,7 +117,7 @@ export const engineeringCases = [
       ],
     ],
     limit:
-      "Release pending. The first version supports one display and on-screen annotation; AI and OCR are outside this version.",
+      "Available on the Mac App Store. The first version supports one display and on-screen annotation; AI and OCR are outside this version.",
   },
 ] as const;
 export type EngineeringCase = (typeof engineeringCases)[number];

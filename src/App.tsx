@@ -6,12 +6,15 @@ import Company from "./pages/Company";
 import { Contact, Support } from "./pages/Contact";
 import { Privacy, Terms, NotFound } from "./pages/Legal";
 import { Ambulance, IntelligentOperator, Canvas } from "./pages/Solutions";
+import { SolutionOverview, VehicleDisinfection } from "./pages/SolutionOverview";
 import type { PagePath } from "./content";
 import { LanguageContext, translate } from "./i18n";
 import type { Locale } from "./i18n";
 
 const routes = {
   "/": Home,
+  "/solutions": SolutionOverview,
+  "/solutions/vehicle-disinfection": VehicleDisinfection,
   "/products": Products,
   "/products/anchor": Anchor,
   "/products/ambulance-ai": Ambulance,
