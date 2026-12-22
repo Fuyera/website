@@ -1,11 +1,13 @@
 import { useEffect, useRef } from "react";
 import { locales, localeNames, localizedHref, useLanguage } from "../../i18n";
-import { useBrowserLocation } from "../../browser-location";
+import { useBrowserLocation, useInitialLocation } from "../../browser-location";
 
 export function LanguageSwitcher({ path }: { path: string }) {
   const { locale, t } = useLanguage();
   const details = useRef<HTMLDetailsElement>(null);
-  const currentLocation = useBrowserLocation() || path;
+  const initial = useInitialLocation();
+  const location = useBrowserLocation();
+  const currentLocation = location || initial || path;
   useEffect(() => {
     function closeOutside(event: PointerEvent) {
       if (details.current && !details.current.contains(event.target as Node)) {
@@ -15,6 +17,12 @@ export function LanguageSwitcher({ path }: { path: string }) {
     document.addEventListener("pointerdown", closeOutside);
     return () => document.removeEventListener("pointerdown", closeOutside);
   }, []);
+  const links = (href: string) => locales.map((language) => (
+    <a key={language} href={localizedHref(href, language)} hrefLang={language}
+      lang={language} aria-current={language === locale ? "true" : undefined}>
+      {localeNames[language]}
+    </a>
+  ));
   return (
     <details className="language-switcher" ref={details} onKeyDown={(event) => {
       if (event.key === "Escape" && details.current) {
@@ -35,13 +43,12 @@ export function LanguageSwitcher({ path }: { path: string }) {
         {localeNames[locale]}
       </summary>
       <nav aria-label={t("Language")}>
-        {locales.map((language) => (
-          <a key={language} href={localizedHref(currentLocation, language)} hrefLang={language}
-            lang={language} aria-current={language === locale ? "true" : undefined}
-            >
-            {localeNames[language]}
-          </a>
-        ))}
+        {/* A fragment never reaches the server. CSS :target selects the right
+            links until the browser can supply its full location. */}
+        {!location && path === "/contact" ? <>
+          <span className="project-languages">{links(currentLocation)}</span>
+          <span className="sales-languages">{links(currentLocation + "#hardware-enquiries")}</span>
+        </> : links(currentLocation)}
       </nav>
     </details>
   );

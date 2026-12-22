@@ -2,16 +2,17 @@
 // Unknown topics, including the legacy Anchor enquiry, use the general template.
 export const enquiryDrafts: Record<string, string[]> = {
   "": [
-    "We’d like to [build or improve something] for [users] in [country].",
-    "We currently have [equipment or software]. Our priority is to [desired outcome].",
-    "We hope to start by [date]. Our main constraints are [budget, time or other limits].",
+    "We’d like to [build or improve something]. We currently use [equipment or software].",
     "Could you advise on a suitable first step and what you need for an initial quote?"
   ],
   "connected-equipment": [
-    "We’d like to connect [equipment] at [sites and country] so we can [what you need to monitor or control].",
-    "We use [controller and interfaces, if known]. We need to keep [existing hardware or functions].",
-    "We’d like to run a pilot on [number of machines] by [date].",
-    "Can we reuse our existing controller? What would you need for an initial quote?"
+    "We use [equipment] and would like to [monitor or control something].",
+    "Can we reuse our existing controller? Please let us know what you need to assess the project and prepare an initial quote."
+  ],
+  "firmware": [
+    "We need firmware for [device or board model] to [describe the function]. We’d like to keep the existing hardware.",
+    "Current firmware version: [if known].\r\nAcceptance test: [expected result, if agreed].",
+    "Could you let us know what you need to assess feasibility and provide an initial quote?"
   ],
   "hardware-engineering": [
     "We’d like to adapt [board, display or enclosure] for use in [country and conditions].",

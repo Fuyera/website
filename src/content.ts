@@ -67,7 +67,7 @@ export const pages = {
   },
   "/solutions/connected-equipment": {
     title: "Equipment connectivity & remote monitoring — Fuyera",
-    description: "Add remote monitoring to existing machines. See when you can keep the controller, what to check and how to test recovery after a network outage.",
+    description: "Compare three ways to connect existing equipment. See when to keep the controller, change the firmware or replace hardware, and plan an outage test.",
     socialImage: "connected",
     breadcrumb: "Connected equipment",
   },
@@ -104,12 +104,12 @@ export const pages = {
   },
   "/services": {
     title: "Custom controller, firmware & software engineering — Fuyera",
-    description: "Discuss custom controllers, firmware, equipment software or AI integration. Review project inputs, deliverables and acceptance criteria before requesting a quote.",
+    description: "Explore firmware development for existing hardware, custom controllers and software integration. See what we need, what we deliver and how to test it.",
     socialImage: "services",
   },
   "/technology": {
     title: "Connected equipment engineering & validation — Fuyera",
-    description: "See how Fuyera defines interfaces, tests recovery after network outages and documents acceptance criteria for connected equipment.",
+    description: "See how Fuyera defines equipment interfaces, plans tests for network outages and documents acceptance criteria.",
     socialImage: "company",
   },
   "/company": {
@@ -119,7 +119,7 @@ export const pages = {
   },
   "/contact": {
     title: "Discuss an equipment or AI project — Fuyera",
-    description: "Prepare an email enquiry about controllers, firmware or AI integration. Contact Fuyera sales about hardware availability or a bill of materials (BOM).",
+    description: "Contact Fuyera about equipment connectivity, firmware development or software integration. For parts availability or a bill of materials review, contact hardware sales.",
     socialImage: "contact",
   },
   "/support": {
@@ -157,13 +157,24 @@ export const services = [
   {
     id: "hardware-engineering",
     name: "Hardware customisation",
-    short: "Adapt the board, display, enclosure or firmware to fit your product.",
+    short: "Adapt a board, display or enclosure to fit your product.",
     audience: "A good starting point if a standard board lacks an interface or won’t fit your enclosure.",
     input: "A reference product or sketch, required interfaces, operating conditions and estimated quantities.",
     deliverable: "A working prototype and any design files listed in the quote.",
     acceptance: "We check the dimensions and test each required function under the specified operating conditions.",
     detailLabel: "Costs and ownership",
     boundary: "We confirm any costs for certification, moulds or other production tooling, along with minimum order quantities and ownership of the design files.",
+  },
+  {
+    id: "firmware",
+    name: "Firmware development",
+    short: "Develop new firmware or update existing code without changing the hardware.",
+    audience: "For example, you may need to change how a controller logs readings or responds to a lost connection.",
+    input: "The device or board model, the functions you need and the current firmware version, if known.",
+    deliverable: "We agree which firmware build, update instructions and test records to include in the handover.",
+    acceptance: "We agree on a repeatable test, check the firmware on your hardware and record the results and any limitations.",
+    detailLabel: "Access and feasibility",
+    boundary: "We first check whether the build tools, source code and a test device are available. Please leave code and credentials out of the first email.",
   },
   {
     id: "workflow-engineering",

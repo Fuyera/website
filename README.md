@@ -24,7 +24,7 @@ Open http://127.0.0.1:4173. The preview server binds only to the local machine. 
 
 ## Static output and production
 
-React renders every route to HTML at build time, then hydrates navigation, illustrative product interactions and email-copy controls. Pages have their own metadata, canonical URLs and social preview image. `dist/` is the deployable directory; source documents are not copied into it.
+React renders every route to HTML at build time, then hydrates navigation, illustrative product interactions and email-copy controls. Pages have their own metadata, canonical URLs and social preview image. The release includes `dist/` and the request handler configured in `wrangler.toml`. Hosting the directory alone loses the initial selection on shared links.
 
 ```sh
 npm run build:production
@@ -33,7 +33,7 @@ npm test
 
 This creates an indexable build locally. The production checks reject preview URLs, unexpected store settings and inconsistent indexing directives, canonical URLs or sitemap entries. The existing Cloudflare Workers Builds pipeline also selects production when its injected `WORKERS_CI=1` and `WORKERS_CI_BRANCH=main` values are both present. Local builds and other branches default to `noindex`. An explicit `SITE_ENV` takes precedence; use `SITE_ENV=preview` to force a preview or `npm run build:production` for a manual production build.
 
-The existing Cloudflare Worker name is preserved in `wrangler.toml`. Static assets use extensionless URLs, drop trailing slashes and serve a custom 404. Confirm the current domain, deployment project, build command, active version and rollback target before publishing. Local preview tests do not validate Cloudflare’s live configuration.
+The existing Cloudflare Worker name is preserved in `wrangler.toml`. The Worker selects prerendered HTML for home and contact links in each language and blocks direct access to `/_selections/`. Other pages use normal asset routing with extensionless URLs, no trailing slashes and a custom 404. Use `wrangler dev --local` after a build to check the asset binding locally. Confirm the current domain, deployment project, build command, active version and rollback target before publishing. Local preview tests do not validate Cloudflare’s live configuration.
 
 For review after a production-build check, run `npm run build` again to restore the preview indexing policy. The local preview server always adds `X-Robots-Tag: noindex, nofollow`, even when serving a production build.
 
@@ -42,14 +42,14 @@ For review after a production-build check, run `npm run build` again to restore 
 - `src/content.ts`: public facts, links, route metadata and service descriptions.
 - `src/pages/`: sixteen public pages plus 404, in three languages (51 HTML files).
 - `src/i18n.ts` and `src/locales/zh.json`: locale routing and reviewed Simplified/Traditional Chinese copy.
-- `src/enquiry-drafts.ts` and `src/email.ts`: buyer email templates, mail links and a single clipboard block with the recipient, subject and message.
+- `src/enquiry-topics.ts`, `src/enquiry-drafts.ts` and `src/email.ts` define project choices, email templates, mail links and text for copying a full draft or individual fields.
 - `src/solutions.ts`: solution, AI work and getting-started copy.
 - `src/components/site/`: navigation, footer, home carousel, system illustration and shared sections.
 - `src/index.css`: responsive design and reduced-motion rules.
 - `scripts/build.mjs` and `scripts/production-checks.mjs` generate and validate static HTML, metadata, structured data, the sitemap and indexing policy.
 - `public/downloads/pump-outage.csv` and the corresponding Chinese downloads provide blank worksheets for the proposed test. The observation and evidence columns are intentionally empty.
 - `scripts/social-copy.mjs`: captions shared by the social image generator and HTML metadata. After changing them, regenerate the images with `scripts/social-cards.mjs` as described in `ASSET_SOURCES.md`.
-- `scripts/preview.mjs`: local static preview with proper 404 status.
+- `scripts/selection.mjs` chooses the same private HTML view for `scripts/worker.mjs` and the loopback server in `scripts/preview.mjs`.
 - `tests/enquiry.browser.mjs`: optional Chromium checks for drafts, delayed touch interaction, script loading failures, static product examples, manual copy and language changes. With Playwright and its Chromium browser available, run `node --test tests/enquiry.browser.mjs` after building. The tests use only the local preview and never send email.
 - `tests/site.test.mjs`: static content, internal links, routing and indexing checks.
 - `ASSET_SOURCES.md`: product image provenance and font licences.
@@ -68,7 +68,7 @@ The hardware store at `store.fuyera.com` is a separate system with its own repos
 
 English is the default at the existing URLs. Traditional Chinese uses `/zh-hant` and Simplified Chinese uses `/zh-hans`; the same product and service paths follow each prefix. The header language picker uses native links that retain the current page, query and anchor, including when copied or opened in a new tab. Internal navigation keeps the selected language. No automatic browser-language redirect, language cookie or storage is used.
 
-Project links carry an allowlisted topic to the contact page. The static page offers a general email draft and native mobile navigation. The selector becomes available once the current URL and language are ready. The on-page questions guide the buyer. The mail link, preview and clipboard share the same localised subject and buyer-written draft. If copying fails, the page selects the draft or address for manual copying. The URL preserves the selection across languages and history. Use `alarm-review` for alarm summaries and `ai-integration` for system integration. Unknown topics fall back to the general enquiry. The home carousel uses `example` to preserve the active solution and its contact link. Canonical URLs omit both parameters.
+The initial HTML for a shared link already contains the selected home example (`?example=hardware`, for instance) or enquiry (`?topic=firmware`). The mail link and native preview work before scripts load. Once interactive, visitors can change topics and copy the full email, address, subject or message. Failed copies fall back to selected text. Use `firmware` for work on existing hardware, `hardware-engineering` for board or enclosure changes, `alarm-review` for alarm summaries and `ai-integration` for system integration. Unknown topics fall back to the general enquiry. Language links retain the selection. The canonical URLs and sitemap cover only the base pages.
 
 Hardware and BOM enquiries use `site.salesEmail` while the catalogue is in preview. The catalogue remains browsable. Keep enquiry links on the website until the store's form destination and status are verified.
 

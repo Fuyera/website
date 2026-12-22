@@ -95,7 +95,8 @@ test("structured data matches the organisation, language and visible solution tr
     if (path === "/services") {
       const list = page.mainEntity;
       assert.equal(list["@type"], "ItemList");
-      assert.equal(list.itemListElement.length, 4);
+      assert.equal(list.itemListElement.length, 5);
+      assert.ok(list.itemListElement.some(({ item }) => item.url === page.url + "#firmware"));
       for (const { item } of list.itemListElement) {
         assert.equal(item["@type"], "Service");
         assert.equal(item.provider["@id"], org["@id"]);
@@ -104,6 +105,12 @@ test("structured data matches the organisation, language and visible solution tr
         assert.ok(section && decodeText(section).includes(item.name), item.url);
         assert.ok(decodeText(section).includes(item.description), item.url);
       }
+    }
+    if (path === "/solutions/connected-equipment") {
+      assert.equal(page.mainEntity["@type"], "Service");
+      assert.equal(page.mainEntity.url, page.url);
+      assert.equal(page.mainEntity.provider["@id"], org["@id"]);
+      assert.equal(page.mainEntity.description, page.description);
     }
     if (path.startsWith("/solutions/")) {
       assert.equal(breadcrumb["@type"], "BreadcrumbList");
@@ -226,7 +233,7 @@ test("contact and support use genuine email actions without pretend submission",
     const params = new URL(links[0]).searchParams;
     assert.ok(params.get("subject"));
     const body = params.get("body");
-    assert.equal(body.split("\r\n\r\n").length, 6);
+    assert.equal(body.split("\r\n\r\n").length, 4, "A general introduction needs only a short message and next step");
     assert.match(body, prefix ? /［.+］/ : /We’d like to \[.+\]/);
     assert.doesNotMatch(body, /What would you like to build/);
     assert.match(contact, /class="draft-preview"/);
@@ -247,6 +254,60 @@ test("static pages expose working navigation and a general draft before scripts 
     assert.match(html, /class="inquiry-topic-picker" hidden/);
     assert.match(html, /<select id="enquiry-topic"[^>]* disabled/);
     assert.match(html, /<h2 aria-live="polite">(General project enquiry|通用项目咨询|一般項目查詢)<\/h2>/);
+  }
+});
+
+test("shared URLs serve the chosen example and enquiry in the initial HTML, with canonical metadata", async () => {
+  for (const prefix of ["", "/zh-hans", "/zh-hant"]) {
+    const contact = prefix + "/contact";
+    const home = prefix || "/";
+    const contactHtml = await readFile(fileFor(contact), "utf8");
+    const topics = [...contactHtml.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]);
+    assert.ok(topics.includes("firmware"));
+    const subjects = new Set();
+    for (const id of [...topics, "anchor"]) {
+      const url = contact + "?topic=" + id;
+      const response = await fetch(base + url);
+      const html = await response.text();
+      assert.equal(response.status, 200);
+      assert.ok(html.includes(`data-selection="${url}"`));
+      assert.ok(html.includes(`rel="canonical" href="https://fuyera.com${contact}"`));
+      assert.ok(html.match(/<option value="([^"]+)" selected/)[1] === id);
+      const subject = new URL(decode(html.match(/href="(mailto:hello@fuyera.com\?[^"]+)"/)[1])).searchParams.get("subject");
+      assert.equal(subject, decodeText(html.match(/class="draft-preview".*?<strong>(.*?)<\/strong>/s)[1]));
+      if (prefix) assert.match(subject, /[\u3400-\u9fff]/);
+      subjects.add(subject);
+    }
+    assert.equal(subjects.size, topics.length + 1);
+    for (const [id, target] of Object.entries({
+      controller: "?topic=connected-equipment", monitoring: "?topic=vehicle-disinfection",
+      review: "?topic=alarm-review", hardware: "#hardware-enquiries",
+    })) {
+      const html = await (await fetch(base + home + "?example=" + id)).text();
+      assert.ok(html.includes(`class="slide slide-${id}" aria-hidden="false"`));
+      assert.ok(html.includes(`class="button" href="${contact}${target}"`));
+      assert.ok(html.includes(`rel="canonical" href="https://fuyera.com${home}"`));
+      if (id === "hardware") {
+        assert.ok(html.includes('as="image" href="/images/hardware-kit.webp" fetchPriority="high"'));
+        assert.ok(html.includes(".slide-hardware img{background:url(data:image/webp;base64,"));
+      }
+    }
+  }
+});
+
+test("selection assets are internal, unknown topics fall back and campaign tags stay out of drafts", async () => {
+  const url = "/contact?topic=firmware&ref=product%20guide&utm_source=mail&extra=private-value";
+  const html = await (await fetch(base + url)).text();
+  assert.ok(html.includes('data-selection="/contact?topic=firmware&amp;ref=product+guide&amp;utm_source=mail"'));
+  assert.ok(html.includes('href="/zh-hant/contact?topic=firmware&amp;ref=product+guide&amp;utm_source=mail"'));
+  assert.doesNotMatch(html, /private-value/);
+  assert.doesNotMatch(html.split("</head>")[0], /utm_source|_selections/);
+  assert.doesNotMatch(html.match(/href="mailto:[^"]+"/)[0], /utm_source|product\+guide/);
+  assert.equal((await fetch(base + "/_selections/en/topic/firmware")).status, 404);
+  for (const route of ["/contact?topic=absent", "/solutions?topic=firmware", "/?example=absent"]) {
+    const response = await fetch(base + route);
+    assert.equal(response.status, 200);
+    assert.doesNotMatch(await response.text(), /data-selection=/);
   }
 });
 
@@ -286,7 +347,7 @@ test("all project links have a selectable enquiry topic in each language", async
       }
     }
     assert.deepEqual(topics, incoming);
-    for (const id of ["workflow-engineering", "product-engineering", "ambulance-ai", "intelligent-operator", "ai-integration", "alarm-review"]) {
+    for (const id of ["workflow-engineering", "product-engineering", "ambulance-ai", "intelligent-operator", "ai-integration", "alarm-review", "firmware"]) {
       assert.ok(topics.has(id), id);
     }
   }
@@ -538,7 +599,7 @@ test("service and prototype enquiries preserve the buyer’s choice in all langu
       assert.doesNotMatch(footer, /contact\?topic=/);
     }
     const sections = [...services.matchAll(/<article class="service-detail" id="([^"]+)">([\s\S]*?)<\/article>/g)];
-    assert.equal(sections.length, 4);
+    assert.equal(sections.length, 5);
     for (const [, id, section] of sections) {
       assert.ok(section.split("</dl>")[1].includes(`href="${prefix}/contact?topic=${id}"`), id);
     }

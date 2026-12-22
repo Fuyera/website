@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
+import { attribution, selectionAsset, selectionDirectory, withAttribution } from "./selection.mjs";
 const root = resolve("dist");
 const port = Number(process.env.PORT || 4173);
 const types = {
@@ -52,7 +53,7 @@ export const server = createServer(async (req, res) => {
     }
     let file = pathname === "/" ? resolve(root, "index.html") : candidate;
     let status = 200;
-    if (/^\/(?:zh-hant\/|zh-hans\/)?404(?:\.html)?$/.test(pathname)) {
+    if (pathname.startsWith(selectionDirectory) || /^\/(?:zh-hant\/|zh-hans\/)?404(?:\.html)?$/.test(pathname)) {
       file = notFoundFile;
       status = 404;
     } else {
@@ -80,13 +81,20 @@ export const server = createServer(async (req, res) => {
         }
       }
     }
-    const content = await readFile(file);
+    const selected = selectionAsset(url);
+    const content = selected
+      ? await readFile(root + selected + ".html").catch(error => {
+          if (error.code === "ENOENT") return readFile(file);
+          throw error;
+        })
+      : await readFile(file);
     res.writeHead(status, {
       "Content-Type": types[extname(file)] || "application/octet-stream",
       "X-Robots-Tag": "noindex, nofollow",
       "X-Content-Type-Options": "nosniff",
     });
-    res.end(req.method === "HEAD" ? undefined : content);
+    const query = selected && attribution(url);
+    res.end(req.method === "HEAD" ? undefined : query ? withAttribution(content.toString(), query) : content);
   } catch {
     res.writeHead(400);
     res.end("Bad request");

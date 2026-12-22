@@ -1,7 +1,10 @@
 name = "aged-dust-2d44"
+main = "scripts/worker.mjs"
 compatibility_date = "2025-01-01"
 
 [assets]
+binding = "ASSETS"
+run_worker_first = ["/", "/zh-hans", "/zh-hant", "/contact", "/zh-hans/contact", "/zh-hant/contact", "/_selections/*"]
 directory = "./dist"
 html_handling = "drop-trailing-slash"
 not_found_handling = "404-page"

@@ -2886,13 +2886,15 @@ h2 + .flagship { margin-top: 40px; }
 .alarm-output span { color: var(--muted); }
 .slide-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 46px; gap: 22px; padding-bottom: 14px; }
 .slide-controls :is(button,a) { background: none; border: 0; border-top: 2px solid #a8b2ba; padding: 15px 0; min-width: 0; min-height: 48px; overflow-wrap: anywhere; text-align: left; font-size: 17px; font-weight: 600; color: #435161; }
-.slide-controls button:is(:hover,[aria-pressed="true"]) { border-color: var(--blue); color: var(--ink); }
+.slide-controls button:is(:hover,[aria-pressed="true"]), .slide-controls a[aria-current] { border-color: var(--blue); color: var(--ink); }
 .slide-controls button:hover { color: #173f99; }
 .slide-controls .slide-pause { display: grid; place-items: center; padding: 0; color: var(--text); }
 /* The server renders a static example with direct links. Native scrolling
    is safe only once the enquiry and language links follow the track. */
 .slides:not([data-ready]) { overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; }
+.slides:not([data-ready]) .slide[aria-hidden="false"] { order: -1; }
 .slides:not([data-ready]) .slide[aria-hidden="true"] { visibility: hidden; }
+.slide-controls:has(> a) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .slide-controls a { display: flex; align-items: center; text-underline-offset: 4px; }
 .slide figcaption a { display: none; }
 .home-carousel + .section { padding-block: clamp(48px, 5vw, 76px) clamp(60px, 6vw, 88px); }
@@ -2926,13 +2928,12 @@ h2 + .flagship { margin-top: 40px; }
   .showcase h1:lang(zh) { max-width: 14em; }
   .showcase-copy p { max-width: 55ch; margin-top: 16px; font-size: 18px; }
   .showcase .home-actions { margin-top: 20px; }
-  .showcase .home-actions .text-link { display: none; }
+  .showcase .home-actions .text-link { color: #173f79; }
   .slides { width: min(100%, 620px); margin-inline: auto; }
   .slide-visual { padding-block: 8px; }
   .slide figcaption { margin-top: 4px; }
   .slide { position: relative; }
-  .slide figcaption a { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 44px; color: #173f79; font-size: 15px; font-weight: 600; text-underline-offset: 4px; }
-  .slide figcaption a::after { content: ""; position: absolute; inset: 0; }
+  .slide figcaption a { display: block; position: absolute; inset: 0; }
   .slide-monitoring .scene-console, .alarm-review { width: 100%; }
   .slide-monitoring .scene-main { padding: 16px 20px; }
   .slide-monitoring .scene-counts { margin-block: 8px; }
@@ -2944,10 +2945,10 @@ h2 + .flagship { margin-top: 40px; }
 }
 @media (max-width: 640px) {
   .header-inner { min-height: 64px; }
-  .showcase { padding: 30px 0 18px; gap: 16px; }
+  .showcase { padding: 26px 0 18px; gap: 8px; }
   .showcase h1 { font-size: clamp(29px, 8.1vw, 40px); line-height: 1.12; }
   .showcase h1:lang(zh) { max-width: 10em; }
-  .showcase .home-actions { gap: 6px 14px; }
+  .showcase .home-actions { margin-top: 16px; gap: 3px 14px; }
   .showcase .button, .showcase .text-link { font-size: 15px; gap: 6px; }
   .showcase .button { min-height: 46px; padding: 9px 12px; }
   .showcase-copy p { font-size: 17px; margin-top: 14px; }
@@ -2972,6 +2973,7 @@ h2 + .flagship { margin-top: 40px; }
   .alarm-output span { font-size: 13px; }
   .alarm-output { line-height: 1.3; }
   .slide-controls { grid-template-columns: repeat(2, minmax(0, 1fr)) 44px; gap: 4px 12px; }
+  .slide-controls:has(> a) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slide-controls :is(button,a) { font-size: 16px; padding-block: 8px; line-height: 1.4; }
   .slide-controls .slide-pause { grid-column: 3; grid-row: 1 / 3; align-self: center; min-height: 44px; }
   .home-carousel + .section { padding-block: 36px; }
@@ -2979,7 +2981,7 @@ h2 + .flagship { margin-top: 40px; }
 }
 @media (max-width: 380px) {
   .slide-controls { column-gap: 4px; }
-  .showcase .home-actions { gap: 10px; }
+  .showcase .home-actions { gap: 3px 10px; }
   .showcase .button, .showcase .text-link { font-size: 14px; }
   .showcase .button { padding-inline: 9px; }
   .showcase .button .arrow { display: none; }

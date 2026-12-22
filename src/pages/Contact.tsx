@@ -1,88 +1,14 @@
 import { emailDraft, projectDraft } from "../email";
+import { enquiryTopics } from "../enquiry-topics";
 import { DraftActions } from "../components/site/DraftActions";
 import { useLanguage } from "../i18n";
 import { site, services, storeHref } from "../content";
 import { flagship, otherSolutions } from "../solutions";
 import { engineeringCases } from "../portfolio";
-import { useBrowserLocation } from "../browser-location";
+import { useBrowserLocation, useInitialLocation } from "../browser-location";
 import { Arrow, LinkButton } from "../components/site/Site";
 import "./contact.css";
 
-const generalOutline = [
-  "What would you like to build or improve?",
-  "What do you have today, and what needs to change?",
-  "Who will use it, and in which country?",
-  "When would you like to start, and what constraints should we know about?",
-];
-const productionQuestions = [
-  "How many prototypes do you need? If known, include your estimated production volume and the period it covers.",
-  "What is your target date? Let us know whether non-confidential drawings or specifications are available.",
-];
-const enquiryTopics = [
-  { id: "", outline: generalOutline },
-  { id: "connected-equipment", outline: [
-    "What equipment do you have, and what would you like to monitor or control?",
-    "Which controller and interfaces does it use? Tell us what needs to stay in place.",
-    "How many machines and sites are involved, and in which country?",
-    "What would you like to test first, and when?",
-  ] },
-  { id: "hardware-engineering", outline: [
-    "Which board, display or enclosure do you want to adapt?",
-    "Which dimensions, connections or functions must stay the same?",
-    "What needs to change, and where will the hardware be used?",
-    ...productionQuestions,
-  ] },
-  { id: "vehicle-disinfection", outline: [
-    "In which country will the system be used, and how many vehicles are involved?",
-    "What equipment is already installed?",
-    "Which languages and user roles do you need?",
-    "Would you prefer cloud hosting or your own server? It’s fine if you haven’t decided yet.",
-    "What would you like to evaluate first, and when?",
-  ] },
-  { id: "workflow-engineering", outline: [
-    "Which product and version do you use? What settings or interfaces can you access?",
-    "Who will use it, and which language and terminology do they need?",
-    "What should change in the current interface or workflow?",
-    "Which devices or systems does it need to work with?",
-    "What would make the first version useful, and when do you need it?",
-  ] },
-  { id: "product-engineering", outline: [
-    "Who is the product for, and what problem should it solve?",
-    "What is the most important task for the first version?",
-    "Do you have a concept, design or existing prototype?",
-    "Which platforms, languages or interfaces do you need?",
-    "What would you like to test first, and what are your timing and budget constraints?",
-  ] },
-  { id: "ai-integration", outline: [
-    "Which systems or services do you want to connect?",
-    "What information should pass between them, and what should happen next?",
-    "Which interfaces and non-confidential documentation are available?",
-    "Are there hosting, data access or service-provider constraints?",
-    "How should we test the first integration, and when do you need it?",
-  ] },
-  { id: "alarm-review", name: "AI alarm review", outline: [
-    "Which alarms or records take the most time to review?",
-    "Where do the records come from? Describe the available data without sharing confidential information.",
-    "What should the summary show, and who will check it?",
-    "Which software should it work with, and are there hosting or data access constraints?",
-    "How would your team judge whether the first version is useful?",
-  ] },
-  { id: "ambulance-ai", outline: [
-    "Which mission records would your team like to review?",
-    "Which systems or devices would provide the events, and what interfaces are available?",
-    "Which languages and user roles do you need?",
-    "Where would the system run, and are there data access constraints?",
-    "What would you like to evaluate first, and when? Please describe the use case without sending patient information.",
-  ] },
-  { id: "intelligent-operator", outline: [
-    "What type of calls would your team like to review?",
-    "Which languages and organisation-specific terminology do you need?",
-    "Which call-handling system do you use, and what audio interfaces are available?",
-    "What information should the assistant highlight, and who will check it?",
-    "How would you evaluate the first version, and when? Please describe the use case without sending real call recordings or personal information.",
-  ] },
-  { id: "anchor", name: "Anchor", outline: generalOutline },
-];
 function enquiryName(id: string) {
   return services.find((entry) => entry.id === id)?.name
     ?? [flagship, ...otherSolutions].find((entry) => entry.id === id)?.name
@@ -103,8 +29,9 @@ const shortOptions: Record<string, string> = {
 
 export function Contact() {
   const { locale, t, localHref } = useLanguage();
+  const initial = useInitialLocation();
   const location = useBrowserLocation();
-  const topicId = new URL(location || "/contact", site.origin).searchParams.get("topic");
+  const topicId = new URL(location || initial || "/contact", site.origin).searchParams.get("topic");
   const selected = enquiryTopics.find(({ id }) => id === topicId) ?? enquiryTopics[0];
   const topic = enquiryName(selected.id);
   const draft = projectDraft(locale, selected.id, topic);
@@ -136,7 +63,7 @@ export function Contact() {
           {!location && (
             <div className="inquiry-placeholder">
               <span>{t("Email template")}</span>
-              <span>{t("General enquiry · Edit the subject in your email app.")}</span>
+              <span>{t(selected.id ? topic : "General enquiry · Edit the subject in your email app.")}</span>
             </div>
           )}
           <div className="inquiry-topic-picker" hidden={!location}>
@@ -151,14 +78,21 @@ export function Contact() {
               <a className="email-address" href={draft.href}>{draft.address}<Arrow diagonal /></a>
               <DraftActions key={selected.id} draft={draft} action="Open email draft" />
               <p className="small-note">{t(location
-                ? "Review the draft in your email app before sending. Using webmail? Copy the full email, then move the address and subject to the appropriate fields."
+                ? "Using webmail? Copy the full email or open the preview to copy each field. Nothing is sent from this page."
                 : "Open the draft in your email app or copy the details from the preview.")}</p>
+              <p className="inquiry-response">{t("We’ll review your request and let you know what we need to prepare an initial quote.")}</p>
             </div>
             <div className="contact-guidance">
-              <h2>{t("What to include")}</h2>
-              <p>{t("Answer only the questions that apply to your project.")}</p>
-              <ol className="inquiry-outline" id="project-outline">{selected.outline.map((line) => <li key={line}>{t(line)}</li>)}</ol>
-              <p className="small-note">{t("Please keep the first message brief. Don’t send passwords, confidential customer data or sensitive materials.")}</p>
+              <h2>{t("A short description is enough")}</h2>
+              <p>{t("Tell us what you have and what you’d like to change. You can leave the other details for later.")}</p>
+              <details className="inquiry-optional" key={selected.id}>
+                <summary>{t("Optional project details")}</summary>
+                <p>{t("Answer only the questions that apply to your project.")}</p>
+                <ol className="inquiry-outline" id="project-outline">{selected.outline.map((line) => <li key={line}>{t(line)}</li>)}</ol>
+              </details>
+              <p className="small-note">{t(selected.id === "firmware"
+                ? "Don’t send source code, credentials or confidential files in your first email. We’ll agree how to review technical materials if needed."
+                : "Please keep the first message brief. Don’t send passwords, confidential customer data or sensitive materials.")}</p>
             </div>
           </div>
           <div className="inquiry-next">

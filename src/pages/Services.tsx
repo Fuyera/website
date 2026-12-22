@@ -12,6 +12,7 @@ import {
 
 const serviceEnquiries: Record<string, string> = {
   "hardware-engineering": "Discuss hardware customisation",
+  firmware: "Discuss firmware development",
   "workflow-engineering": "Discuss product adaptation",
   "ai-integration": "Discuss system integration",
   "product-engineering": "Discuss a prototype",
@@ -63,6 +64,9 @@ export function Services() {
                 <h2>{t(s.name)}</h2>
                 <p className="lead">{t(s.short)}</p>
                 <p>{t(s.audience)}</p>
+                {s.id === "hardware-engineering" && (
+                  <a className="text-link" href="#firmware">{t("Firmware development")}<Arrow /></a>
+                )}
               </div>
               <div className="service-details-body">
                 <dl className="service-spec">

@@ -26,7 +26,21 @@ async function mobile(t, { width = 390, grant = false, scripts, disabled = false
     hasTouch: true, reducedMotion: "reduce", javaScriptEnabled: !disabled,
     permissions: grant ? ["clipboard-read", "clipboard-write"] : [],
   });
-  t.after(() => ctx.close());
+  const errors = [];
+  ctx.on("page", page => {
+    page.on("pageerror", error => {
+      // Some cases deliberately block the language module to exercise static HTML.
+      if (scripts && /Failed to fetch dynamically imported module|error loading dynamically imported module|Importing a module script failed/i.test(error.message)) return;
+      errors.push(error.message);
+    });
+    page.on("console", message => {
+      if (message.type() === "error" && /hydrat|server rendered HTML/i.test(message.text())) errors.push(message.text());
+    });
+  });
+  t.after(async () => {
+    await ctx.close();
+    assert.deepEqual(errors, [], "Pages must hydrate without runtime errors");
+  });
   await ctx.route("**/*", route => {
     const request = route.request();
     if (new URL(request.url()).origin !== base || request.method() !== "GET") return route.abort();
@@ -61,7 +75,8 @@ for (const language of languages) {
     await current(page, "");
     const direct = await page.context().newPage();
     const topics = await page.locator(picker + " option").evaluateAll(nodes => nodes.map(node => node.value));
-    assert.equal(topics.length, 10);
+    assert.equal(topics.length, 11);
+    assert.ok(topics.includes("firmware"));
     const bodies = new Set();
     const panel = page.locator(".email-panel");
     for (const id of topics) {
@@ -76,6 +91,12 @@ for (const language of languages) {
         assert.doesNotMatch(body, /prototype|production|样机|樣機|量产|量產/i);
       }
       if (id === "hardware-engineering") assert.match(body, language ? /原型|样机|樣機/ : /prototypes/);
+      if (id === "firmware") {
+        assert.match(subject, /firmware|固件|韌體/i);
+        assert.match(body, language ? /版本/ : /version/);
+        assert.match(body, language ? /[验驗]收/ : /Acceptance test/);
+        assert.doesNotMatch(body, /production|prototype|样机|樣機|量产|量產/i);
+      }
       bodies.add(body);
       await direct.goto(base + language + "/contact" + (id ? "?topic=" + id : ""));
       await current(direct, id);
@@ -98,6 +119,12 @@ for (const language of languages) {
     }
     assert.equal(bodies.size, topics.length);
     await panel.locator(".draft-preview summary").tap();
+    const { body, subject } = await readDraft(panel);
+    for (const [selector, expected] of [[".copy-body", body], [".copy-subject", subject]]) {
+      await panel.locator(selector).tap();
+      await page.waitForFunction(expected => navigator.clipboard.readText().then(text =>
+        text.replaceAll("\r", "") === expected), normalise(expected));
+    }
     await panel.locator(".copy-button").last().tap();
     await page.waitForFunction(async () => await navigator.clipboard.readText() === "hello@fuyera.com");
     await page.goBack();
@@ -111,7 +138,7 @@ for (const language of languages) {
 }
 
 for (const mode of ["delayed", "blocked", "dictionary", "disabled"]) {
-  test(`a usable general enquiry and native menu survive ${mode} scripts`, async t => {
+  test(`selected project drafts and native menus survive ${mode} scripts`, async t => {
     let resume;
     const wait = new Promise(resolve => { resume = resolve; });
     const page = await mobile(t, { disabled: mode === "disabled", scripts: async route => {
@@ -119,32 +146,143 @@ for (const mode of ["delayed", "blocked", "dictionary", "disabled"]) {
       if (mode === "dictionary" && !route.request().url().includes("/assets/zh-")) return route.continue();
       return route.abort();
     } });
-    const prefix = mode === "dictionary" ? "/zh-hans" : "";
-    await page.goto(base + prefix + "/contact?topic=ambulance-ai", { waitUntil: mode === "delayed" ? "commit" : "load" });
-    await page.locator(".email-panel").waitFor();
-    assert.equal(await page.isVisible(picker), false);
-    assert.equal(await page.isEnabled(picker), false);
-    assert.equal(await page.locator(".copy-button").first().isVisible(), false);
-    assert.equal((await readDraft(page.locator(".email-panel"))).subject, prefix ? "项目咨询" : "Project enquiry");
-    await page.locator(".menu-toggle").tap();
-    await page.locator(".main-navigation").waitFor();
-    await page.locator(".menu-toggle").tap();
-    const button = page.locator(".email-panel .button");
-    const preview = page.locator(".email-panel .draft-preview summary");
-    const previewY = (await preview.boundingBox()).y;
-    const before = await button.boundingBox();
-    resume();
+    await page.addInitScript(() => document.addEventListener("click", event => {
+      const link = event.target.closest('a[href^="mailto:"]');
+      if (!link) return;
+      event.preventDefault();
+      window.__enquiryMail = link.href;
+    }, true));
+    let lastDraft;
+    try {
+      for (const prefix of mode === "dictionary" ? languages.slice(1) : languages) {
+        for (const [id, expectedSubject] of [
+          ["ambulance-ai", /Ambulance AI System|救护车|救護車/],
+          ["vehicle-disinfection", /disinfection|消毒/i],
+          ["firmware", /firmware|固件|韌體/i],
+        ]) {
+          await page.goto(base + prefix + "/contact?topic=" + id, { waitUntil: mode === "delayed" ? "commit" : "load" });
+          const panel = page.locator(".email-panel");
+          await panel.waitFor();
+          assert.equal(await page.isVisible(picker), false);
+          assert.equal(await page.isEnabled(picker), false);
+          assert.equal(await panel.locator(".copy-button").first().isVisible(), false);
+          lastDraft = await readDraft(panel);
+          assert.match(lastDraft.subject, expectedSubject);
+          if (prefix) assert.doesNotMatch(lastDraft.body, /We’d|Could you|Hello Fuyera/);
+          if (id === "firmware") assert.doesNotMatch(lastDraft.body, /production|量产|量產/i);
+          if (mode !== "disabled") {
+            await panel.locator(".button").tap();
+            assert.equal(await page.evaluate(() => window.__enquiryMail), await panel.locator(".button").getAttribute("href"));
+          }
+          await panel.locator(".draft-preview summary").tap();
+          assert.ok(await panel.locator(".draft-text").first().isVisible());
+          await panel.locator(".draft-preview summary").tap();
+          await page.locator(".menu-toggle").tap();
+          await page.locator(".main-navigation").waitFor();
+          await page.locator(".menu-toggle").tap();
+        }
+      }
+    } finally {
+      resume();
+    }
     if (mode === "delayed") {
-      await current(page, "ambulance-ai");
-      assert.ok(Math.abs((await button.boundingBox()).y - before.y) < 2);
-      assert.ok(Math.abs((await preview.boundingBox()).y - previewY) < 2);
-      assert.match((await readDraft(page.locator(".email-panel"))).subject, /Ambulance AI System/);
+      await current(page, "firmware");
+      assert.deepEqual(await readDraft(page.locator(".email-panel")), lastDraft);
       await page.selectOption(picker, "product-engineering");
-      assert.ok(Math.abs((await button.boundingBox()).y - before.y) < 2);
-      assert.match((await readDraft(page.locator(".email-panel"))).subject, /Prototyping/);
+      await current(page, "product-engineering");
+      assert.match((await readDraft(page.locator(".email-panel"))).subject, /原型/);
     }
   });
 }
+
+for (const mode of ["disabled", "delayed"]) {
+  test(`a shared hardware link keeps its sales destination from the first HTML with ${mode} scripts`, async t => {
+    let resume;
+    let released = false;
+    const gate = new Promise(resolve => { resume = () => { released = true; resolve(); }; });
+    const page = await mobile(t, { width: 320, disabled: mode === "disabled", scripts: async route => {
+      if (!released) await gate;
+      return route.continue();
+    } });
+    try {
+      for (const [index, language] of languages.entries()) {
+        await page.goto(base + language + "/?example=hardware&ref=shared-catalogue", { waitUntil: "commit" });
+        const slide = page.locator('.slide-hardware[aria-hidden="false"]');
+        await slide.waitFor();
+        assert.equal(await page.locator(".showcase .button").getAttribute("href"), language + "/contact#hardware-enquiries");
+        const positions = await page.locator(".slide-controls a").evaluateAll(links => links.map(link => {
+          const rect = link.getBoundingClientRect();
+          return { width: rect.width, top: rect.top, left: rect.left };
+        }));
+        assert.equal(positions.length, 4);
+        for (const link of positions) assert.ok(link.width > 100, "Static choices must not occupy the playback button's narrow column");
+        assert.ok(Math.abs(positions[0].top - positions[1].top) < 2);
+        assert.ok(Math.abs(positions[2].top - positions[3].top) < 2);
+        assert.ok(positions[2].top > positions[0].top);
+        await page.waitForFunction(() => document.querySelector(".slide-hardware img")?.naturalWidth > 0);
+        const more = page.locator(".showcase .home-actions a.text-link");
+        assert.ok(await more.isVisible(), "Learning about a solution must be available beside the enquiry on phones");
+        if (mode === "disabled") {
+          const nextLanguage = ["zh-Hans", "zh-Hant", "en"][index];
+          await page.locator(".language-switcher summary").tap();
+          await page.locator(`.language-switcher a[lang="${nextLanguage}"]`).tap();
+          await page.waitForSelector(`html[lang="${nextLanguage}"]`);
+          assert.equal(new URL(page.url()).searchParams.get("example"), "hardware");
+          assert.equal(new URL(page.url()).searchParams.get("ref"), "shared-catalogue");
+          await page.locator('.slide-hardware[aria-hidden="false"]').waitFor();
+        }
+        const target = await page.locator(".showcase .button").getAttribute("href");
+        await page.locator(".showcase .button").tap();
+        await page.waitForURL(base + target, { waitUntil: "commit" });
+        const sales = page.locator("#hardware-enquiries .button");
+        await sales.waitFor();
+        assert.match(await sales.getAttribute("href"), /^mailto:sales@fuyera\.com\?/);
+        await page.waitForFunction(() => {
+          const button = document.querySelector("#hardware-enquiries .button").getBoundingClientRect();
+          return button.top >= 0 && button.bottom <= window.innerHeight;
+        });
+        await page.locator(".language-switcher summary").tap();
+        const languageLinks = page.locator(".language-switcher a:visible");
+        assert.equal(await languageLinks.count(), 3);
+        for (const href of await languageLinks.evaluateAll(nodes => nodes.map(node => node.href))) {
+          assert.equal(new URL(href).hash, "#hardware-enquiries");
+        }
+      }
+    } finally {
+      resume();
+    }
+    if (mode === "delayed") {
+      await page.goto(base + "/zh-hans?example=hardware&ref=shared-catalogue");
+      await page.locator(".slides[data-ready]").waitFor();
+      await page.locator('.slide-hardware[aria-hidden="false"]').waitFor();
+      assert.equal(await page.locator(".showcase .button").getAttribute("href"), "/zh-hans/contact#hardware-enquiries");
+    }
+  });
+}
+
+test("firmware links keep the enquiry specific through reload and language changes", async t => {
+  const page = await mobile(t, { width: 320 });
+  for (const [index, language] of languages.entries()) {
+    for (const path of ["/solutions/connected-equipment", "/services#firmware"]) {
+      await page.goto(base + language + path);
+      const link = page.locator(`main a[href="${language}/contact?topic=firmware"]`).first();
+      await link.tap();
+      await current(page, "firmware");
+      const draft = await readDraft(page.locator(".email-panel"));
+      assert.match(draft.subject, /firmware|固件|韌體/i);
+      assert.doesNotMatch(draft.body, /prototypes|production|样机|樣機|量产|量產/i);
+      await page.reload();
+      await current(page, "firmware");
+      assert.deepEqual(await readDraft(page.locator(".email-panel")), draft);
+      const nextLanguage = ["zh-Hans", "zh-Hant", "en"][index];
+      await page.locator(".language-switcher summary").tap();
+      await page.locator(`.language-switcher a[lang="${nextLanguage}"]`).tap();
+      await current(page, "firmware");
+      assert.match((await readDraft(page.locator(".email-panel"))).subject, /firmware|固件|韌體/i);
+      assert.equal(new URL(page.url()).searchParams.get("topic"), "firmware");
+    }
+  }
+});
 
 for (const width of [320, 390]) {
   test(`manual copy keeps feedback and selected text together at ${width}px`, async t => {
@@ -153,10 +291,13 @@ for (const width of [320, 390]) {
       await page.goto(base + language + "/contact?topic=intelligent-operator");
       await current(page, "intelligent-operator");
       const panel = page.locator(".email-panel");
-      const { text } = await readDraft(panel);
-      for (const [index, expected] of [text, "hello@fuyera.com"].entries()) {
-        if (index) await panel.locator(".draft-preview summary").tap();
-        await panel.locator(".copy-button").nth(index).tap();
+      const { text, body, subject } = await readDraft(panel);
+      for (const [index, [selector, expected]] of [
+        [".copy-button:first-of-type", text], [".copy-body", normalise(body)],
+        [".copy-subject", subject], [".draft-preview .copy-button:last-of-type", "hello@fuyera.com"],
+      ].entries()) {
+        if (index === 1) await panel.locator(".draft-preview summary").tap();
+        await panel.locator(selector).first().tap();
         const field = panel.locator("textarea");
         await field.waitFor();
         await page.waitForFunction(expected => {

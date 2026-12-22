@@ -1,4 +1,11 @@
-import { useSyncExternalStore } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
+
+// The prerendered selection is available even before browser events work.
+// Keep this separate from useBrowserLocation: a selected tab isn't interactive yet.
+export const InitialLocation = createContext("");
+export function useInitialLocation() {
+  return useContext(InitialLocation);
+}
 
 function subscribe(onChange: () => void) {
   window.addEventListener("popstate", onChange);

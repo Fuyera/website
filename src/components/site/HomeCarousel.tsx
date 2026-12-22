@@ -1,16 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLanguage } from "../../i18n";
 import { site, storeHref } from "../../content";
-import { useBrowserLocation } from "../../browser-location";
+import { useBrowserLocation, useInitialLocation } from "../../browser-location";
 import { ConsolePanel } from "./System";
 import { LinkButton } from "./Site";
-
-const slides = [
-  { id: "controller", label: "Controllers", note: "Touchscreen controller · Product render", action: "Connect existing equipment", path: "/solutions/connected-equipment", ask: "Discuss your equipment", enquiry: "/contact?topic=connected-equipment" },
-  { id: "monitoring", label: "Disinfection", note: "Sample data · Current console available in Chinese only", action: "How cycle tracking works", path: "/solutions/vehicle-disinfection", ask: "Discuss cycle tracking", enquiry: "/contact?topic=vehicle-disinfection" },
-  { id: "review", label: "Alarm review", note: "Example workflow · Fictional records", action: "See how alarms are reviewed", path: "/services#alarm-review", ask: "Discuss alarm review", enquiry: "/contact?topic=alarm-review" },
-  { id: "hardware", label: "Hardware", note: "Product renders · Catalogue preview only", action: "Browse the catalogue", path: "store", ask: "Ask about hardware", enquiry: "/contact#hardware-enquiries" },
-] as const;
+import { slides } from "../../home-slides";
 
 function AlarmReview() {
   const { t } = useLanguage();
@@ -39,7 +33,8 @@ export function HomeCarousel() {
   const { locale, localHref, t } = useLanguage();
   const track = useRef<HTMLDivElement>(null);
   const currentLocation = useBrowserLocation();
-  const example = currentLocation ? new URL(currentLocation, site.origin).searchParams.get("example") : null;
+  const initial = useInitialLocation();
+  const example = new URL(currentLocation || initial || "/", site.origin).searchParams.get("example");
   const active = Math.max(0, slides.findIndex((item) => item.id === example));
   const ready = Boolean(currentLocation);
   const visibleIndex = useRef(-1);
@@ -103,7 +98,7 @@ export function HomeCarousel() {
       <div className="container showcase">
         <div className="showcase-copy">
           <h1>{t("Controllers, cloud software and AI for connected equipment.")}</h1>
-          <p>{t("We work with equipment manufacturers and system integrators on projects ranging from a single firmware change to a complete remote monitoring system.")}</p>
+          <p>{t("We help manufacturers and system integrators develop firmware, connect equipment and monitor it remotely.")}</p>
           <div className="home-actions" onFocus={() => setPlaying(false)}>
             <LinkButton href={slide.enquiry}>{t(slide.ask)}</LinkButton>
             <LinkButton href={details(slide)} secondary>{t(slide.action)}</LinkButton>
@@ -121,14 +116,14 @@ export function HomeCarousel() {
           {slides.map((item, i) => (
             <figure className={`slide slide-${item.id}`} key={item.id} aria-hidden={active !== i} aria-label={t(item.label)}>
               <div className="slide-visual">
-                {item.id === "controller" && <img src="/images/controller-angle.webp" alt={t("Touchscreen controller showing a pump and tank level")} width="1600" height="960" fetchPriority="high" />}
+                {item.id === "controller" && <img src="/images/controller-angle.webp" alt={t("Touchscreen controller showing a pump and tank level")} width="1600" height="960" loading={active === i ? "eager" : "lazy"} fetchPriority={active === i ? "high" : "low"} />}
                 {item.id === "monitoring" && <ConsolePanel />}
                 {item.id === "review" && <AlarmReview />}
-                {item.id === "hardware" && <img src="/images/hardware-kit.webp" alt={t("Controller, development boards, wireless modules and a camera module laid out together")} width="1100" height="462" loading="lazy" />}
+                {item.id === "hardware" && <img src="/images/hardware-kit.webp" alt={t("Controller, development boards, wireless modules and a camera module laid out together")} width="1100" height="462" loading={active === i ? "eager" : "lazy"} fetchPriority={active === i ? "high" : "low"} />}
               </div>
               <figcaption>
                 {t(item.note)}
-                <a href={details(item)} tabIndex={active === i ? 0 : -1}>{t(item.action)} <span aria-hidden="true">→</span></a>
+                <a href={details(item)} aria-label={t(item.action)} tabIndex={-1} />
               </figcaption>
             </figure>
           ))}
@@ -145,7 +140,7 @@ export function HomeCarousel() {
             {t(item.label)}
           </button>
         ) : (
-          <a key={item.id} href={details(item)}>{t(item.label)}</a>
+          <a key={item.id} href={details(item)} aria-current={index === active ? "true" : undefined}>{t(item.label)}</a>
         ))}
         {ready && <button className="slide-pause" type="button" aria-label={t(playing ? "Pause slides" : "Play slides")} onClick={() => setPlaying(!playing)}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">{playing ? <path d="M3 2h4v12H3zM9 2h4v12H9z" /> : <path d="M4 2l10 6-10 6z" />}</svg>

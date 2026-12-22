@@ -28,6 +28,7 @@ zipmjy9P
 
 # Temporary static-render bundle and local verification artifacts
 .prerender/
+.wrangler/
 verification/
 
 # Local business/design material; this repository is public

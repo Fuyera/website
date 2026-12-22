@@ -4171,10 +4171,6 @@
     "可以只委托固件开发吗？",
     "可以只委託韌體開發嗎？"
   ],
-  "Yes. You can commission a firmware change on its own. We can also quote separately for a controller, a web console or an integration. The quote lists the interfaces and materials included.": [
-    "可以。您可以只委托一项固件修改，也可以单独委托控制器、网页后台开发或系统集成。报价单会列明所含接口和交付资料。",
-    "可以。您可只委託一項韌體修改，亦可單獨委託控制器、網頁後台開發或系統整合。報價單會列明所含介面和交付資料。"
-  ],
   "Development and testing status": [
     "开发与测试进展",
     "開發與測試進度"
@@ -4608,8 +4604,8 @@
     "我們需要在［日期］前完成［數量］台樣機，預計每［月或年］生產［數量］台。"
   ],
   "What would you recommend for the first prototype, and could you provide an initial quote?": [
-    "请问首版样机适合先做哪些功能？能否提供初步报价？",
-    "請問首版樣機適合先開發哪些功能？可否提供初步報價？"
+    "请问首版原型适合先做哪些功能？能否提供初步报价？",
+    "請問首版原型適合先開發哪些功能？可否提供初步報價？"
   ],
   "Our team reviews [alarm or record types] from [systems]. We’d like to reduce the time this takes.": [
     "我们的团队需要复核来自［系统］的［告警或记录类型］，希望缩短复核时间。",
@@ -4891,10 +4887,6 @@
     "为现有设备增加远程监控。了解何时可沿用控制器、需要核对哪些接口，以及如何测试断网后的数据恢复。",
     "為現有設備增加遠端監控。了解何時可沿用控制器、需要核對哪些介面，以及如何測試斷網後的數據恢復。"
   ],
-  "See how Fuyera defines interfaces, tests recovery after network outages and documents acceptance criteria for connected equipment.": [
-    "了解 Fuyera 如何为联网设备定义接口、测试断网恢复并明确项目验收标准。",
-    "了解 Fuyera 如何為聯網設備定義介面、測試斷網恢復並訂明項目驗收標準。"
-  ],
   "Start with the information you have. We’ll check compatibility and tell you what else we need before we quote.": [
     "兼容性需按项目评估。先提供已有资料，我们会在报价前明确还需要补充什么。",
     "兼容性需按項目評估。先提供已有資料，我們會在報價前明確還需要補充甚麼。"
@@ -4946,5 +4938,225 @@
   "The mission timeline has been tested with synthetic events only. AI assistance is planned. Integration with vehicles and medical devices still needs testing.": [
     "救护任务时间线目前仅使用模拟事件测试。AI 辅助仍在规划中，与车辆及医疗设备的集成仍需验证。",
     "救護任務時間軸目前僅使用模擬事件測試。AI 輔助仍在規劃中，與車輛及醫療設備的整合仍需驗證。"
+  ],
+  "Existing equipment": [
+    "现有设备",
+    "現有設備"
+  ],
+  "Functions, wiring and available connections": [
+    "功能、接线与可用接口",
+    "功能、接線與可用介面"
+  ],
+  "Controller or interface": [
+    "控制器或接口",
+    "控制器或介面"
+  ],
+  "Agreed readings and control functions": [
+    "约定的读数与控制功能",
+    "約定的讀數與控制功能"
+  ],
+  "Device status, records and alerts": [
+    "设备状态、记录与告警",
+    "設備狀態、記錄與警報"
+  ],
+  "Illustrative system layout": [
+    "系统连接示意",
+    "系統連接示意"
+  ],
+  "How the parts work together": [
+    "各部分如何协同",
+    "各部分如何協同"
+  ],
+  "Review deliverables and responsibilities": [
+    "查看交付内容与责任范围",
+    "查看交付內容與責任範圍"
+  ],
+  "Which device model do you use? Include the firmware version if you know it.": [
+    "目前使用什么设备型号？如果知道，也请注明固件版本。",
+    "目前使用甚麼設備型號？如已知，亦請註明韌體版本。"
+  ],
+  "What should change, and which existing functions must stay the same?": [
+    "希望修改哪些功能？哪些现有功能必须保留？",
+    "希望修改哪些功能？哪些現有功能必須保留？"
+  ],
+  "How will you check that the change works? Include a target date if you have one.": [
+    "您打算如何验证修改结果？如有目标日期，也可以说明。",
+    "您打算如何驗證修改結果？如有目標日期，亦可說明。"
+  ],
+  "Let us know whether source code, build tools or a sample device are available. A brief description is enough.": [
+    "请说明是否具备源码、构建工具或样机，简要描述即可。",
+    "請說明是否具備原始碼、建置工具或樣機，簡述即可。"
+  ],
+  "We’d like to [build or improve something]. We currently use [equipment or software].": [
+    "我们希望［开发或改进的内容］，目前使用［设备或软件］。",
+    "我們希望［開發或改進的內容］，目前使用［設備或軟件］。"
+  ],
+  "We use [equipment] and would like to [monitor or control something].": [
+    "我们使用［设备］，希望实现［需要监测或控制的内容］。",
+    "我們使用［設備］，希望實現［需要監測或控制的內容］。"
+  ],
+  "Can we reuse our existing controller? Please let us know what you need to assess the project and prepare an initial quote.": [
+    "能否沿用现有控制器？请告知评估项目和准备初步报价需要哪些信息。",
+    "能否沿用現有控制器？請告知評估項目和準備初步報價需要哪些資料。"
+  ],
+  "Could you let us know what you need to assess feasibility and provide an initial quote?": [
+    "请问评估可行性和提供初步报价需要哪些信息？",
+    "請問評估可行性及提供初步報價需要哪些資料？"
+  ],
+  "Using webmail? Copy the full email or open the preview to copy each field. Nothing is sent from this page.": [
+    "如果使用网页版邮箱，可复制整封邮件，或展开预览分别复制各项内容。本页不会发送邮件。",
+    "如使用網頁版電郵，可複製整封電郵，或展開預覽分別複製各項內容。本頁不會寄出電郵。"
+  ],
+  "We’ll review your request and let you know what we need to prepare an initial quote.": [
+    "我们会先了解您的需求，再告知准备初步报价需要补充哪些信息。",
+    "我們會先了解您的需求，再告知準備初步報價需要補充哪些資料。"
+  ],
+  "A short description is enough": [
+    "简要说明即可",
+    "簡述即可"
+  ],
+  "Tell us what you have and what you’d like to change. You can leave the other details for later.": [
+    "告诉我们现有设备或系统，以及希望做出的改变。其他细节可以稍后补充。",
+    "告訴我們現有設備或系統，以及希望作出的改變。其他細節可稍後補充。"
+  ],
+  "Optional project details": [
+    "可选的项目细节",
+    "可補充的項目資料"
+  ],
+  "Don’t send source code, credentials or confidential files in your first email. We’ll agree how to review technical materials if needed.": [
+    "首次邮件请勿发送源码、访问凭据或机密文件。如需查看技术资料，我们会与您约定查阅方式。",
+    "首次電郵請勿寄送原始碼、存取憑證或機密檔案。如需查閱技術資料，我們會與您議定查閱方式。"
+  ],
+  "Email message": [
+    "邮件正文",
+    "電郵內文"
+  ],
+  "Email subject": [
+    "邮件主题",
+    "電郵主旨"
+  ],
+  "Message copied. Paste it into the body of your email.": [
+    "正文已复制，可粘贴到邮件正文中。",
+    "內文已複製，可貼到電郵內文中。"
+  ],
+  "Subject copied.": [
+    "主题已复制。",
+    "主旨已複製。"
+  ],
+  "Copy individual email fields": [
+    "分别复制邮件内容",
+    "分別複製電郵內容"
+  ],
+  "Copy subject": [
+    "复制主题",
+    "複製主旨"
+  ],
+  "Copy message": [
+    "复制正文",
+    "複製內文"
+  ],
+  "See how Fuyera defines equipment interfaces, plans tests for network outages and documents acceptance criteria.": [
+    "了解 Fuyera 如何定义设备接口、制定断网恢复测试方案并记录验收标准。",
+    "了解 Fuyera 如何定義設備介面、規劃斷網復原測試並記錄驗收標準。"
+  ],
+  "Compare three ways to connect existing equipment. See when to keep the controller, change the firmware or replace hardware, and plan an outage test.": [
+    "比较现有设备联网的三种方案，了解何时可沿用控制器、仅修改固件或更换硬件，以及如何规划断网恢复测试。",
+    "比較現有設備聯網的三種方案，了解何時可沿用控制器、僅修改韌體或更換硬件，以及如何規劃斷網復原測試。"
+  ],
+  "Your device model, the change you need and the firmware version, if known. Just tell us whether you can build the firmware. No source files or passwords are needed.": [
+    "请说明设备型号、所需改动和已知的固件版本。只需说明能否编译固件，无需发送源码或密码。",
+    "請說明設備型號、所需改動及已知的韌體版本。只需說明能否編譯韌體，毋須傳送原始碼或密碼。"
+  ],
+  "How to run the test and what to record": [
+    "查看测试步骤和记录要求",
+    "查看測試步驟及記錄要求"
+  ],
+  "Web console and mobile app": [
+    "网页控制台与移动应用",
+    "網頁控制台與流動應用程式"
+  ],
+  "Tell us the device model and what you need to change. We’ll check what access is available and how to test the new firmware on your device.": [
+    "请告诉我们设备型号和需要修改的功能。我们会确认可用的开发条件，以及如何在您的设备上验证新固件。",
+    "請告訴我們設備型號和需要修改的功能。我們會確認可用的開發條件，以及如何在您的設備上驗證新韌體。"
+  ],
+  "Explore connection options": [
+    "了解联网方案",
+    "了解聯網方案"
+  ],
+  "What you’ll receive": [
+    "您将收到哪些交付物",
+    "您將收到哪些交付物"
+  ],
+  "Depending on the project, this may include wiring diagrams, firmware, a monitoring console and test records. We agree on the deliverables and acceptance criteria before work starts.": [
+    "根据项目范围，我们可提供接线图、固件、监控后台和测试记录。开发前，双方先确认交付内容和验收标准。",
+    "視乎項目範圍，我們可提供接線圖、韌體、監控後台及測試記錄。開發前，雙方先確認交付內容及驗收標準。"
+  ],
+  "Adapt a board, display or enclosure to fit your product.": [
+    "按产品需求调整电路板、显示屏或外壳。",
+    "按產品需要調整電路板、顯示屏或外殼。"
+  ],
+  "For example, you may need to change how a controller logs readings or responds to a lost connection.": [
+    "例如，调整控制器记录读数的方式，或修改断网时的处理逻辑。",
+    "例如，調整控制器記錄讀數的方式，或修改斷線時的處理邏輯。"
+  ],
+  "We agree which firmware build, update instructions and test records to include in the handover.": [
+    "双方确认要交付的固件版本、升级说明和测试记录。",
+    "雙方確認要交付的韌體版本、更新說明及測試記錄。"
+  ],
+  "Access and feasibility": [
+    "开发条件与可行性",
+    "開發條件與可行性"
+  ],
+  "We first check whether the build tools, source code and a test device are available. Please leave code and credentials out of the first email.": [
+    "先确认是否具备编译工具、源码和测试设备。首次来信请勿附上源码或登录凭据。",
+    "先確認是否具備編譯工具、原始碼及測試設備。首次來信請勿附上原始碼或登入憑證。"
+  ],
+  "Firmware development": [
+    "固件开发（沿用硬件）",
+    "韌體開發（沿用硬件）"
+  ],
+  "Discuss firmware development": [
+    "咨询固件开发",
+    "查詢韌體開發"
+  ],
+  "Develop or update firmware": [
+    "开发或修改固件",
+    "開發或修改韌體"
+  ],
+  "Develop new firmware or update existing code without changing the hardware.": [
+    "在不改动硬件的前提下，开发新固件或修改现有代码。",
+    "在保留原有硬件的前提下，開發新韌體或修改現有程式碼。"
+  ],
+  "The device or board model, the functions you need and the current firmware version, if known.": [
+    "请说明设备或板卡型号和所需功能。如知道现有固件版本，也请注明。",
+    "請說明設備或板卡型號和所需功能。如知道現有韌體版本，亦請註明。"
+  ],
+  "We agree on a repeatable test, check the firmware on your hardware and record the results and any limitations.": [
+    "双方约定可重复的测试步骤，在您的硬件上验证固件，记录结果和限制。",
+    "雙方議定可重複的測試步驟，在您的硬件上驗證韌體，記錄結果及限制。"
+  ],
+  "We need firmware for [device or board model] to [describe the function]. We’d like to keep the existing hardware.": [
+    "我们希望保留现有硬件，为［设备或板卡型号］开发或修改固件，实现［所需功能］。",
+    "我們希望沿用現有硬件，為［設備或板卡型號］開發或修改韌體，實現［所需功能］。"
+  ],
+  "Current firmware version: [if known]. Acceptance test: [expected result, if agreed].": [
+    "当前固件版本：［如已知，请填写］。\r\n验收测试：［如已约定，请填写预期结果］。",
+    "現有韌體版本：［如已知，請填寫］。\r\n驗收測試：［如已議定，請填寫預期結果］。"
+  ],
+  "We help manufacturers and system integrators develop firmware, connect equipment and monitor it remotely.": [
+    "我们为设备制造商和系统集成商提供固件开发、设备联网和远程监控服务。",
+    "我們為設備製造商和系統整合商提供韌體開發、設備聯網及遠端監控服務。"
+  ],
+  "Explore firmware development for existing hardware, custom controllers and software integration. See what we need, what we deliver and how to test it.": [
+    "了解现有硬件上的固件开发、控制器定制和软件集成服务，查看评估所需资料、交付内容及验收方式。",
+    "了解在現有硬件上開發韌體、訂製控制器及整合軟件的服務，查看評估所需資料、交付內容及驗收方式。"
+  ],
+  "Contact Fuyera about equipment connectivity, firmware development or software integration. For parts availability or a bill of materials review, contact hardware sales.": [
+    "咨询设备联网、固件开发或软件集成。如需了解元器件供货情况或评估物料清单，请联系 Fuyera 硬件销售团队。",
+    "查詢設備聯網、韌體開發或軟件整合。如需了解元件供應情況或評估物料清單，請聯絡 Fuyera 硬件銷售團隊。"
+  ],
+  "Yes. We can develop or update firmware for your existing hardware. We first check the board, the available development tools and how to test the functions you need.": [
+    "可以。我们可基于现有硬件开发或修改固件。评估时先确认板卡、可用的开发工具和功能验证方法。",
+    "可以。我們可在現有硬件上開發或修改韌體。評估時先確認板卡、可用的開發工具及功能驗證方法。"
   ]
 }

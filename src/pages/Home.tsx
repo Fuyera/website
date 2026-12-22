@@ -58,6 +58,7 @@ export default function Home() {
               ["/services#alarm-review", "Review an alarm summary"],
               ["/solutions/connected-equipment", "Connect existing equipment"],
               ["/services#hardware-engineering", "Customise a controller"],
+              ["/services#firmware", "Develop or update firmware"],
               ["/technology", "Explore our engineering approach"],
             ].map(([href, label]) => <a key={href} className="text-link" href={localHref(href)}>{t(label)}<Arrow /></a>)}
           </nav>

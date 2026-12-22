@@ -8,6 +8,11 @@
 .inquiry-grid .email-panel h2 { font-size: 23px; margin-bottom: 20px; }
 .inquiry-grid .email-address { font-size: clamp(23px, 2.4vw, 32px); }
 .inquiry-grid .contact-guidance > p { color: var(--muted); }
+.inquiry-grid .inquiry-response { padding-top: 16px; margin: 18px 0 0; border-top: 1px solid #bbc5cb; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.inquiry-optional { margin: 20px 0; border-block: 1px solid var(--rule); }
+.inquiry-optional summary { min-height: 48px; padding-block: 12px; font-weight: 600; cursor: pointer; }
+.inquiry-optional summary:hover { text-decoration: underline; }
+.inquiry-optional > p { color: var(--muted); margin-top: 12px; }
 .inquiry-grid .inquiry-outline { padding-left: 22px; }
 .inquiry-grid .inquiry-outline li { font-size: 18px; padding-left: 6px; margin-bottom: 14px; }
 .inquiry-grid .email-panel > .small-note { margin: 16px 0 0; }
@@ -24,6 +29,9 @@
 .draft-preview summary { width: fit-content; padding: 12px 0; min-height: 44px; cursor: pointer; color: var(--text); font-weight: 600; }
 .draft-preview summary:hover { text-decoration: underline; }
 .draft-preview strong { display: block; margin-block: 16px 10px; }
+.draft-preview strong, .draft-preview > div:not(.draft-field-actions):not(.copy-feedback) { user-select: text; }
+.draft-field-actions { display: flex; flex-wrap: wrap; gap: 0 20px; margin-block: 4px 14px; }
+.draft-field-actions svg { flex: none; }
 .draft-preview p { margin: 0 0 12px; }
 .draft-preview .draft-text { color: var(--text); user-select: text; }
 .draft-text span { display: block; }
@@ -35,6 +43,9 @@
 .support-email { margin-top: 24px; }
 .support-product > div, .inquiry-hardware > div, .inquiry-grid > div { min-width: 0; overflow-wrap: anywhere; }
 .support-product, .inquiry-hardware { scroll-margin-top: 20px; }
+html:has(#hardware-enquiries:target) { scroll-behavior: auto; }
+.sales-languages, html:has(#hardware-enquiries:target) .project-languages { display: none; }
+html:has(#hardware-enquiries:target) .sales-languages { display: block; }
 .support-product .support-email > a, .sales-address { display: inline-block; font-weight: 600; color: var(--text); margin-bottom: 14px; }
 .support-product .support-evaluation { margin: 20px 0 0; }
 .support-product .text-link { margin-right: 16px; gap: 10px; }
@@ -69,7 +80,7 @@
 .inquiry-topic-picker[hidden],
 html.js .static-subject,
 html:not(.js) .inquiry-copy-actions .copy-button,
-html:not(.js) .draft-preview .copy-button { display: none; }
+html:not(.js) .draft-field-actions { display: none; }
 
 /* Reserve two lines for the longest English topics on narrow screens. */
 @media (max-width: 480px) {
