@@ -28,8 +28,11 @@ export function LanguageSwitcher({ path }: { path: string }) {
         event.currentTarget.open = false;
       }
     }}>
-      <summary aria-label={t("Choose language")}>
-        <span aria-hidden="true">◎</span> {localeNames[locale]}
+      <summary aria-label={t("English, choose language")}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" /><ellipse cx="12" cy="12" rx="4.4" ry="9.5" /><path d="M3 12h18"/>
+        </svg>
+        {localeNames[locale]}
       </summary>
       <nav aria-label={t("Language")}>
         {locales.map((language) => (

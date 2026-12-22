@@ -3,7 +3,7 @@ import { aiWork } from "../../solutions";
 
 const rows = [
   ["Vehicle 03", "Disinfecting", "6 min 33 s left", "run"],
-  ["Vehicle 04", "Settling", "15 min left", "run"],
+  ["Vehicle 04", "Holding", "15 min left", "run"],
   ["Vehicle 05", "Standby", "Fluid low", "warn"],
   ["Vehicle 06", "Complete", "Today 14:11", "ok"],
 ];
@@ -17,7 +17,10 @@ export function ConsolePanel() {
         {["Overview", "Vehicles", "Run history", "Alarms", "Accounts"].map((label) => <span key={label}>{t(label)}</span>)}
       </div>
       <div className="scene-main">
-        <strong>{t("Vehicles today")}</strong>
+        <div className="scene-heading">
+          <strong>{t("Vehicles today")}</strong>
+          <span>{t("Showing 4 of 8 devices")}</span>
+        </div>
         <div className="scene-counts">
           {[["8", "devices"], ["7", "online"], ["1", "alarm"]].map(([n, label]) => <div key={label}><b>{n}</b><span>{t(label)}</span></div>)}
         </div>
@@ -58,7 +61,7 @@ export function SystemScene() {
           </div>
         </div>
       </div>
-      <figcaption className="container">{t("One device, with the same status on every screen. Illustrative interface with fictional vehicles and data. The controller is a product render.")}</figcaption>
+      <figcaption className="container">{t("The console, controller and phone show the same cycle for Vehicle 03. The screens use fictional data. The controller is a product render.")}</figcaption>
     </figure>
   );
 }
@@ -67,7 +70,7 @@ export function AiWork() {
   const { t } = useLanguage();
   return (
     <table className="ai-work">
-      <thead><tr><th scope="col">{t("The job")}</th><th scope="col">{t("What you have")}</th><th scope="col">{t("What we build")}</th></tr></thead>
+      <thead><tr><th scope="col">{t("The job")}</th><th scope="col">{t("Current challenge")}</th><th scope="col">{t("Example deliverable")}</th></tr></thead>
       <tbody>
         {aiWork.map(([job, before, after]) => <tr key={job}><th scope="row">{t(job)}</th><td>{t(before)}</td><td>{t(after)}</td></tr>)}
       </tbody>

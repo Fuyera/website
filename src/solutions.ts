@@ -1,36 +1,36 @@
 export const ways = [
-  { title: "Use a ready-made solution", body: "Your site is close to one we already know, so we configure the existing system.", price: "Quoted by site and number of devices", link: "See solutions", href: "/solutions" },
-  { title: "Have it built", body: "You need your own device, console or AI workflow. We take it from requirements to delivery.", price: "Scope first, then a project quote", link: "See AI & custom development", href: "/services" },
-  { title: "Buy the hardware", body: "You have your own developers and need controllers, modules, computers or parts.", price: "Choose and request a quote in the store", link: "Go to the hardware store", href: "store" },
+  { title: "Adapt an existing solution", body: "Tell us about your equipment, users and preferred language. We’ll review what needs to change for your site.", link: "Explore solutions", href: "/solutions" },
+  { title: "Build a custom system", body: "Start with one device or workflow. Define a useful first version and how to test it before extending the system.", link: "See development services", href: "/services" },
+  { title: "Browse hardware", body: "Browse modules, boards and industrial computers. The hardware store is in preview and is not taking orders yet.", link: "Preview the catalogue", href: "store" },
 ] as const;
 
 export const flagship = {
   id: "vehicle-disinfection",
   href: "/solutions/vehicle-disinfection",
   name: "Ambulance disinfection management",
-  short: "The unit in the vehicle runs the disinfection cycle, and the console records every run. Managers can see which vehicle is still due today, which run stopped early and which unit needs fluid.",
+  short: "See which vehicles are due for disinfection today, which cycles stopped early and which units need a refill.",
   views: [
-    ["In the vehicle", "A touchscreen controller and misting unit that run with nobody inside and keep records when offline."],
-    ["In the console", "Access by organisation and role, with history, export and alarm handling."],
-    ["On a phone", "Status and records, with a required check that the vehicle is empty before a remote start."],
+    ["In the vehicle", "The touchscreen controller and misting unit are intended for use in an empty vehicle. The design includes local storage for cycle records during a network outage."],
+    ["In the console", "Managers can review and export cycle records and track alarms. Access depends on the user’s organisation and role."],
+    ["On a phone", "Check device status and cycle records. Remote start requires someone to confirm that the vehicle is empty."],
   ],
-  status: "The management console is live. The new vehicle unit is in prototype testing. Supply outside China depends on local product registration and certification.",
+  status: "The management console is in use and currently supports Chinese only. We assess English localisation separately. The new vehicle unit is undergoing prototype testing. Supply outside China depends on local registration and certification requirements.",
 } as const;
 
 export const otherSolutions = [
-  { id: "connected-equipment", name: "Connected equipment", body: "Add a screen, connectivity, a console and a mobile app to equipment you make or maintain. The same approach works for pump stations, cabinets and other field equipment.", status: "Built per project" },
-  { id: "emergency-records", name: "Emergency mission and call records", body: "Mission timelines, call details and corrections in one place, with a person confirming the final record.", status: "Engineering prototype, open to pilots" },
+  { id: "connected-equipment", name: "Connected equipment", body: "Add a screen, connectivity, a console and a mobile app to equipment you make or maintain. The same approach works for pump stations, cabinets and other field equipment.", status: "Custom development" },
+  { id: "emergency-records", name: "Emergency mission and call records", body: "Explore two engineering prototypes. One helps teams review ambulance mission records. The other helps call handlers check information from a transcript.", status: "Engineering prototypes for evaluation" },
 ] as const;
 
 export const aiWork = [
-  ["Alarms and run history", "Too much data for anyone to read", "A daily summary of faults, with checks drafted from the manual"],
-  ["Recordings and calls", "No time to listen to them all", "Text, key points and questions that were missed"],
-  ["Documents and forms", "Scattered content, typed in again and again", "Answers with the original source, and forms filled in for a person to confirm"],
+  ["Alarms and run history", "Too much data for anyone to read", "An alarm summary linked to the original records, with checks for a technician to review"],
+  ["Recordings and calls", "No time to listen to them all", "Transcripts, key points and missing details for a person to check"],
+  ["Documents and forms", "Scattered content, typed in again and again", "Answers linked to their sources and draft forms for review"],
   ["Equipment that is not connected", "Someone has to go to the site", "A control board, screen, console and mobile app"],
 ] as const;
 
 export const startSteps = [
-  ["Tell us the problem", "A few sentences will do. Drawings, parts lists or screenshots help."],
-  ["Agree scope, price and hosting", "The system can run in the cloud or on your own server."],
+  ["Tell us the problem", "Describe the device, the users and the result you need. Leave confidential details out of your first message."],
+  ["Confirm scope and cost", "Before development starts, we agree on what we’ll deliver, how we’ll test it and what it will cost."],
   ["Try it, then extend it", "Start with one device or one team, and roll it out once it proves useful."],
 ] as const;

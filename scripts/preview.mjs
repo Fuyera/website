@@ -8,9 +8,12 @@ const types = {
   ".css": "text/css",
   ".js": "text/javascript",
   ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".woff2": "font/woff2",
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".ttf": "font/ttf",
+  ".csv": "text/csv; charset=utf-8",
   ".txt": "text/plain",
   ".xml": "application/xml",
 };

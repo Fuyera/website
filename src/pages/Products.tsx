@@ -7,7 +7,6 @@ import {
   Arrow,
   LinkButton,
   PageIntro,
-  ProjectCTA,
 } from "../components/site/Site";
 
 export function Products() {
@@ -23,7 +22,18 @@ export function Products() {
           <p className="closing-note">{t("Looking for a system for your team or equipment?")} <a href={localHref("/solutions")}>{t("See our solutions")}</a></p>
         </div>
       </section>
-      <ProjectCTA />
+      <section className="project-cta">
+        <div className="container">
+          <div>
+            <h2>{t("Need help with an app?")}</h2>
+            <p>{t("Find product information and support for Anchor and laofu canvas.")}</p>
+          </div>
+          <div className="cta-actions">
+            <LinkButton href="/support#anchor">{t("Anchor support")}</LinkButton>
+            <a className="support-link" href={localHref("/support#laofu-canvas")}>{t("laofu canvas support")}<Arrow /></a>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
@@ -43,7 +53,7 @@ export function Anchor() {
               <p className="lead">{t("Start with a purpose. Keep it in view. Return to what you meant to do.")}</p>
               <p>{t("Anchor helps you record your intention before using your phone, with reminders and a record you can return to.")}</p>
               <LinkButton href={localHref(site.appStore)}>{t("View on the App Store")}</LinkButton>
-              <p className="small-note">{t("iPhone & iPad · iOS / iPadOS 17 or later")}<br />{t("Availability and pricing are shown in your App Store.")}</p>
+              <p className="small-note">{t("iPhone & iPad · iOS / iPadOS 17 or later")}<br />{t("This link opens the UK App Store. Check pricing and availability for your country or region before purchasing.")}</p>
             </div>
             <div className="anchor-hero-image">
               <img
@@ -65,13 +75,13 @@ export function Anchor() {
               <p className="eyebrow">{t("A SMALL MOMENT OF CLARITY")}</p>
               <h2>{t("Remember what")}<br />{t("you came to do.")}</h2>
             </div>
-            <p>{t("A familiar phone habit, approached with a simple question: what is your intention?")}</p>
+            <p>{t("Before you pick up your phone, take a moment to decide what you want to do.")}</p>
           </div>
           <div className="scenario-grid">
             <article>
               <span className="step-number">{t("01 / BEFORE")}</span>
               <h3>{t("Give your session a purpose.")}</h3>
-              <p>{t("Write or speak what you want to do. Use tags to keep your intentions organised.")}</p>
+              <p>{t("Type or dictate what you plan to do. Use tags to keep your intentions organised.")}</p>
               <img
                 src="/images/anchor-2.jpg"
                 alt={t("Anchor intent recording screen")}
@@ -114,7 +124,7 @@ export function Anchor() {
             <dl className="feature-list">
               <div>
                 <dt>{t("Capture")}</dt>
-                <dd>{t("Voice and manual intention recording.")}</dd>
+                <dd>{t("Record an intention by typing or dictating.")}</dd>
               </div>
               <div>
                 <dt>{t("Stay aware")}</dt>

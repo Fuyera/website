@@ -31,7 +31,7 @@ npm run build:production
 npm test
 ```
 
-This prepares an indexable build; it does not publish it. The existing Cloudflare Workers Builds pipeline also selects production when its injected `WORKERS_CI=1` and `WORKERS_CI_BRANCH=main` values are both present. Local builds and other branches default to `noindex`. An explicit `SITE_ENV` takes precedence; use `SITE_ENV=preview` to force a preview or `npm run build:production` for a manual production build.
+This creates an indexable build locally. The production checks reject preview URLs, unexpected store settings and inconsistent indexing directives, canonical URLs or sitemap entries. The existing Cloudflare Workers Builds pipeline also selects production when its injected `WORKERS_CI=1` and `WORKERS_CI_BRANCH=main` values are both present. Local builds and other branches default to `noindex`. An explicit `SITE_ENV` takes precedence; use `SITE_ENV=preview` to force a preview or `npm run build:production` for a manual production build.
 
 The existing Cloudflare Worker name is preserved in `wrangler.toml`. Static assets use extensionless URLs, drop trailing slashes and serve a custom 404. Confirm the current domain, deployment project, build command, active version and rollback target before publishing. Local preview tests do not validate Cloudflare’s live configuration.
 
@@ -40,31 +40,37 @@ For review after a production-build check, run `npm run build` again to restore 
 ## Structure
 
 - `src/content.ts`: public facts, links, route metadata and service descriptions.
-- `src/pages/`: fifteen public pages plus 404, in three languages (48 HTML files).
+- `src/pages/`: sixteen public pages plus 404, in three languages (51 HTML files).
 - `src/i18n.ts` and `src/locales/zh.json`: locale routing and reviewed Simplified/Traditional Chinese copy.
+- `src/enquiry-drafts.ts` and `src/email.ts`: buyer email templates, mail links and a single clipboard block with the recipient, subject and message.
 - `src/solutions.ts`: solution, AI work and getting-started copy.
 - `src/components/site/`: navigation, footer, home carousel, system illustration and shared sections.
 - `src/index.css`: responsive design and reduced-motion rules.
-- `scripts/build.mjs`: static HTML, metadata, sitemap, robots and social image.
+- `scripts/build.mjs` and `scripts/production-checks.mjs` generate and validate static HTML, metadata, structured data, the sitemap and indexing policy.
+- `public/downloads/pump-outage.csv` and the corresponding Chinese downloads provide blank worksheets for the proposed test. The observation and evidence columns are intentionally empty.
+- `scripts/social-copy.mjs`: captions shared by the social image generator and HTML metadata. After changing them, regenerate the images with `scripts/social-cards.mjs` as described in `ASSET_SOURCES.md`.
 - `scripts/preview.mjs`: local static preview with proper 404 status.
+- `tests/enquiry.browser.mjs`: optional Chromium checks for drafts, delayed touch interaction, script loading failures, static product examples, manual copy and language changes. With Playwright and its Chromium browser available, run `node --test tests/enquiry.browser.mjs` after building. The tests use only the local preview and never send email.
 - `tests/site.test.mjs`: static content, internal links, routing and indexing checks.
 - `ASSET_SOURCES.md`: product image provenance and font licences.
 
-The website uses email links and a copy-address button. It has no contact submission backend, account system, payment integration or marketing analytics. Product services and subdomains are separate systems.
+The website uses email links and copy controls for the address and email draft. It has no contact submission backend, account system, payment integration or marketing analytics. Product services and subdomains are separate systems.
 
 ## Store
 
-The hardware store at `store.fuyera.com` is a separate system with its own repository, orders and payments. This site links to it from the navigation, homepage and footer (`site.store`, `storeLines` in `src/content.ts`). The store must be live before a build with these links is published. For local review, set `VITE_STORE_URL=http://127.0.0.1:8140` when building.
+The hardware store at `store.fuyera.com` is a separate system with its own repository, orders and payments. This site links to it from the navigation, homepage and footer (`site.store`, `storeLines` in `src/content.ts`). The catalogue is in preview and does not take orders. Recheck this status before changing sales copy. For local review, set `VITE_STORE_URL=http://127.0.0.1:8140` when building.
 
 ## Solutions and software
 
-`/solutions` covers ambulance disinfection management, connected equipment, and emergency mission and call records. Each entry states its current stage. `/products` lists the two published apps, laofu canvas and Anchor. Interface illustrations use fictional data and controller images are product renders; both are labelled on the page. Older product addresses remain available.
+`/solutions` covers ambulance disinfection management, connected equipment, and emergency mission and call records. Each entry states its current stage. The equipment detail at `/solutions/connected-equipment` uses a fictional pump reading to illustrate an acceptance check. The example at `/services#alarm-review` shows the source records and the proposed review. `/products` lists the two published apps, laofu canvas and Anchor. Interface illustrations use fictional data and controller images are product renders; both are labelled on the page. Older product addresses remain available.
 
 ## Content maintenance
 
 English is the default at the existing URLs. Traditional Chinese uses `/zh-hant` and Simplified Chinese uses `/zh-hans`; the same product and service paths follow each prefix. The header language picker uses native links that retain the current page, query and anchor, including when copied or opened in a new tab. Internal navigation keeps the selected language. No automatic browser-language redirect, language cookie or storage is used.
 
-Service enquiry links carry an allowlisted service topic to the contact page and email subject. Unknown topics fall back to the generic enquiry. `src/browser-location.ts` supplies the current address after hydration while preserving the static server render.
+Project links carry an allowlisted topic to the contact page. The static page offers a general email draft and native mobile navigation. The selector becomes available once the current URL and language are ready. The on-page questions guide the buyer. The mail link, preview and clipboard share the same localised subject and buyer-written draft. If copying fails, the page selects the draft or address for manual copying. The URL preserves the selection across languages and history. Use `alarm-review` for alarm summaries and `ai-integration` for system integration. Unknown topics fall back to the general enquiry. The home carousel uses `example` to preserve the active solution and its contact link. Canonical URLs omit both parameters.
+
+Hardware and BOM enquiries use `site.salesEmail` while the catalogue is in preview. The catalogue remains browsable. Keep enquiry links on the website until the store's form destination and status are verified.
 
 Both Chinese editions render directly to static HTML, with translated titles/descriptions, their own canonical URLs, reciprocal `hreflang` links and sitemap entries. Product names, technical identifiers and original screenshot text may remain in English. Language selection applies to this website; external product sites and stores retain their own language settings.
 

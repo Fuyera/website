@@ -1,0 +1,12 @@
+﻿Fuyera | Pump station network outage test,Blank worksheet · Simulated input · Keep the device powered throughout,,
+Check,Expected result or instructions,Observed value or result,Evidence or exceptions
+Test date and time zone,Use the same time zone for all timestamps,,
+Device,Model and device ID,,
+Versions and configuration,"Firmware, console version and relevant settings",,
+Test limits,Agreed outage duration and maximum upload delay after reconnection,,
+Network disconnected,Record the time and confirm power stays on,,
+Local reading while offline,"Simulate a 62% tank level. Record device ID, reading and original timestamp",,
+Reconnection,Record the time and actual outage duration,,
+Console receipt,Record receipt time and upload delay separately from the reading timestamp,,
+Record count and contents,"Exactly one record with the same device ID, 62% reading and original timestamp",,
+Outcome,"Pass, fail or inconclusive. Link both logs and record any limitations. Power loss is outside this test.",,

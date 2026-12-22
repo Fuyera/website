@@ -1,7 +1,6 @@
 import { useLanguage } from "../i18n";
 import { storeHref, storeLines } from "../content";
 import { flagship, otherSolutions, startSteps, ways } from "../solutions";
-import { AiWork } from "../components/site/System";
 import { HomeCarousel } from "../components/site/HomeCarousel";
 import { Arrow, LinkButton, ProjectCTA } from "../components/site/Site";
 
@@ -18,7 +17,6 @@ export default function Home() {
               <article key={way.title}>
                 <h3>{t(way.title)}</h3>
                 <p>{t(way.body)}</p>
-                <p className="way-price">{t(way.price)}</p>
                 <a className="text-link" href={way.href === "store" ? storeHref("/", locale) : localHref(way.href)}>{t(way.link)}<Arrow /></a>
               </article>
             ))}
@@ -33,14 +31,14 @@ export default function Home() {
               <h3>{t(flagship.name)}</h3>
               <p>{t(flagship.short)}</p>
               <p className="stage-note">{t(flagship.status)}</p>
-              <LinkButton href={flagship.href} secondary>{t("See how it works")}</LinkButton>
+              <LinkButton href={flagship.href} secondary>{t("How cycle tracking works")}</LinkButton>
             </div>
             <dl>{flagship.views.map(([place, body]) => <div key={place}><dt>{t(place)}</dt><dd>{t(body)}</dd></div>)}</dl>
           </div>
           <div className="other-solutions">
             {otherSolutions.map((item) => (
               <article key={item.id}>
-                <h3><a href={localHref(`/solutions#${item.id}`)}>{t(item.name)}</a></h3>
+                <h3><a href={localHref(item.id === "connected-equipment" ? "/solutions/connected-equipment" : `/solutions#${item.id}`)}>{t(item.name)}</a></h3>
                 <p>{t(item.body)}</p>
                 <p className="stage-note">{t(item.status)}</p>
               </article>
@@ -49,28 +47,36 @@ export default function Home() {
         </div>
       </section>
       <section className="section" id="build">
-        <div className="container">
-          <div className="section-heading">
-            <h2>{t("AI and custom development")}</h2>
-            <p>{t("Start with one job that repeats every day and is easy to check. We build a working version, then you decide whether to extend it.")}</p>
+        <div className="container home-work">
+          <div>
+            <h2>{t("AI for equipment monitoring")}</h2>
+            <p>{t("How often has a machine raised the same alarm? An AI summary can flag repeated alerts and help technicians check each one against the original record.")}</p>
+            <LinkButton href="/contact?topic=alarm-review" secondary>{t("Discuss alarm review")}</LinkButton>
           </div>
-          <AiWork />
-          <a className="text-link section-link" href={localHref("/services")}>{t("See AI & custom development")}<Arrow /></a>
+          <nav aria-label={t("Engineering services")}>
+            {[
+              ["/services#alarm-review", "Review an alarm summary"],
+              ["/solutions/connected-equipment", "Connect existing equipment"],
+              ["/services#hardware-engineering", "Customise a controller"],
+              ["/technology", "Explore our engineering approach"],
+            ].map(([href, label]) => <a key={href} className="text-link" href={localHref(href)}>{t(label)}<Arrow /></a>)}
+          </nav>
         </div>
       </section>
       <section className="section services-section" id="hardware">
         <div className="container hardware-grid">
           <div>
-            <h2>{t("Hardware store")}</h2>
-            <p>{t("Controllers, displays and wireless modules of the kind our solutions use, sold on their own. If you need a change, we make it a custom job.")}</p>
+            <h2>{t("Hardware catalogue")}</h2>
+            <p className="preview-note">{t("The store is in preview and is not taking orders yet. Prices and availability may change.")}</p>
+            {locale === "zh-Hans" && <p className="small-note">{t("The store is available in English and Traditional Chinese. Chinese links open the Traditional Chinese edition.")}</p>}
             <ul>
               {storeLines.map((line) => <li key={line.path}><a href={storeHref(line.path, locale)}>{t(line.name)}</a><span>{t(line.short)}</span></li>)}
             </ul>
-            <LinkButton href={storeHref("/", locale)}>{t("Go to the hardware store")}</LinkButton>
+            <LinkButton href={storeHref("/", locale)}>{t("Preview the catalogue")}</LinkButton>
           </div>
           <figure>
             <img src="/images/hardware-kit.webp" alt={t("Controller, development boards, wireless modules and a camera module laid out together")} width="1100" height="462" loading="lazy" />
-            <figcaption>{t("Product renders, not photos. Sizes are approximate.")}</figcaption>
+            <figcaption>{t("Product renders shown for illustration. Sizes are approximate.")}</figcaption>
           </figure>
         </div>
       </section>

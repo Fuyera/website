@@ -7,10 +7,25 @@ export const site = {
   // The store is a separate system. Local review builds can point to its preview.
   store: import.meta.env.VITE_STORE_URL || "https://store.fuyera.com",
   email: "hello@fuyera.com",
+  salesEmail: "sales@fuyera.com",
   appStore: "https://apps.apple.com/gb/app/fuyera-anchor/id6761323790",
   macAppStore: "https://apps.apple.com/app/laofu-canvas/id6812587926",
   anchorPrivacy: "https://anchor.fuyera.com/privacy",
 };
+
+// Published apps only. Engineering prototypes remain described as WebPages.
+export const softwareApplications = {
+  "/products/anchor": {
+    name: "Fuyera Anchor",
+    operatingSystem: ["iOS", "iPadOS"],
+    downloadUrl: site.appStore,
+  },
+  "/products/laofu-canvas": {
+    name: "laofu canvas",
+    operatingSystem: ["macOS"],
+    downloadUrl: site.macAppStore,
+  },
+} as const;
 
 /** The store has English and Traditional Chinese; both Chinese editions link to the latter. */
 export const storeHref = (path: string, locale: Locale) =>
@@ -21,107 +36,111 @@ export const storeLines = [
     path: "/modules",
     name: "Modules & boards",
     short: "ESP32 modules, development boards, displays and wireless parts.",
-    detail: "Small quantities welcome.",
   },
   {
     path: "/chips",
     name: "Chips & BOM sourcing",
-    short: "Send your parts list and board files, and get one quote back.",
-    detail: "A sourcing service for complete builds.",
+    short: "Component selection and sourcing for a bill of materials.",
   },
   {
     path: "/systems",
     name: "Industrial & AI computers",
     short: "Computers for machine control, edge vision and desktop AI.",
-    detail: "Quoted for your destination.",
   },
   {
     path: "/custom",
     name: "Custom hardware",
-    short: "Change one part of a product, or start from your own idea.",
-    detail: "Send a sketch or a reference product.",
+    short: "Modify an existing board or design new hardware for your product.",
   },
 ] as const;
 
 export const pages = {
   "/": {
-    title: "Smart devices and AI systems — Fuyera",
-    description:
-      "Fuyera builds connected devices, cloud software and AI workflows. Use a ready-made solution, have a system built, or buy the hardware.",
+    title: "Custom IoT controllers, cloud software & AI — Fuyera",
+    description: "Fuyera designs custom controllers, firmware and monitoring software for equipment manufacturers and system integrators. Explore remote monitoring and AI alarm review.",
+    socialImage: "home",
   },
   "/solutions": {
-    title: "Solutions — Fuyera",
-    description:
-      "Ambulance disinfection management, connected equipment, and emergency mission and call records, with the current stage of each solution.",
+    title: "Equipment monitoring & ambulance disinfection — Fuyera",
+    description: "Connect existing equipment, track ambulance disinfection cycles or explore two prototypes for reviewing mission and emergency call records.",
+    socialImage: "solutions",
+  },
+  "/solutions/connected-equipment": {
+    title: "Equipment connectivity & remote monitoring — Fuyera",
+    description: "Add remote monitoring to existing machines. See when you can keep the controller, what to check and how to test recovery after a network outage.",
+    socialImage: "connected",
+    breadcrumb: "Connected equipment",
   },
   "/solutions/vehicle-disinfection": {
-    title: "Ambulance disinfection management — Fuyera",
-    description:
-      "Run disinfection from a touchscreen in the vehicle and follow every run in a web console or on a phone.",
+    title: "Ambulance disinfection management & fleet records — Fuyera",
+    description: "Track ambulance disinfection cycles and alarms. The console is in Chinese. The new vehicle unit is a prototype. Overseas supply depends on local requirements.",
+    socialImage: "disinfection",
+    breadcrumb: "Ambulance disinfection management",
   },
   "/products": {
-    title: "Our software — Fuyera",
-    description:
-      "Apps published by Fuyera: laofu canvas for marking up your Mac screen, and Anchor for intentional phone use.",
+    title: "Fuyera software for Mac, iPhone & iPad",
+    description: "Explore laofu canvas for Mac screen annotation and Anchor for intentional phone use. Find app features, current availability and product support.",
+    socialImage: "software",
   },
   "/products/anchor": {
-    title: "Anchor — Intentional phone use | Fuyera",
-    description:
-      "Record why you pick up your phone, keep your intention visible, and return to what matters. Explore Fuyera Anchor for iPhone and iPad.",
+    title: "Fuyera Anchor — Intentional phone use for iPhone & iPad",
+    description: "Set an intention before using your phone and keep it in view. Explore Fuyera Anchor for iPhone and iPad, with App Store availability and support.",
+    socialImage: "anchor",
   },
   "/products/ambulance-ai": {
-    title: "Ambulance AI System — Mission intelligence | Fuyera",
-    description:
-      "Explore a mission-centred ambulance system: local events, traceable evidence, timeline review and project-specific integration.",
+    title: "Ambulance mission records prototype — Fuyera",
+    description: "The mission timeline has been tested with synthetic events only. AI assistance is planned. Integration with vehicles and medical devices still needs testing.",
+    socialImage: "mission",
   },
   "/products/intelligent-operator": {
-    title: "Intelligent Operator Assistant — Speech & context | Fuyera",
-    description:
-      "Live transcription, structured call facts and human-reviewed assistance. Explore the pilot-stage software and its project adaptation requirements.",
+    title: "Emergency call transcription prototype — Fuyera",
+    description: "An emergency-call transcription prototype for operator review. English speech recognition and phone-system integration still need validation.",
+    socialImage: "operator",
   },
   "/products/laofu-canvas": {
-    title: "laofu canvas — Write and explain on screen | Fuyera",
-    description:
-      "A native macOS screen annotation tool. Write, highlight and explain over existing content with eight tools and local persistence. Available on the Mac App Store.",
+    title: "laofu canvas — Mac screen annotation | Fuyera",
+    description: "Draw, highlight and annotate slides or documents on your Mac. Explore eight tools, keyboard shortcuts and local storage in laofu canvas.",
+    socialImage: "canvas",
   },
   "/services": {
-    title: "AI & custom development — Fuyera",
-    description:
-      "Have AI workflows, connected equipment, software or custom hardware built around one clear job.",
+    title: "Custom controller, firmware & software engineering — Fuyera",
+    description: "Discuss custom controllers, firmware, equipment software or AI integration. Review project inputs, deliverables and acceptance criteria before requesting a quote.",
+    socialImage: "services",
   },
   "/technology": {
-    title: "Engineering capabilities — Fuyera",
-    description:
-      "Explore event-driven edge systems, real-time speech processing and native desktop engineering through concrete product foundations.",
+    title: "Connected equipment engineering & validation — Fuyera",
+    description: "See how Fuyera defines interfaces, tests recovery after network outages and documents acceptance criteria for connected equipment.",
+    socialImage: "company",
   },
   "/company": {
-    title: "Company — Fuyera Intelligence",
-    description:
-      "Meet Fuyera, a company registered in Hong Kong. We build smart devices and the software and AI systems that work with them.",
+    title: "About Fuyera Intelligence — Equipment & software engineering",
+    description: "Fuyera Intelligence Limited is registered in Hong Kong. Learn about our controller, firmware and software work, project process and contact channels.",
+    socialImage: "company",
   },
   "/contact": {
-    title: "Contact — Fuyera",
-    description:
-      "Discuss a software product, workflow or integration project with Fuyera. Contact our team by email.",
+    title: "Discuss an equipment or AI project — Fuyera",
+    description: "Prepare an email enquiry about controllers, firmware or AI integration. Contact Fuyera sales about hardware availability or a bill of materials (BOM).",
+    socialImage: "contact",
   },
   "/support": {
-    title: "Product support — Fuyera",
-    description:
-      "Find product information and support resources for Anchor, laofu canvas and professional system enquiries.",
+    title: "Equipment & software support — Fuyera",
+    description: "Get help with Fuyera equipment projects, Anchor or laofu canvas. Find the right contact and prepare your product, version and issue details.",
+    socialImage: "support",
   },
   "/legal/privacy": {
     title: "Website privacy — Fuyera",
-    description:
-      "How the Fuyera company website handles visits, email contact and links to other services.",
+    description: "How the Fuyera company website handles visits, email contact and links to other services.",
+    socialImage: "company",
   },
   "/legal/terms": {
     title: "Website terms — Fuyera",
-    description:
-      "Information about using the Fuyera company website and how product and project terms are provided.",
+    description: "Information about using the Fuyera company website and how product and project terms are provided.",
+    socialImage: "company",
   },
   "/404": {
     title: "Page not found — Fuyera",
-    description: "Find your way to Fuyera products, services or support.",
+    description: "Find your way to Fuyera solutions, engineering services, software or support.",
+    socialImage: "company",
   },
 } as const;
 export type PagePath = keyof typeof pages;
@@ -138,69 +157,45 @@ export const services = [
   {
     id: "hardware-engineering",
     name: "Hardware customisation",
-    short: "Change a board, display, enclosure or firmware to fit your product.",
-    outcome: "Hardware that fits the job.",
-    audience:
-      "Teams that need something an off-the-shelf board does not offer.",
-    input:
-      "A reference product or sketch, the interfaces you need, target quantity and operating conditions.",
-    deliverable:
-      "Prototypes, with the design files and production terms agreed for the project.",
-    acceptance:
-      "Check the prototype against the agreed functions, dimensions and test conditions.",
-    boundary:
-      "Certification, tooling, minimum quantities and file ownership are quoted and agreed for each project.",
-    icon: "hardware",
+    short: "Adapt the board, display, enclosure or firmware to fit your product.",
+    audience: "A good starting point if a standard board lacks an interface or won’t fit your enclosure.",
+    input: "A reference product or sketch, required interfaces, operating conditions and estimated quantities.",
+    deliverable: "A working prototype and any design files listed in the quote.",
+    acceptance: "We check the dimensions and test each required function under the specified operating conditions.",
+    detailLabel: "Costs and ownership",
+    boundary: "We confirm any costs for certification, moulds or other production tooling, along with minimum order quantities and ownership of the design files.",
   },
   {
     id: "workflow-engineering",
     name: "Product adaptation",
-    short: "Adapt a product to your language, workflow and operating environment.",
-    outcome: "A version fitted to the task.",
-    audience:
-      "Teams evaluating one of the professional systems for their own users.",
-    input:
-      "The product, target language, user roles and examples of the work it needs to support.",
-    deliverable:
-      "An adapted interface or workflow, validation examples and operating notes, as defined for the project.",
-    acceptance:
-      "Run agreed examples from input to output, and check the results against your criteria.",
-    boundary:
-      "Language, terminology, devices and live operating conditions require validation for the intended use.",
-    icon: "workflow",
+    short: "Tailor a product to your team’s language, workflow and working environment.",
+    audience: "For example, you may need different terminology or a new review step for supervisors.",
+    input: "The product and version, target language, user roles, a typical task and the settings or interfaces available to you.",
+    deliverable: "An adapted interface or workflow, sample tests and instructions for users.",
+    acceptance: "Your team completes each task from start to finish. We compare the results with your acceptance criteria.",
+    detailLabel: "Checks before rollout",
+    boundary: "We assess what can be changed with the access available to you, then verify wording, device compatibility and behaviour in your working environment.",
   },
   {
     id: "ai-integration",
     name: "System & workflow integration",
-    short: "Connect speech, AI and data capabilities to the systems your team already uses.",
-    outcome: "Interfaces with checkable inputs and outputs.",
-    audience:
-      "Teams adding model or AI service capabilities to an existing application.",
-    input:
-      "Interface documentation, operating constraints and the data permitted for the integration.",
-    deliverable:
-      "Integration components, configuration, tests and deployment or handover notes.",
-    acceptance:
-      "Check agreed calls, failure cases and operating conditions in the target environment.",
-    boundary:
-      "Third-party service costs, supported providers and ongoing maintenance are agreed in scope.",
-    icon: "integration",
+    short: "Connect your existing software to speech recognition, AI services or data sources.",
+    audience: "For example, a technician could review an alarm summary alongside the original device records.",
+    input: "Interface documentation, operating constraints and a non-confidential sample of the data.",
+    deliverable: "Integration components, configuration, tests and the deployment or handover notes listed in the quote.",
+    acceptance: "We check that data reaches the right system and that it handles failed requests as expected.",
+    detailLabel: "Costs and support",
+    boundary: "We confirm which providers we can support, what their services cost and who will maintain the integration.",
   },
   {
     id: "product-engineering",
     name: "Prototyping & product development",
-    short: "Develop a focused prototype or improve an existing product.",
-    outcome: "An idea made testable.",
-    audience:
-      "Founders and teams with a specific product problem to validate or improve.",
-    input:
-      "A target user, a priority task, existing materials and practical constraints.",
-    deliverable:
-      "A runnable prototype or agreed feature set, documentation and delivery materials.",
-    acceptance:
-      "Show that the intended user can complete the agreed task, with clear limits.",
-    boundary:
-      "Source access, delivery format, iteration rounds and support are agreed for each project.",
-    icon: "product",
+    short: "Build a prototype around one task your users need to complete.",
+    audience: "For founders and teams testing a new idea or improving an existing product.",
+    input: "Who will use the product, what they need to do, any existing designs and practical constraints.",
+    deliverable: "A working prototype or the agreed features, with documentation and handover materials.",
+    acceptance: "We check whether users can complete the task and document any limitations.",
+    detailLabel: "Revisions and handover",
+    boundary: "We agree on source code access, file formats, the number of revisions and the support included.",
   },
 ] as const;

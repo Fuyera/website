@@ -1,5 +1,4 @@
 import { createContext, useContext } from "react";
-import messages from "./locales/zh.json";
 
 export const locales = ["en", "zh-Hant", "zh-Hans"] as const;
 export type Locale = (typeof locales)[number];
@@ -23,7 +22,12 @@ export function localizedHref(href: string, locale: Locale): string {
   const prefix = locale === "en" ? "" : `/${locale.toLowerCase()}`;
   return (prefix + (base === "/" && prefix ? "" : base)) + suffix;
 }
-const dictionary: Record<string, string[]> = messages;
+// Each language has its own document. Prerender all locales, but keep the
+// Chinese dictionary out of the English browser bundle.
+const dictionary: Record<string, string[]> =
+  import.meta.env.SSR || localeFromPath(window.location.pathname) !== "en"
+    ? (await import("./locales/zh.json")).default
+    : {};
 export function translate<T>(value: T, locale: Locale): T {
   if (locale === "en" || typeof value !== "string") return value;
   const key = value.replace(/\s+/g, " ").trim();

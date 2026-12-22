@@ -61,15 +61,14 @@ export function ProfessionalProducts() {
           <div className="professional-copy">
             <p className="eyebrow">{t(item.purpose)}</p>
             <span className="portfolio-status">
-              {t(item.id === "ambulance"
-                ? "Engineering prototype"
-                  : "Pilot-stage software")}
+              {t("Engineering prototype")}
             </span>
             <h3>{t(item.product)}</h3>
             <p>
               {t(item.description)}
             </p>
             <p className="small-note">{t(item.audience)}</p>
+            <p className="small-note">{t(item.evidence)}</p>
             <ul className="product-tags">
               {(item.id === "ambulance"
                 ? ["Mission timeline", "Local event store", "Evidence review"]
@@ -79,7 +78,7 @@ export function ProfessionalProducts() {
               ))}
             </ul>
             <LinkButton href={localHref(item.href)} secondary>{t("Explore the system")}</LinkButton>
-            <a className="text-link section-link" href={localHref(`${item.href}#project-enquiry`)}>{t(item.action)}<Arrow /></a>
+            <a className="text-link section-link" href={localHref(`/contact?topic=${item.id === "ambulance" ? "ambulance-ai" : "intelligent-operator"}`)}>{t(item.action)}<Arrow /></a>
           </div>
         </article>
       ))}

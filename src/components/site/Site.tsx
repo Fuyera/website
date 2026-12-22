@@ -1,5 +1,5 @@
 import { useLanguage } from "../../i18n";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { site, storeHref } from "../../content";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -31,19 +31,21 @@ export function LinkButton({
 }
 export function Header({ path }: { path: string }) {
   const { locale, localHref, t } = useLanguage();
-  const [open, setOpen] = useState(false);
-  const button = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDetailsElement>(null);
   const header = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (!open) return;
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setOpen(false);
-        button.current?.focus();
+      if (event.key === "Escape" && menu.current?.open) {
+        menu.current.open = false;
+        menu.current.querySelector("summary")?.focus();
       }
     }
     function onPointer(event: PointerEvent) {
-      if (!header.current?.contains(event.target as Node)) setOpen(false);
+      const target = event.target;
+      if (menu.current?.open && target instanceof Element &&
+        (!header.current?.contains(target) || target.closest(".language-switcher"))) {
+        menu.current.open = false;
+      }
     }
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
@@ -51,12 +53,28 @@ export function Header({ path }: { path: string }) {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
-  }, [open]);
+  }, []);
   return (
-    <header ref={header} className={`site-header ${open ? "menu-open" : ""}`}>
+    <header
+      ref={header}
+      className="site-header"
+      onBlur={(event) => {
+        if (menu.current?.open && event.relatedTarget && (!event.currentTarget.contains(event.relatedTarget) || event.relatedTarget.closest(".language-switcher"))) menu.current.open = false;
+      }}
+    >
       <div className="container header-inner">
         <a className="wordmark" href={localHref("/")} aria-label={t("Fuyera home")}>{t("Fuyera")}<span className="brand-dot" />
         </a>
+        <details className="mobile-menu" ref={menu} suppressHydrationWarning>
+          <summary className="menu-toggle" aria-controls="main-navigation">
+            <span className="menu-label">{t("Menu")}</span>
+            <span className="close-label">{t("Close")}</span>
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5">
+              <path className="menu-label" d="M0 4h16M0 12h16" />
+              <path className="close-label" d="M2 2l12 12M14 2L2 14" />
+            </svg>
+          </summary>
+        </details>
         <nav
           id="main-navigation"
           className="main-navigation"
@@ -64,8 +82,8 @@ export function Header({ path }: { path: string }) {
         >
           {[
             ["Solutions", "/solutions"],
-            ["AI & custom development", "/services"],
-            ["Hardware store", storeHref("/", locale)],
+            ["Custom engineering", "/services"],
+            ["Hardware catalogue · Preview", storeHref("/", locale)],
             ["About", "/company"],
           ].map(([label, href]) => (
             <a
@@ -73,7 +91,7 @@ export function Header({ path }: { path: string }) {
               href={localHref(href)}
               aria-current={path.startsWith(href) ? "page" : undefined}
             >
-              {t(label)}
+              {t(label)}{href.startsWith("http") && <Arrow diagonal />}
             </a>
           ))}
           <a
@@ -84,17 +102,6 @@ export function Header({ path }: { path: string }) {
           </a>
         </nav>
         <LanguageSwitcher path={path} />
-        <button
-          ref={button}
-          className="menu-toggle"
-          type="button"
-          aria-expanded={open}
-          aria-controls="main-navigation"
-          onClick={() => setOpen(!open)}
-        >
-          {t(open ? "Close" : "Menu")}
-          <span aria-hidden="true">{t(open ? "−" : "+")}</span>
-        </button>
       </div>
     </header>
   );
@@ -113,8 +120,9 @@ export function Footer() {
           <div className="footer-group">
             <span>{t("Explore")}</span>
             <a href={localHref("/solutions")}>{t("Solutions")}</a>
-            <a href={localHref("/services")}>{t("AI & custom development")}</a>
-            <a href={storeHref("/", locale)}>{t("Hardware store")}</a>
+            <a href={localHref("/solutions/connected-equipment")}>{t("Connected equipment")}</a>
+            <a href={localHref("/services")}>{t("Custom engineering")}</a>
+            <a href={storeHref("/", locale)}>{t("Hardware catalogue · Preview")}</a>
             <a href={localHref("/products")}>{t("Our software")}</a>
             <a href={localHref("/company")}>{t("About")}</a>
           </div>
@@ -163,7 +171,7 @@ export function PageIntro({
     </section>
   );
 }
-export function ProjectCTA() {
+export function ProjectCTA({ topic }: { topic?: string } = {}) {
   const { t, localHref } = useLanguage();
   return (
     <section className="project-cta" id="contact">
@@ -173,43 +181,11 @@ export function ProjectCTA() {
           <p>{t("Tell us about the device, the site or the job that takes too long.")}</p>
         </div>
         <div className="cta-actions">
-          <LinkButton href={localHref("/contact")}>{t("Tell us what you need")}</LinkButton>
+          <LinkButton href={localHref(topic ? `/contact?topic=${encodeURIComponent(topic)}` : "/contact")}>{t("Tell us what you need")}</LinkButton>
           <a className="support-link" href={localHref("/support")}>{t("Looking for product support?")}<Arrow />
           </a>
         </div>
       </div>
     </section>
-  );
-}
-export function CopyEmail() {
-  const { t } = useLanguage();
-  const [message, setMessage] = useState("");
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(site.email);
-      setMessage("Email address copied.");
-    } catch {
-      setMessage("Select the email address above and copy it manually.");
-    }
-  }
-  return (
-    <div className="copy-control">
-      <button className="copy-button" onClick={copy} type="button">{t("Copy email")}<svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
-        >
-          <rect x="8" y="8" width="12" height="12" rx="2" />
-          <path d="M15 8V4H4v11h4" />
-        </svg>
-      </button>
-      <p className="copy-status" role="status">
-        {t(message)}
-      </p>
-    </div>
   );
 }

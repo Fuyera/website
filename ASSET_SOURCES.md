@@ -1,6 +1,6 @@
 # Public asset sources
 
-Checked 20 September 2026.
+Product references checked 20 September 2026. Local graphics and web fonts updated 22 December 2026.
 
 ## Anchor
 
@@ -31,8 +31,14 @@ The capability maps and interactive demonstrations are authored in HTML/CSS/SVG 
 - Manrope 600/700: [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/manrope), SIL Open Font License. Licence retained at `public/fonts/manrope-OFL.txt`.
 - Source Sans 3 400/600: [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/sourcesans3), SIL Open Font License. Licence retained at `public/fonts/sourcesans3-OFL.txt`.
 
-Fonts are self-hosted; the public site does not request a font service.
+The four self-hosted WOFF2 files in `src/fonts/` were converted from the corresponding TTF files using FontTools and Brotli. Vite fingerprints them under `/assets/`. The TTF originals remain under `public/fonts/` for earlier URLs and local graphics generation.
 
 ## Brand graphics
 
-The favicon, F-shaped hero SVG and generated social image are authored for this redesign. The social image is created by `scripts/build.mjs`. The design exploration image is not part of the deployed site.
+The 512 × 512 PNG logo is derived from the existing Fuyera favicon. The 1200 × 630 PNGs under `public/images/social/` cover thirteen topics in English, Simplified Chinese and Traditional Chinese. The two prototype pages, project contact page and product support page each have a dedicated card. The captions and image descriptions share the copy in `scripts/social-copy.mjs`. The legacy `social-card.png` URL serves a copy of the English home card. The static build references these checked-in files and requires no external font service.
+
+To refresh these graphics locally on a Mac with the licensed Hiragino Sans GB typeface, edit the copy and run the following command. Only the rendered graphics are included in the site.
+
+```sh
+node scripts/social-cards.mjs --cjk-font '/System/Library/Fonts/Hiragino Sans GB.ttc'
+```

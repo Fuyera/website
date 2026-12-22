@@ -18,10 +18,10 @@ export const engineeringCases = [
     foundation: "Working software foundation",
     audience: "For ambulance operators and integration teams.",
     purpose: "Mission records & review",
-    description: "Bring recorded mission events, source references and corrections into one timeline for review.",
-    action: "Discuss a pilot",
+    description: "Teams can check each event against its source and see what changed. AI-assisted review is planned for a future version.",
+    action: "Discuss an evaluation",
     scenario: ["Review a departure time that was entered incorrectly.", "Select the original event, then open the correction to compare its time and source.", "See the corrected time alongside the original record."],
-    evidence: "Software prototype tested with synthetic events. Live vehicle and medical-device integration remain to be validated.",
+    evidence: "This software prototype has been tested with synthetic events only. Integration with vehicles and medical devices still requires validation.",
     capabilities: [
       [
         "Event-led architecture",
@@ -33,11 +33,11 @@ export const engineeringCases = [
       ],
       [
         "Edge and fleet views",
-        "A local cockpit and a separate read-only fleet view share a defined interface.",
+        "The local operator interface shares data with a separate, read-only fleet dashboard through a defined software interface.",
       ],
     ],
     limit:
-      "Engineering prototype. Vehicle, device and clinical integrations are scoped and validated for each project.",
+      "AI-assisted review is planned. The current prototype has no AI features or clinical integrations.",
   },
   {
     id: "operator",
@@ -45,9 +45,9 @@ export const engineeringCases = [
     product: "Intelligent Operator Assistant",
     href: "/products/intelligent-operator",
     category: "REAL-TIME SPEECH & STRUCTURED INFORMATION",
-    title: "Turn a live conversation into information an operator can act on.",
+    title: "Keep call details clear for the operator to review.",
     summary:
-      "Streaming recognition, transcript fusion and structured fields bring the important details into one operator workspace.",
+      "The prototype brings speech recognition results and key call details into a workspace where operators can check and complete the record.",
     inputs: ["Call audio", "Recognition streams", "Reviewed rules"],
     core: "Operator context",
     outputs: [
@@ -55,17 +55,17 @@ export const engineeringCases = [
       "Facts & missing fields",
       "Operator review",
     ],
-    foundation: "Pilot-stage software",
+    foundation: "Engineering prototype",
     audience: "For emergency call centres and integration teams.",
     purpose: "Call transcription & operator review",
-    description: "Turn call transcripts into key facts and follow-up prompts, with the operator reviewing and confirming the information.",
+    description: "The assistant highlights key details and gaps in a call transcript. The operator checks the details with the caller and confirms the record.",
     action: "Discuss integration",
     scenario: ["A caller gives an address but does not specify the entrance.", "Read the transcript, check the extracted fields and ask about the missing detail.", "Keep operator-confirmed information distinct from the original transcript."],
-    evidence: "Pilot-stage software with transcription and review workflows. English recognition and target call connections require project validation.",
+    evidence: "This prototype supports transcription and review. English speech recognition and the connection to your call-handling system still need to be tested in your environment.",
     capabilities: [
       [
         "Streaming speech",
-        "Normalise recognition updates and keep a readable transcript as a conversation develops.",
+        "Combine speech recognition updates into a readable transcript as the conversation develops.",
       ],
       [
         "Structured assistance",
@@ -73,11 +73,11 @@ export const engineeringCases = [
       ],
       [
         "Failure isolation",
-        "Separate recognition paths and show degraded operation when a path is unavailable.",
+        "Keep speech recognition services separate and show when one is unavailable or providing limited results.",
       ],
     ],
     limit:
-      "Assistive software. Operators retain decisions; language, terminology and live-line performance require project validation.",
+      "The operator makes the decisions. An evaluation should cover your terminology, languages and call audio quality.",
   },
   {
     id: "canvas",
@@ -101,7 +101,7 @@ export const engineeringCases = [
     description: "Draw over slides, documents and videos on your Mac, then switch back to the app underneath.",
     action: "Explore Canvas",
     scenario: ["Explain a point while keeping a document or video in view.", "Draw on a separate layer, then hide the ink to return to the app.", "Bring the marks back when you want to continue explaining."],
-    evidence: "Native macOS software with drawing, pass-through and local recovery. Available on the Mac App Store; the scene image is an illustration.",
+    evidence: "A native macOS app for drawing over other apps and restoring locally saved annotations. Available on the Mac App Store. The scene image is an illustration.",
     capabilities: [
       [
         "System-level interaction",
@@ -117,7 +117,7 @@ export const engineeringCases = [
       ],
     ],
     limit:
-      "Available on the Mac App Store. The first version supports one display and on-screen annotation; AI and OCR are outside this version.",
+      "Available on the Mac App Store. The version shown here supports one display and screen annotation. It does not include AI or OCR. Check the store for current requirements and features.",
   },
 ] as const;
 export type EngineeringCase = (typeof engineeringCases)[number];
