@@ -1,26 +1,15 @@
 import { useLanguage } from "../i18n";
 import { storeHref, storeLines } from "../content";
 import { flagship, otherSolutions, startSteps, ways } from "../solutions";
-import { AiWork, SystemScene } from "../components/site/System";
+import { AiWork } from "../components/site/System";
+import { HomeCarousel } from "../components/site/HomeCarousel";
 import { Arrow, LinkButton, ProjectCTA } from "../components/site/Site";
 
 export default function Home() {
   const { locale, t, localHref } = useLanguage();
   return (
     <>
-      <section className="home-intro">
-        <div className="container">
-          <h1>{t("We build smart devices")}<br />{t("and AI systems.")}</h1>
-          <div>
-            <p>{t("Controllers, cloud software, mobile apps and AI workflows, built as one system by one team. Use a ready-made solution, have us build yours, or just buy the hardware.")}</p>
-            <div className="home-actions">
-              <LinkButton href="/contact">{t("Tell us what you need")}</LinkButton>
-              <LinkButton href="/solutions" secondary>{t("See our solutions")}</LinkButton>
-            </div>
-          </div>
-        </div>
-      </section>
-      <SystemScene />
+      <HomeCarousel />
       <section className="section">
         <div className="container">
           <h2>{t("Three ways to work with us")}</h2>

@@ -3534,5 +3534,133 @@
   "Run disinfection from a touchscreen in the vehicle and follow every run in a web console or on a phone.": [
     "在车上的触摸屏启动消毒，在电脑后台或手机上查看每一次记录。",
     "在車上的觸控屏啟動消毒，在電腦後台或手機上查看每一次記錄。"
+  ],
+  "carousel": [
+    "轮播",
+    "輪播"
+  ],
+  "slide": [
+    "幻灯片",
+    "投影片"
+  ],
+  "What Fuyera does": [
+    "Fuyera 做什么",
+    "Fuyera 做甚麼"
+  ],
+  "Pause slides": [
+    "暂停轮播",
+    "暫停輪播"
+  ],
+  "Play slides": [
+    "播放轮播",
+    "播放輪播"
+  ],
+  "One system": [
+    "一套系统",
+    "一套系統"
+  ],
+  "The device, its web console and the mobile app are built together, so everyone sees the same status.": [
+    "设备、电脑后台和手机端一起开发，每个人看到的都是同一个状态。",
+    "設備、電腦後台和手機端一起開發，每個人看到的都是同一個狀態。"
+  ],
+  "Illustrative interface with fictional data. The controller is a product render.": [
+    "界面为示意，数据为虚构，控制器为产品效果图。",
+    "介面為示意，數據為虛構，控制器為產品效果圖。"
+  ],
+  "AI workflows": [
+    "AI 流程",
+    "AI 流程"
+  ],
+  "Let AI read the records. You decide.": [
+    "记录交给 AI 看，决定由你来做。",
+    "記錄交給 AI 看，決定由你來做。"
+  ],
+  "Alarms, recordings and documents become a short list of things to check, with the source beside each one.": [
+    "把报警、录音和资料整理成几件要检查的事，每一条都附上出处。",
+    "把警報、錄音和資料整理成幾件要檢查的事，每一條都附上出處。"
+  ],
+  "An example of a custom workflow, with fictional data.": [
+    "定制流程示例，数据为虚构。",
+    "定制流程示例，數據為虛構。"
+  ],
+  "Custom devices": [
+    "定制设备",
+    "定制設備"
+  ],
+  "Your machine, with a screen and a connection.": [
+    "给你的设备加上屏幕和联网。",
+    "為你的設備加上屏幕和聯網。"
+  ],
+  "We design the control board, touchscreen, enclosure and firmware around the equipment you already make.": [
+    "围绕你现有的设备，设计控制板、触摸屏、外壳和固件。",
+    "圍繞你現有的設備，設計控制板、觸控屏、外殼和韌體。"
+  ],
+  "Product render, not a photo.": [
+    "产品效果图，并非照片。",
+    "產品效果圖，並非照片。"
+  ],
+  "Need only the hardware? Start here.": [
+    "只需要硬件？从这里选。",
+    "只需要硬件？從這裡選。"
+  ],
+  "Modules, development boards, computers and complete parts lists, in small quantities or for a full build.": [
+    "模块、开发板、整机和整单配料，小批量或整套都可以。",
+    "模組、開發板、整機和整單配料，小批量或整套都可以。"
+  ],
+  "This week’s records": [
+    "本周记录",
+    "本週記錄"
+  ],
+  "Mon 08:20": [
+    "周一 08:20",
+    "週一 08:20"
+  ],
+  "Wed 08:05": [
+    "周三 08:05",
+    "週三 08:05"
+  ],
+  "Thu 17:40": [
+    "周四 17:40",
+    "週四 17:40"
+  ],
+  "Fri 08:11": [
+    "周五 08:11",
+    "週五 08:11"
+  ],
+  "Vehicle 05: fluid low": [
+    "05 车：药液不足",
+    "05 車：藥液不足"
+  ],
+  "Voice note: “Filled it again today.”": [
+    "语音：“今天又加了一次。”",
+    "語音：「今天又加了一次。」"
+  ],
+  "AI draft": [
+    "AI 草稿",
+    "AI 草稿"
+  ],
+  "Vehicle 05 is using fluid faster than usual.": [
+    "05 车药液消耗比平时快。",
+    "05 車藥液消耗比平時快。"
+  ],
+  "Check the tank and tubing for a leak.": [
+    "检查药箱和管路是否漏液。",
+    "檢查藥箱和管路是否漏液。"
+  ],
+  "Compare the fill level before and after one run.": [
+    "对比一次运行前后的液位。",
+    "對比一次運行前後的液位。"
+  ],
+  "Based on 3 alarms and 1 voice note": [
+    "依据：3 条报警、1 条语音",
+    "依據：3 條警報、1 條語音"
+  ],
+  "Confirm and assign": [
+    "确认并派工",
+    "確認並派工"
+  ],
+  "Edit": [
+    "修改",
+    "修改"
   ]
 }

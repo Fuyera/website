@@ -20,7 +20,7 @@ These images show the listed app, not a website-generated product concept. Store
 
 ## Hardware renders
 
-`public/images/controller.webp` and `public/images/hardware-kit.webp` are Fuyera's own 3D renders, taken from the hardware store's home image. They are not photographs, and the pages say so. The console, device screen and phone in the solution illustration are HTML with fictional vehicles and data.
+`public/images/controller.webp`, `controller-angle.webp` and `hardware-kit.webp` are Fuyera's own 3D renders, taken from the hardware store. They are not photographs, and the pages say so. The console, device screen and phone in the solution illustration are HTML with fictional vehicles and data.
 
 ## Professional system diagrams
 
