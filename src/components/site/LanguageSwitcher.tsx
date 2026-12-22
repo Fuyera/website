@@ -22,7 +22,9 @@ export function LanguageSwitcher({ path }: { path: string }) {
         details.current.querySelector("summary")?.focus();
       }
     }} onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      // Safari does not focus tapped links: relatedTarget is null, and closing here
+      // would remove the link before its click. Outside taps close via pointerdown.
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) {
         event.currentTarget.open = false;
       }
     }}>
