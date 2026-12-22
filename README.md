@@ -1,6 +1,6 @@
 # Fuyera website
 
-Company, product and engineering website for [Fuyera Intelligence](https://fuyera.com), maintained in the original `Fuyera/website` repository.
+Company website for [Fuyera Intelligence](https://fuyera.com): solutions, AI and custom development, and links to the hardware store. It is maintained in the original `Fuyera/website` repository.
 
 ## Local development
 
@@ -40,9 +40,10 @@ For review after a production-build check, run `npm run build` again to restore 
 ## Structure
 
 - `src/content.ts`: public facts, links, route metadata and service descriptions.
-- `src/pages/`: thirteen public pages plus 404, in three languages (42 HTML files).
+- `src/pages/`: fifteen public pages plus 404, in three languages (48 HTML files).
 - `src/i18n.ts` and `src/locales/zh.json`: locale routing and reviewed Simplified/Traditional Chinese copy.
-- `src/components/site/`: navigation, footer and shared sections.
+- `src/solutions.ts`: solution, AI work and getting-started copy.
+- `src/components/site/`: navigation, footer, home carousel, system illustration and shared sections.
 - `src/index.css`: responsive design and reduced-motion rules.
 - `scripts/build.mjs`: static HTML, metadata, sitemap, robots and social image.
 - `scripts/preview.mjs`: local static preview with proper 404 status.
@@ -55,9 +56,9 @@ The website uses email links and a copy-address button. It has no contact submis
 
 The hardware store at `store.fuyera.com` is a separate system with its own repository, orders and payments. This site links to it from the navigation, homepage and footer (`site.store`, `storeLines` in `src/content.ts`). The store must be live before a build with these links is published. For local review, set `VITE_STORE_URL=http://127.0.0.1:8140` when building.
 
-## Product portfolio
+## Solutions and software
 
-The catalogue includes Ambulance AI System, Intelligent Operator Assistant, laofu canvas and Anchor. Professional systems have their own project-stage descriptions; English-language editions and integrations are scoped through Fuyera. Canvas remains marked release pending until a public release is verified. Interactive engineering examples show event corrections, operator review and a separate drawing layer using synthetic content. They are labelled illustrations, not product screenshots, live telemetry or running AI services. Compact capability maps complement these examples in the catalogue.
+`/solutions` covers ambulance disinfection management, connected equipment, and emergency mission and call records. Each entry states its current stage. `/products` lists the two published apps, laofu canvas and Anchor. Interface illustrations use fictional data and controller images are product renders; both are labelled on the page. Older product addresses remain available.
 
 ## Content maintenance
 
