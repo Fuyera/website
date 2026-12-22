@@ -109,6 +109,7 @@ test("preview and production indexing policies are internally consistent", async
     assert.ok(html.includes(`content="${production ? "index,follow" : "noindex,nofollow"}"`));
   }
   const headers = await readFile("dist/_headers", "utf8");
+  assert.match(headers, /\/assets\/\*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable/);
   assert.equal(headers.includes("X-Robots-Tag: noindex"), !production);
   const sitemap = await readFile("dist/sitemap.xml", "utf8");
   assert.equal((sitemap.match(/<loc>/g) || []).length, paths.length * 3);
