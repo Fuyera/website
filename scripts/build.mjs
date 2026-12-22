@@ -35,6 +35,20 @@ try {
     pathToFileURL(resolve(serverDir, "entry-server.js"))
   );
   const template = await readFile("dist/index.html", "utf8");
+  // Machine-readable company facts. The store uses the same organisation id.
+  const organization = {
+    "@type": "Organization", "@id": `${origin}/#organization`, name: "Fuyera", legalName: "Fuyera Intelligence Limited",
+    alternateName: ["Fuyera Intelligence", "孚烨纳智能科技有限公司"], url: `${origin}/`, email: "hello@fuyera.com", logo: `${origin}/favicon.svg`,
+    address: { "@type": "PostalAddress", addressCountry: "HK" },
+  };
+  const structuredData = (basePath, url, page, locale) => ({
+    "@context": "https://schema.org",
+    "@graph": [
+      { ...organization, description: translate(pages["/"].description, locale) },
+      { "@type": "WebSite", "@id": `${origin}/#website`, name: "Fuyera", url: `${origin}/`, inLanguage: locales, publisher: { "@id": organization["@id"] } },
+      { "@type": "WebPage", "@id": `${url}#webpage`, url, name: page.title, description: page.description, inLanguage: locale, isPartOf: { "@id": `${origin}/#website` }, about: { "@id": organization["@id"] } },
+    ],
+  });
   for (const locale of locales) for (const [basePath, sourcePage] of Object.entries(pages)) {
     const path = localizedHref(basePath, locale);
     const page = { title: translate(sourcePage.title, locale), description: translate(sourcePage.description, locale) };
@@ -45,7 +59,7 @@ try {
       `<meta name="robots" content="${production && !notFound ? "index,follow" : "noindex,nofollow"}">`,
       ...(!notFound ? [`<link rel="canonical" href="${url}">`] : []),
       ...(!notFound ? [...locales.map((language) => `<link rel="alternate" hreflang="${language}" href="${origin}${localizedHref(basePath, language)}">`), `<link rel="alternate" hreflang="x-default" href="${origin}${basePath}">`] : []),
-      `<meta property="og:locale" content="${locale === "en" ? "en_US" : locale === "zh-Hant" ? "zh_TW" : "zh_CN"}">`,
+      `<meta property="og:locale" content="${locale === "en" ? "en_US" : locale === "zh-Hant" ? "zh_HK" : "zh_CN"}">`,
       `<meta property="og:type" content="website">`,
       `<meta property="og:site_name" content="Fuyera Intelligence">`,
       `<meta property="og:title" content="${escape(page.title)}">`,
@@ -54,6 +68,7 @@ try {
       `<meta property="og:image" content="${origin}/images/social-card.png">`,
       `<meta property="og:image:alt" content="Fuyera — We build smart devices and AI systems.">`,
       `<meta name="twitter:card" content="summary_large_image">`,
+      ...(!notFound ? [`<script type="application/ld+json">${JSON.stringify(structuredData(basePath, url, page, locale)).replace(/</g, "\\u003c")}</script>`] : []),
     ].join("\n    ");
     const html = template
       .replace('<html lang="en">', `<html lang="${locale}">`)

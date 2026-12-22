@@ -60,6 +60,14 @@ test("every route has real HTML, unique metadata, one heading and a canonical", 
     );
   }
 });
+test("every page describes the company in structured data", async () => {
+  for (const path of paths) for (const prefix of ["", "/zh-hant", "/zh-hans"]) {
+    const html = await readFile(fileFor(prefix + (prefix && path === "/" ? "" : path)), "utf8");
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
+    assert.equal(graph[0].legalName, "Fuyera Intelligence Limited");
+    assert.equal(graph[2].url, html.match(/rel="canonical" href="([^"]+)"/)[1]);
+  }
+});
 test("every internal link, anchor and local asset resolves in the static output", async () => {
   for (const path of paths) {
     const html = await readFile(fileFor(path), "utf8");
