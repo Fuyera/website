@@ -35,7 +35,7 @@ The four self-hosted WOFF2 files in `src/fonts/` were converted from the corresp
 
 ## Brand graphics
 
-The 512 × 512 PNG logo is derived from the existing Fuyera favicon. The 1200 × 630 PNGs under `public/images/social/` cover thirteen topics in English, Simplified Chinese and Traditional Chinese. The two prototype pages, project contact page and product support page each have a dedicated card. The captions and image descriptions share the copy in `scripts/social-copy.mjs`. The legacy `social-card.png` URL serves a copy of the English home card. The static build references these checked-in files and requires no external font service.
+The logo files (`favicon.svg`, `favicon.ico` and `images/fuyera-reverse.svg`) come from the Fuyera brand kit of December 2026. The 512 × 512 PNG logo is derived from the favicon. The 1200 × 630 PNGs under `public/images/social/` cover thirteen topics in English, Simplified Chinese and Traditional Chinese. The two prototype pages, project contact page and product support page each have a dedicated card. The captions and image descriptions share the copy in `scripts/social-copy.mjs`. The legacy `social-card.png` URL serves a copy of the English home card. The static build references these checked-in files and requires no external font service.
 
 To refresh these graphics locally on a Mac with the licensed Hiragino Sans GB typeface, edit the copy and run the following command. Only the rendered graphics are included in the site.
 

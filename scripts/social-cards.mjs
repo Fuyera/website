@@ -28,8 +28,7 @@ async function textLayer(value, size, locale, color = paper, bold = false) {
 }
 const logo = Buffer.from(await readFile("public/favicon.svg", "utf8"));
 await sharp(logo).resize(512, 512).png().toFile("public/images/fuyera-logo.png");
-const mark = await sharp(logo).resize(62, 62).png().toBuffer();
-const brand = await textLayer("Fuyera", 38, "en", paper, true);
+const brand = await sharp(await readFile("public/images/fuyera-reverse.svg"), { density: 144 }).resize({ height: 58 }).png().toBuffer();
 const website = await textLayer("fuyera.com", 25, "en", muted);
 for (const [name, translations] of Object.entries(cards)) {
   for (const [locale, [headline, subhead]] of Object.entries(translations)) {
@@ -40,8 +39,7 @@ for (const [name, translations] of Object.entries(cards)) {
     if (box.height > 202 || detail.height > 90) throw new Error(`Social copy exceeds the layout for ${name}/${locale}.`);
     await sharp({ create: { width: 1200, height: 630, channels: 3, background: ink } })
       .composite([
-        { input: mark, left: 68, top: 52 },
-        { input: brand, left: 143, top: 64 },
+        { input: brand, left: 80, top: 58 },
         { input: title, left: 80, top: 215 },
         { input: subtitle, left: 80, top: 437 },
         { input: website, left: 80, top: 552 },

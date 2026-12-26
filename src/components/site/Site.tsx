@@ -63,7 +63,7 @@ export function Header({ path }: { path: string }) {
       }}
     >
       <div className="container header-inner">
-        <a className="wordmark" href={localHref("/")} aria-label={t("Fuyera home")}>{t("Fuyera")}<span className="brand-dot" />
+        <a className="wordmark" href={localHref("/")} aria-label={t("Fuyera home")}><img src="/images/fuyera-reverse.svg" width="123" height="34" alt="Fuyera" />
         </a>
         <details className="mobile-menu" ref={menu} suppressHydrationWarning>
           <summary className="menu-toggle" aria-controls="main-navigation">
@@ -113,7 +113,7 @@ export function Footer() {
       <div className="container">
         <div className="footer-top">
           <div>
-            <a className="wordmark" href={localHref("/")}>{t("Fuyera")}<span className="brand-dot" />
+            <a className="wordmark" href={localHref("/")}><img src="/images/fuyera-reverse.svg" width="123" height="34" alt="Fuyera" />
             </a>
             <p>{t("Smart devices")}<br />{t("and AI systems.")}</p>
           </div>

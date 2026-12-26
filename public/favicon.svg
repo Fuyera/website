@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0D1117"/><path d="M19 14h29v8H28v8h17v8H28v13h-9z" fill="#F5F6F3"/><path d="M28 22h8v8h-8z" fill="#3468F5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 1024 1024" lang="en" role="img" aria-label="Fuyera">
+  <title>Fuyera</title>
+  <rect rx="174" width="1024" height="1024" fill="#0D1117"/>
+  <g transform="translate(270 236) scale(0.632 0.632)">
+  <path fill="#F5F6F3" d="M0 1000V532C0 247 173 30 448 30C650 30 774 37 864 0C834 169 734 254 575 254H282V444H513C606 444 665 435 716 415C683 580 588 672 429 672H282V718C282 874 156 1000 0 1000Z"/>
+  <path fill="#3468F5" d="M0 532V760C0 593 120 444 282 444V254C121 254 0 384 0 532Z"/></g>
+</svg>
