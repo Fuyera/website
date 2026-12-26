@@ -5158,5 +5158,25 @@
   "Yes. We can develop or update firmware for your existing hardware. We first check the board, the available development tools and how to test the functions you need.": [
     "可以。我们可基于现有硬件开发或修改固件。评估时先确认板卡、可用的开发工具和功能验证方法。",
     "可以。我們可在現有硬件上開發或修改韌體。評估時先確認板卡、可用的開發工具及功能驗證方法。"
+  ],
+  "WhatsApp": [
+    "WhatsApp",
+    "WhatsApp"
+  ],
+  ": ": [
+    "：",
+    "："
+  ],
+  "Working days, 09:00–18:00 Hong Kong time": [
+    "工作日 09:00–18:00（香港时间）",
+    "工作日 09:00–18:00（香港時間）"
+  ],
+  "Last updated: 27 December 2026": [
+    "最后更新：2026 年 12 月 27 日",
+    "最後更新：2026 年 12 月 27 日"
+  ],
+  "WhatsApp links open WhatsApp. If you message us there, WhatsApp also processes your phone number and message under its own privacy policy.": [
+    "WhatsApp 链接会打开 WhatsApp。如您在 WhatsApp 上给我们发消息，WhatsApp 也会按其隐私政策处理您的电话号码和消息内容。",
+    "WhatsApp 鏈接會打開 WhatsApp。如您在 WhatsApp 上給我們發訊息，WhatsApp 亦會按其私隱政策處理您的電話號碼和訊息內容。"
   ]
 }

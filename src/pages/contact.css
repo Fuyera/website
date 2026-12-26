@@ -9,6 +9,9 @@
 .inquiry-grid .email-address { font-size: clamp(23px, 2.4vw, 32px); }
 .inquiry-grid .contact-guidance > p { color: var(--muted); }
 .inquiry-grid .inquiry-response { padding-top: 16px; margin: 18px 0 0; border-top: 1px solid #bbc5cb; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.inquiry-grid .inquiry-whatsapp { padding-top: 16px; margin: 18px 0 0; border-top: 1px solid #bbc5cb; font-size: 16px; line-height: 1.6; }
+.inquiry-whatsapp a { display: inline-block; padding-block: 8px; font-weight: 600; color: var(--link); }
+.inquiry-whatsapp span { color: var(--muted); }
 .inquiry-optional { margin: 20px 0; border-block: 1px solid var(--rule); }
 .inquiry-optional summary { min-height: 48px; padding-block: 12px; font-weight: 600; cursor: pointer; }
 .inquiry-optional summary:hover { text-decoration: underline; }

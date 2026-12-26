@@ -10,7 +10,7 @@ export function Privacy() {
         <p>{t("This notice covers the Fuyera company website. Individual products have their own privacy information.")}</p>
       </div></div></section>
       <article className="legal-copy container">
-        <p className="legal-date">{t("Last updated: 22 December 2026")}</p>
+        <p className="legal-date">{t("Last updated: 27 December 2026")}</p>
         <h2>{t("Who operates this website")}</h2>
         <p>{t("This website is operated by Fuyera Intelligence Limited. For questions about this website or information you have sent us, contact")}{t(" ")}
           <a href={localHref(`mailto:${site.email}`)}>{t(site.email)}</a>.
@@ -22,6 +22,7 @@ export function Privacy() {
         <p>{t("Cloudflare also collects page-load and performance measurements on the hosted site through its analytics beacon. These measurements help us understand loading performance and technical issues.")} <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">{t("Cloudflare’s performance data collection")}</a></p>
         <h2>{t("Contacting us")}</h2>
         <p>{t("Email links open your email application. Clicking a link does not submit a message through this website. If you send an email, your email address and the information in your message are used to respond and manage the enquiry or resulting business relationship.")}</p>
+        <p>{t("WhatsApp links open WhatsApp. If you message us there, WhatsApp also processes your phone number and message under its own privacy policy.")}</p>
         <p>{t("Please only send information needed for the enquiry. Do not include passwords, payment card details or confidential customer materials in an initial message. Contact us if you need to correct information you have provided or ask about its deletion. Applicable business and legal recordkeeping requirements may affect what can be removed.")}</p>
         <h2>{t("Fonts and images")}</h2>
         <p>{t("The website’s fonts and product screenshots are served with the website. Viewing them does not require a request from your browser to an external font service or the App Store.")}</p>

@@ -138,6 +138,10 @@ export function Footer() {
               {t(site.email)}
               <Arrow diagonal />
             </a>
+            <a className="footer-whatsapp" href={site.whatsappHref}>
+              {t("WhatsApp")} {site.whatsapp}
+              <Arrow diagonal />
+            </a>
           </div>
         </div>
         <div className="footer-bottom">

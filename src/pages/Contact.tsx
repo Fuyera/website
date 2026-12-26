@@ -80,6 +80,8 @@ export function Contact() {
               <p className="small-note">{t(location
                 ? "Using webmail? Copy the full email or open the preview to copy each field. Nothing is sent from this page."
                 : "Open the draft in your email app or copy the details from the preview.")}</p>
+              <p className="inquiry-whatsapp">{t("WhatsApp")}{t(": ")}<a href={site.whatsappHref}>{site.whatsapp}</a><br />
+                <span>{t("Working days, 09:00–18:00 Hong Kong time")}</span></p>
               <p className="inquiry-response">{t("We’ll review your request and let you know what we need to prepare an initial quote.")}</p>
             </div>
             <div className="contact-guidance">

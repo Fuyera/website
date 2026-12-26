@@ -706,6 +706,9 @@ html:lang(zh) .eyebrow { letter-spacing: 0.08em; }
   align-items: center;
   gap: 15px;
 }
+.footer-contact .footer-whatsapp {
+  margin-top: 12px;
+}
 .footer-bottom {
   border-top: 1px solid #ffffff1a;
   display: flex;

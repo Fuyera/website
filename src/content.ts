@@ -8,6 +8,8 @@ export const site = {
   store: import.meta.env.VITE_STORE_URL || "https://store.fuyera.com",
   email: "hello@fuyera.com",
   salesEmail: "sales@fuyera.com",
+  whatsapp: "+852 6580 5266",
+  whatsappHref: "https://wa.me/85265805266",
   appStore: "https://apps.apple.com/gb/app/fuyera-anchor/id6761323790",
   macAppStore: "https://apps.apple.com/app/laofu-canvas/id6812587926",
   anchorPrivacy: "https://anchor.fuyera.com/privacy",
