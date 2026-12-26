@@ -35,7 +35,7 @@ export const storeLines = [
   {
     path: "/modules",
     name: "Modules & boards",
-    short: "ESP32 modules, development boards, displays and wireless parts.",
+    short: "Touchscreen controllers, industrial gateways, ESP32 boards and wireless modules.",
   },
   {
     path: "/chips",
