@@ -45,7 +45,7 @@ export const storeLines = [
   {
     path: "/systems",
     name: "Industrial & AI computers",
-    short: "Computers for machine control, edge vision and desktop AI.",
+    short: "Computers for machine control and edge vision.",
   },
   {
     path: "/custom",
