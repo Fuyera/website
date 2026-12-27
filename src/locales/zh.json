@@ -5198,5 +5198,53 @@
   "Fu Ye on LinkedIn": [
     "Fu Ye 的 LinkedIn",
     "Fu Ye 的 LinkedIn"
+  ],
+  "Try the fleet monitoring demo": [
+    "试用车队监控演示",
+    "試用車隊監控演示"
+  ],
+  "Fleet Platform: open-source fleet monitoring": [
+    "Fleet Platform：开源车队监控平台",
+    "Fleet Platform：開源車隊監控平台"
+  ],
+  "Open source. Live demo with simulated data.": [
+    "开源项目。在线演示使用模拟数据。",
+    "開源項目。線上演示使用模擬數據。"
+  ],
+  "Follow vehicles on a live map, replay earlier trips and review alerts such as a cargo temperature out of range. The public demo runs a simulated fleet of 36 vehicles in Singapore. It is not a customer deployment.": [
+    "在实时地图上查看车辆位置，回放历史行程，处理货厢温度超限等告警。公开演示运行一支位于新加坡的 36 辆模拟车队，并非客户实际部署。",
+    "在即時地圖上查看車輛位置，回放歷史行程，處理貨廂溫度超限等警報。公開演示運行一支位於新加坡的 36 輛模擬車隊，並非客戶實際部署。"
+  ],
+  "Video tour of the Fleet Platform demo": [
+    "Fleet Platform 演示讲解视频",
+    "Fleet Platform 演示講解影片"
+  ],
+  "Open the live demo. Visitor access is read-only and the data resets daily.": [
+    "打开在线演示（英文界面）。访客为只读权限，数据每天重置。",
+    "開啟線上演示（英文介面）。訪客為唯讀權限，數據每天重置。"
+  ],
+  "View the source on GitHub, under the Apache 2.0 licence": [
+    "在 GitHub 查看源代码，采用 Apache 2.0 许可",
+    "在 GitHub 查看原始碼，採用 Apache 2.0 授權"
+  ],
+  "Ask about adapting it to your fleet": [
+    "咨询如何适配你的车队",
+    "查詢如何配合你的車隊"
+  ],
+  "Fleet Platform live map of Singapore with a cargo temperature alert": [
+    "Fleet Platform 新加坡实时地图及货厢温度告警",
+    "Fleet Platform 新加坡即時地圖及貨廂溫度警報"
+  ],
+  "Load the video from YouTube": [
+    "从 YouTube 加载视频",
+    "從 YouTube 載入影片"
+  ],
+  "A two-minute tour of the demo, narrated in English with captions. All data is simulated. The player connects to YouTube only after you choose to load it.": [
+    "约两分钟的演示讲解，英文旁白并配英文字幕。所有数据均为模拟数据。选择加载后，播放器才会连接 YouTube。",
+    "約兩分鐘的演示講解，英文旁白並配英文字幕。所有數據均為模擬數據。選擇載入後，播放器才會連接 YouTube。"
+  ],
+  "The fleet monitoring video on the solutions page is hosted by YouTube. Your browser connects to YouTube only after you choose to load the video. YouTube then processes your request under Google’s privacy policy.": [
+    "方案页的车队监控视频由 YouTube 托管。只有在你选择加载视频后，浏览器才会连接 YouTube。此后 YouTube 按 Google 的隐私政策处理你的请求。",
+    "方案頁的車隊監控影片由 YouTube 託管。只有在你選擇載入影片後，瀏覽器才會連接 YouTube。此後 YouTube 按 Google 的私隱政策處理你的請求。"
   ]
 }

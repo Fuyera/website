@@ -26,6 +26,7 @@ export function Privacy() {
         <p>{t("Please only send information needed for the enquiry. Do not include passwords, payment card details or confidential customer materials in an initial message. Contact us if you need to correct information you have provided or ask about its deletion. Applicable business and legal recordkeeping requirements may affect what can be removed.")}</p>
         <h2>{t("Fonts and images")}</h2>
         <p>{t("The website’s fonts and product screenshots are served with the website. Viewing them does not require a request from your browser to an external font service or the App Store.")}</p>
+        <p>{t("The fleet monitoring video on the solutions page is hosted by YouTube. Your browser connects to YouTube only after you choose to load the video. YouTube then processes your request under Google’s privacy policy.")}</p>
         <h2>{t("Products and external links")}</h2>
         <p>{t("Links to product websites, app stores and other providers take you to separate services. Those services have their own data practices. This notice does not describe how the Anchor app processes data. Review")}{t(" ")}
           <a href={localHref(site.anchorPrivacy)}>{t("Anchor’s product privacy information")}</a>{t(" ")}{t("and its ")}<a href={localHref(site.appStore)}>{t("App Store privacy disclosure")}</a>{t(" ")}{t("separately.")}</p>

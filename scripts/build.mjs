@@ -212,7 +212,7 @@ try {
   await writeFile(
     "dist/_headers",
     `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n${production ? "" : "  X-Robots-Tag: noindex, nofollow\n"}  Content-Security-Policy: frame-ancestors 'none'\n` +
-      [["assets", "31536000, immutable"], ["fonts", "31536000, immutable"], ["images", "86400"]]
+      [["assets", "31536000, immutable"], ["fonts", "31536000, immutable"], ["images", "86400"], ["media", "86400"]]
         .map(([dir, age]) => `/${dir}/*\n  ! Cache-Control\n  Cache-Control: public, max-age=${age}\n`).join(""),
   );
   if (production) {

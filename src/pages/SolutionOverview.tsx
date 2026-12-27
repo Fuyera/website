@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLanguage } from "../i18n";
 import { flagship, otherSolutions } from "../solutions";
 import { SystemScene } from "../components/site/System";
@@ -5,9 +6,12 @@ import { ProfessionalProducts } from "../components/site/Portfolio";
 import { Arrow, LinkButton, ProjectCTA } from "../components/site/Site";
 import "./equipment.css";
 
+const fleetVideoId = "XZEH4UX8LFk";
+
 export function SolutionOverview() {
-  const { t } = useLanguage();
+  const { t, localHref } = useLanguage();
   const [connected, records] = otherSolutions;
+  const [playing, setPlaying] = useState(false);
   return (
     <>
       <section className="page-intro">
@@ -18,6 +22,7 @@ export function SolutionOverview() {
             <a href="#connected-equipment">{t("Connect existing equipment")}<Arrow /></a>
             <a href="#vehicle-disinfection">{t("Track ambulance disinfection")}<Arrow /></a>
             <a href="#emergency-records">{t("Review mission and call records")}<Arrow /></a>
+            <a href="#fleet-platform">{t("Try the fleet monitoring demo")}<Arrow /></a>
           </nav>
         </div>
       </section>
@@ -52,6 +57,33 @@ export function SolutionOverview() {
         <div className="container">
           <div className="section-heading"><h2>{t(records.name)}</h2><p>{t(records.body)}</p></div>
           <ProfessionalProducts />
+        </div>
+      </section>
+      <section className="section" id="fleet-platform">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <h2>{t("Fleet Platform: open-source fleet monitoring")}</h2>
+              <p className="stage-label">{t("Open source. Live demo with simulated data.")}</p>
+            </div>
+            <p>{t("Follow vehicles on a live map, replay earlier trips and review alerts such as a cargo temperature out of range. The public demo runs a simulated fleet of 36 vehicles in Singapore. It is not a customer deployment.")}</p>
+          </div>
+          <figure className="demo-video">
+            {playing ? (
+              <iframe src={`https://www.youtube-nocookie.com/embed/${fleetVideoId}?rel=0`} title={t("Video tour of the Fleet Platform demo")} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+            ) : (
+              <a className="demo-video-load" href={`https://www.youtube.com/watch?v=${fleetVideoId}`} onClick={(event) => { event.preventDefault(); setPlaying(true); }}>
+                <img src="/media/fleet-platform-poster.webp" alt={t("Fleet Platform live map of Singapore with a cargo temperature alert")} width="1280" height="720" loading="lazy" />
+                <span>{t("Load the video from YouTube")}</span>
+              </a>
+            )}
+            <figcaption>{t("A two-minute tour of the demo, narrated in English with captions. All data is simulated. The player connects to YouTube only after you choose to load it.")}</figcaption>
+          </figure>
+          <div className="resource-links">
+            <a href="https://fleet.fuyera.com/">{t("Open the live demo. Visitor access is read-only and the data resets daily.")}<Arrow diagonal /></a>
+            <a href="https://github.com/Fuyera/fleet-platform">{t("View the source on GitHub, under the Apache 2.0 licence")}<Arrow diagonal /></a>
+            <a href={localHref("/contact")}>{t("Ask about adapting it to your fleet")}<Arrow /></a>
+          </div>
         </div>
       </section>
       <ProjectCTA />
