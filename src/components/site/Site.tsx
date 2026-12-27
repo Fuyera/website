@@ -142,6 +142,9 @@ export function Footer() {
               {t("WhatsApp")} {site.whatsapp}
               <Arrow diagonal />
             </a>
+            <div className="footer-social" role="group" aria-label={t("Social media")}>
+              {site.social.map(({ name, href }) => <a key={name} href={href} rel="me noopener">{t(name)}</a>)}
+            </div>
           </div>
         </div>
         <div className="footer-bottom">

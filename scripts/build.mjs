@@ -64,6 +64,7 @@ try {
   const organization = {
     "@type": "Organization", "@id": `${origin}/#organization`, name: "Fuyera", legalName: "Fuyera Intelligence Limited",
     alternateName: ["Fuyera Intelligence", "孚烨纳智能科技有限公司"], url: `${origin}/`, email: site.email, logo: { "@type": "ImageObject", url: `${origin}/images/fuyera-logo.png`, width: 512, height: 512 },
+    sameAs: site.companyProfiles, founder: { "@type": "Person", name: "Fu Ye", sameAs: [site.founderLinkedIn] },
   };
   const companyDescription = "Fuyera Intelligence Limited is registered in Hong Kong and develops controllers, firmware, cloud software and mobile interfaces for connected equipment.";
   const structuredData = (basePath, sourcePage, url, page, locale) => ({

@@ -1,6 +1,6 @@
 import { flagship } from "../solutions";
 import { useLanguage } from "../i18n";
-import { storeHref } from "../content";
+import { site, storeHref } from "../content";
 import { Arrow, ProjectCTA } from "../components/site/Site";
 
 export default function Company() {
@@ -63,6 +63,7 @@ export default function Company() {
             <p>{t("Fu Ye founded Fuyera and works on hardware and software development, from the first product brief to handover.")}</p>
             <p>{t("Tell us what your equipment does, who uses it and what you’d like to change. We’ll let you know what else we need to assess the project.")}</p>
             <a className="text-link" href={localHref("/contact")}>{t("Discuss your requirements")}<Arrow /></a>
+            <p className="founder-profile"><a href={site.founderLinkedIn} rel="me noopener">{t("Fu Ye on LinkedIn")}<Arrow diagonal /></a></p>
           </div>
         </div>
       </section>

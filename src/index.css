@@ -709,6 +709,21 @@ html:lang(zh) .eyebrow { letter-spacing: 0.08em; }
 .footer-contact .footer-whatsapp {
   margin-top: 12px;
 }
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 18px;
+}
+.founder-profile {
+  margin-top: 14px;
+}
+.founder-profile a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--link);
+}
 .footer-bottom {
   border-top: 1px solid #ffffff1a;
   display: flex;
