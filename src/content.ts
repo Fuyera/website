@@ -14,10 +14,10 @@ export const site = {
   social: [
     { name: "X", href: "https://x.com/FuyeraAI" },
     { name: "Facebook", href: "https://www.facebook.com/FuyeraAI" },
-    { name: "LinkedIn (Fu Ye)", href: "https://www.linkedin.com/in/ye-fu-408380418" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/company/fuyera" },
   ],
   // The company accounts, for structured data. The founder profile is listed separately.
-  companyProfiles: ["https://x.com/FuyeraAI", "https://www.facebook.com/FuyeraAI"],
+  companyProfiles: ["https://x.com/FuyeraAI", "https://www.facebook.com/FuyeraAI", "https://www.linkedin.com/company/fuyera"],
   founderLinkedIn: "https://www.linkedin.com/in/ye-fu-408380418",
   appStore: "https://apps.apple.com/gb/app/fuyera-anchor/id6761323790",
   macAppStore: "https://apps.apple.com/app/laofu-canvas/id6812587926",

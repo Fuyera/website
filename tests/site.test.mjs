@@ -81,11 +81,11 @@ test("structured data matches the organisation, language and visible solution tr
       ["sales@fuyera.com", `https://fuyera.com${prefix}/contact#hardware-enquiries`],
       ["hello@fuyera.com", `https://fuyera.com${prefix}/support`],
     ]);
-    assert.deepEqual(org.sameAs, ["https://x.com/FuyeraAI", "https://www.facebook.com/FuyeraAI"]);
+    assert.deepEqual(org.sameAs, ["https://x.com/FuyeraAI", "https://www.facebook.com/FuyeraAI", "https://www.linkedin.com/company/fuyera"]);
     assert.deepEqual(org.founder.sameAs, ["https://www.linkedin.com/in/ye-fu-408380418"]);
     const social = html.match(/<div class="footer-social"[^>]*>(.*?)<\/div>/s)[1];
     assert.deepEqual([...social.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), [
-      "https://x.com/FuyeraAI", "https://www.facebook.com/FuyeraAI", "https://www.linkedin.com/in/ye-fu-408380418",
+      "https://x.com/FuyeraAI", "https://www.facebook.com/FuyeraAI", "https://www.linkedin.com/company/fuyera",
     ]);
     assert.equal(html.includes('class="founder-profile"'), path === "/company");
     for (const point of org.contactPoint) {
