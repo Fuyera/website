@@ -1,6 +1,10 @@
 // Buyer-written enquiry templates. Greetings and sign-offs are added by the contact page.
 // Unknown topics, including the legacy Anchor enquiry, use the general template.
 export const enquiryDrafts: Record<string, string[]> = {
+  "fleet-monitoring": [
+    "We’d like to monitor [number and type of vehicles] in [region]. We need to [describe one tracking or alert requirement].",
+    "Could you tell us what you need to assess our tracking data and quote for a pilot?"
+  ],
   "": [
     "We’d like to [build or improve something]. We currently use [equipment or software].",
     "Could you advise on a suitable first step and what you need for an initial quote?"

@@ -5246,5 +5246,385 @@
   "The fleet monitoring video on the solutions page is hosted by YouTube. Your browser connects to YouTube only after you choose to load the video. YouTube then processes your request under Google’s privacy policy.": [
     "方案页的车队监控视频由 YouTube 托管。只有在你选择加载视频后，浏览器才会连接 YouTube。此后 YouTube 按 Google 的隐私政策处理你的请求。",
     "方案頁的車隊監控影片由 YouTube 託管。只有在你選擇載入影片後，瀏覽器才會連接 YouTube。此後 YouTube 按 Google 的私隱政策處理你的請求。"
+  ],
+  "Custom IoT controllers, firmware & remote monitoring | Fuyera": [
+    "物联网控制器定制、固件开发与远程监控 | Fuyera",
+    "物聯網控制器訂製、韌體開發與遠端監控 | Fuyera"
+  ],
+  "Fuyera develops controllers, embedded firmware and remote monitoring software for equipment makers. Explore integration options and try a fleet tracking demo.": [
+    "Fuyera 为设备制造商开发控制器、嵌入式固件和远程监控软件。了解设备如何联网，试用车队监控演示。",
+    "Fuyera 為設備製造商開發控制器、嵌入式韌體及遠端監控軟件。了解設備聯網方案，試用車隊監控示範。"
+  ],
+  "Equipment monitoring, fleet tracking & ambulance systems | Fuyera": [
+    "设备监控、车队追踪与救护车管理系统 | Fuyera",
+    "設備監控、車隊追蹤與救護車管理系統 | Fuyera"
+  ],
+  "Compare equipment monitoring options, try an open-source fleet tracking demo and see how ambulance teams can review disinfection cycles.": [
+    "比较设备监控方案，试用开源车队追踪演示，了解救护车管理人员如何核查消毒记录。",
+    "比較設備監控方案，試用開源車隊追蹤示範，了解救護車管理人員如何核對消毒記錄。"
+  ],
+  "Open-source fleet monitoring software & live demo | Fuyera": [
+    "开源车队监控软件与在线演示 | Fuyera",
+    "開源車隊監控軟件與網上示範 | Fuyera"
+  ],
+  "Explore a live map of 36 simulated vehicles in Singapore. Replay trips, investigate cargo temperature alerts and review the Apache 2.0 source code.": [
+    "在实时地图上查看新加坡的 36 辆模拟车辆，回放行程，核查货物温度告警，查看按 Apache 2.0 许可开放的源代码。",
+    "在即時地圖查看新加坡的 36 輛模擬車輛，重溫行程，查核貨物溫度警報，閱覽按 Apache 2.0 授權開放的原始碼。"
+  ],
+  "Embedded firmware development for existing hardware | Fuyera": [
+    "现有硬件的嵌入式固件开发与升级 | Fuyera",
+    "現有硬件的嵌入式韌體開發與升級 | Fuyera"
+  ],
+  "Need new firmware for an existing board? See what to share for a quote, how to scope a change without source code and how to test recovery after a network outage.": [
+    "为已有板卡开发或升级固件？了解询价所需信息、缺少源码时如何评估改动范围，以及如何测试断网后的数据恢复。",
+    "需要為現有板卡開發或更新韌體嗎？了解報價所需資料、欠缺原始碼時如何評估修改範圍，以及如何測試斷網後的數據復原。"
+  ],
+  "What are you working on?": [
+    "您想解决什么问题？",
+    "您想解決甚麼問題？"
+  ],
+  "Explore fleet monitoring": [
+    "了解车队监控",
+    "了解車隊監控"
+  ],
+  "Follow 36 simulated vehicles in Singapore, replay trips and check cargo temperature alerts. The demo and source code are public.": [
+    "追踪新加坡的 36 辆模拟车辆，回放行程，查看货物温度告警。演示和源码均已公开。",
+    "追蹤新加坡的 36 輛模擬車輛，重溫行程，查閱貨物溫度警報。示範及原始碼均已公開。"
+  ],
+  "Keep your existing hardware": [
+    "保留硬件，修改固件",
+    "沿用硬件，修改韌體"
+  ],
+  "Need a controller to record readings during a network outage? See how to specify a firmware change and test the result.": [
+    "断网时控制器也要记录读数？了解如何说明固件改动需求并验证结果。",
+    "斷網時控制器也要記錄讀數？了解如何說明韌體修改需求並驗證結果。"
+  ],
+  "Explore firmware development": [
+    "了解固件开发",
+    "了解韌體開發"
+  ],
+  "See the firmware checklist and test plan": [
+    "查看固件开发清单与测试方案",
+    "查看韌體開發清單及測試方案"
+  ],
+  "How many vehicles are in the fleet, and where do they operate?": [
+    "车队有多少辆车？主要在哪些地区运营？",
+    "車隊有多少輛車？主要在哪些地區營運？"
+  ],
+  "Which trackers or data feeds do you use, if any?": [
+    "目前有哪些定位终端或数据接口？",
+    "目前使用哪些定位裝置或數據介面？"
+  ],
+  "Which trip, location or temperature alert should the pilot cover?": [
+    "试点希望验证哪种行程、位置或温度告警？",
+    "試點希望驗證哪種行程、位置或溫度警報？"
+  ],
+  "What would a successful trial show? Please leave out driver details and live vehicle locations.": [
+    "如何判断试点成功？请勿提供司机个人信息或车辆实时位置。",
+    "如何判斷試點成功？請勿提供司機的個人資料或車輛即時位置。"
+  ],
+  "We’d like to monitor [number and type of vehicles] in [region]. We need to [describe one tracking or alert requirement].": [
+    "我们想在［地区］监控［车辆数量和类型］，希望实现［一项追踪或告警需求］。",
+    "我們想在［地區］監控［車輛數量及類型］，希望實現［一項追蹤或警報需求］。"
+  ],
+  "Could you tell us what you need to assess our tracking data and quote for a pilot?": [
+    "请问评估定位数据能否接入并提供试点报价，需要我们提供哪些资料？",
+    "請問評估能否接入定位數據和提供試點報價，需要我們提供哪些資料？"
+  ],
+  "Explore fleet monitoring and integration": [
+    "了解车队监控与系统集成",
+    "了解車隊監控及系統整合"
+  ],
+  "Fleet monitoring": [
+    "车队监控",
+    "車隊監控"
+  ],
+  "Open-source fleet monitoring": [
+    "开源车队监控",
+    "開源車隊監控"
+  ],
+  "Use Fleet Platform to track 36 simulated vehicles in Singapore, replay trips and investigate cargo temperature alerts.": [
+    "在 Fleet Platform 中跟踪新加坡的 36 辆模拟车辆，回放行程，核查货物温度告警。",
+    "在 Fleet Platform 追蹤新加坡的 36 輛模擬車輛，重溫行程，查核貨物溫度警報。"
+  ],
+  "The demo is read-only. All data is fictional and resets daily.": [
+    "演示仅供查看。所有数据均为虚构，每天重置。",
+    "示範僅供檢視。所有資料均屬虛構，每天重設。"
+  ],
+  "GitHub source (Apache 2.0)": [
+    "GitHub 源码（Apache 2.0）",
+    "GitHub 原始碼（Apache 2.0）"
+  ],
+  "Try the English fleet demo": [
+    "体验英文车队演示",
+    "體驗英文車隊示範"
+  ],
+  "Try one complete dispatch workflow": [
+    "体验一次完整的调度流程",
+    "體驗一次完整的調度流程"
+  ],
+  "Open the English demo and choose Enter demo with the prefilled guest details. Follow these steps to assess whether the workflow fits your team.": [
+    "打开英文演示，使用预填的访客信息点击 Enter demo（进入演示）。按以下步骤体验，评估流程是否适合您的团队。",
+    "開啟英文示範，使用預填的訪客資料按 Enter demo（進入示範）。按以下步驟體驗，評估流程是否適合您的團隊。"
+  ],
+  "Follow a vehicle": [
+    "跟踪一辆车",
+    "追蹤一輛車"
+  ],
+  "On Live map, choose a moving vehicle. Drag the timeline, try Replay, then choose Go live. Compare the position, speed and time as you move between history and live data.": [
+    "在 Live map（实时地图）选择一辆行驶中的车辆，拖动时间轴并点击 Replay（回放），再点击 Go live（返回实时）。对照历史与实时画面中的位置、车速和时间。",
+    "在 Live map（即時地圖）選擇一輛行駛中的車輛，拖動時間軸並按 Replay（重播），再按 Go live（返回即時）。對照歷史與即時畫面中的位置、車速及時間。"
+  ],
+  "Investigate an alert": [
+    "查看告警现场",
+    "查看警報現場"
+  ],
+  "Open Alerts and select a cargo temperature event. Check where it happened and the vehicle’s speed around that time. Use the same vehicle’s timeline to review the trip.": [
+    "打开 Alerts（告警），选择一条货物温度事件。查看发生位置和前后的车速，再用同一辆车的时间轴核对行程。",
+    "開啟 Alerts（警報），選擇一項貨物溫度事件。查看發生位置及前後的車速，再用同一輛車的時間軸核對行程。"
+  ],
+  "Check a depot visit": [
+    "核对进出站记录",
+    "核對進出站記錄"
+  ],
+  "Open Geofences and choose a delivery hub. Compare arrivals, departures and dwell times with the vehicle’s history. In Trips, open a trip to review its route and distance.": [
+    "打开 Geofences（电子围栏），选择一个配送中心。将到场、离场和停留时间与车辆历史记录对照，再到 Trips（行程）查看路线和里程。",
+    "開啟 Geofences（電子圍欄），選擇一個配送中心。將到場、離場及停留時間與車輛歷史記錄對照，再到 Trips（行程）查看路線及里程。"
+  ],
+  "Read the English setup and evaluation guide": [
+    "阅读英文安装与评估指南",
+    "閱讀英文安裝及評估指南"
+  ],
+  "Plan the connection to your fleet": [
+    "规划如何接入您的车队",
+    "規劃如何接入您的車隊"
+  ],
+  "Use the demo to review the workflow. Real terminals, network conditions and operating requirements need a separate project assessment.": [
+    "可先用演示评估业务流程。实际终端、网络条件和运营要求需要另行开展项目评估。",
+    "可先用示範評估業務流程。實際終端、網絡條件及營運要求需另行進行項目評估。"
+  ],
+  "Discuss fleet monitoring": [
+    "咨询车队监控",
+    "查詢車隊監控"
+  ],
+  "Terminals and data": [
+    "终端与数据",
+    "終端及資料"
+  ],
+  "Identify your tracker models, protocol versions and required readings. We assess the available interfaces and agree how to validate real device data.": [
+    "说明定位终端型号、协议版本和所需读数。我们会评估可用接口，并约定真实设备数据的验证方法。",
+    "說明定位終端型號、協定版本及所需讀數。我們會評估可用介面，並議定真實設備資料的驗證方法。"
+  ],
+  "Operators and alerts": [
+    "操作员与告警",
+    "操作員及警報"
+  ],
+  "Define who needs access to each fleet, which events need attention and how an operator records the outcome.": [
+    "确定各车队的访问人员、需要关注的事件，以及操作员如何记录处理结果。",
+    "確定各車隊的存取人員、需要關注的事件，以及操作員如何記錄處理結果。"
+  ],
+  "Hosting and records": [
+    "部署与记录",
+    "部署及記錄"
+  ],
+  "Agree on hosting, map coverage, data retention, backups and maintenance responsibilities before deployment.": [
+    "部署前确认托管方式、地图覆盖范围、数据保留期限、备份和维护职责。",
+    "部署前確認託管方式、地圖覆蓋範圍、資料保留期限、備份及維護職責。"
+  ],
+  "Acceptance and handover": [
+    "验收与交付",
+    "驗收及交付"
+  ],
+  "Agree on a pilot with your hardware. Check location timestamps, recovery after a lost connection, alert records and access permissions. Record the results and hand over the agreed configuration and operating instructions.": [
+    "约定使用您的硬件开展试点，核对定位时间、断网恢复、告警记录和访问权限。记录测试结果，并交付约定的配置与操作说明。",
+    "議定使用您的硬件開展試點，核對定位時間、斷網復原、警報記錄及存取權限。記錄測試結果，並交付議定的設定及操作說明。"
+  ],
+  "Questions before an integration": [
+    "集成前的常见问题",
+    "整合前的常見問題"
+  ],
+  "Can I use my existing GPS trackers?": [
+    "能否沿用现有 GPS 定位终端？",
+    "能否沿用現有 GPS 定位終端？"
+  ],
+  "Compatibility depends on the tracker and its protocol. The open-source project includes simulated JT/T 808 terminals. Share your tracker model and protocol documentation so we can assess a connection and plan a hardware test.": [
+    "兼容性取决于终端及其协议。开源项目包含模拟的 JT/T 808 终端。请提供终端型号和协议文档，以便评估接入方式并安排硬件测试。",
+    "兼容性取決於終端及其協定。開源項目包含模擬的 JT/T 808 終端。請提供終端型號及協定文件，以便評估接入方式並安排硬件測試。"
+  ],
+  "Can I run the platform on my own server?": [
+    "能否部署在自己的服务器上？",
+    "能否部署在自己的伺服器上？"
+  ],
+  "The source and local setup instructions are available under the Apache 2.0 licence. For a deployment, we assess capacity, access, backups and operating responsibilities with your team.": [
+    "源码及本地运行说明按 Apache 2.0 许可开放。实际部署时，我们会与您的团队评估容量、访问控制、备份和运维职责。",
+    "原始碼及本機運行說明按 Apache 2.0 授權開放。實際部署時，我們會與您的團隊評估容量、存取控制、備份及運維職責。"
+  ],
+  "What can I change in the public demo?": [
+    "公开演示允许哪些修改？",
+    "公開示範允許哪些修改？"
+  ],
+  "Visitor access is read-only. You can explore the map, alerts, geofences and reports. The repository explains how to run a local demo for administrator actions such as editing a geofence or triggering a simulated incident.": [
+    "访客仅可查看地图、告警、围栏和报表。代码仓库说明了如何运行本地演示，以管理员身份编辑围栏或触发模拟事件。",
+    "訪客只可檢視地圖、警報、圍欄及報表。程式碼儲存庫說明了如何運行本機示範，以管理員身份編輯圍欄或觸發模擬事件。"
+  ],
+  "Discuss your fleet monitoring project": [
+    "讨论您的车队监控项目",
+    "討論您的車隊監控項目"
+  ],
+  "Tell us your vehicle types, existing trackers and the workflow you want to improve. A short description is enough for a first discussion.": [
+    "告诉我们车辆类型、现有定位终端和希望改善的流程。首次沟通只需简要说明。",
+    "告訴我們車輛類型、現有定位終端及希望改善的流程。首次溝通只需簡述即可。"
+  ],
+  "The hardware and current behaviour": [
+    "硬件与当前功能",
+    "硬件與現有功能"
+  ],
+  "Give the device or board model and the current firmware version, if known. Describe what it does today and which existing functions must remain unchanged.": [
+    "请说明设备或板卡型号，如知道当前固件版本，也请注明。描述现有功能，以及哪些功能必须保持不变。",
+    "請說明設備或板卡型號，如知道現有韌體版本，亦請註明。描述目前的功能，以及哪些功能必須保持不變。"
+  ],
+  "The change and its acceptance test": [
+    "所需改动与验收方法",
+    "所需改動及驗收方法"
+  ],
+  "Describe one change in terms your team can check. Include the input, expected response and operating conditions. Add a target date if you have one.": [
+    "用团队能够验证的方式描述一项改动，包括输入、预期响应和运行条件。如有目标日期，也请说明。",
+    "以團隊能夠驗證的方式描述一項改動，包括輸入、預期反應及運作條件。如有目標日期，亦請說明。"
+  ],
+  "The development materials available": [
+    "可用的开发资料",
+    "可用的開發資料"
+  ],
+  "Tell us whether you have source code, build tools, interface documentation and a sample device. A description is enough for the first email. We can agree how to review technical files later.": [
+    "请说明是否具备源码、构建工具、接口文档和样机。首次邮件简要描述即可，技术文件的查阅方式可在后续约定。",
+    "請說明是否具備原始碼、建置工具、介面文件及樣機。首次電郵簡述即可，技術檔案的查閱方式可於後續議定。"
+  ],
+  "Record the setup": [
+    "记录测试配置",
+    "記錄測試配置"
+  ],
+  "Record the board model, firmware build and configuration. Agree how the test will generate ten numbered readings and how both ends will record their arrival.": [
+    "记录板卡型号、固件版本和配置。约定如何在测试中生成十条带编号的读数，以及设备端和服务器端如何记录这些数据。",
+    "記錄板卡型號、韌體版本及配置。議定如何在測試中產生十筆附有編號的讀數，以及設備端和伺服器端如何記錄這些資料。"
+  ],
+  "Disconnect and reconnect": [
+    "断网并恢复连接",
+    "斷網並恢復連線"
+  ],
+  "In the bench setup, disconnect the network after reading three and reconnect after reading seven. Keep the device powered and continue generating the remaining readings.": [
+    "在台架测试中，生成第三条读数后断开网络，生成第七条后恢复连接。期间保持设备供电，并继续生成其余读数。",
+    "在台架測試中，產生第三筆讀數後中斷網絡，產生第七筆後恢復連線。期間維持設備供電，並繼續產生其餘讀數。"
+  ],
+  "Compare the records": [
+    "比对记录",
+    "比對記錄"
+  ],
+  "Check all ten record IDs in the device and server logs. Record missing or duplicated entries, changed timestamps and the time taken to complete the upload.": [
+    "在设备与服务器日志中核对全部十条记录的编号。记录缺失、重复、时间戳变化和完成上传所需的时间。",
+    "在設備與伺服器日誌中核對全部十筆記錄的編號。記下遺漏、重複、時間戳記變化及完成上載所需的時間。"
+  ],
+  "Can you assess a device if we do not have its source code?": [
+    "没有源码，可以先评估吗？",
+    "沒有原始碼，可以先評估嗎？"
+  ],
+  "Yes, an initial assessment can start with the model and a description of the change. We then check the documentation, development tools and access available. Modifying the original firmware or writing a replacement depends on those findings.": [
+    "可以先提供型号和所需改动。我们会进一步确认可用文档、开发工具及访问条件，再判断能否修改原有固件或开发替代固件。",
+    "可以先提供型號及所需改動。我們會進一步確認可用文件、開發工具及存取條件，再判斷能否修改原有韌體或開發替代韌體。"
+  ],
+  "Does a firmware project include source code?": [
+    "固件项目是否交付源码？",
+    "韌體項目是否交付原始碼？"
+  ],
+  "We agree source code access, build instructions, file formats and ownership before work starts. The quote identifies the firmware, documentation and test records included in the handover.": [
+    "开发前，双方约定源码访问权限、构建说明、文件格式和权属。报价会列明要交付的固件、文档和测试记录。",
+    "開發前，雙方議定原始碼存取權限、建置說明、檔案格式及權屬。報價會列明要交付的韌體、文件及測試記錄。"
+  ],
+  "Can we commission only the firmware?": [
+    "可以只委托固件开发吗？",
+    "可以只委託韌體開發嗎？"
+  ],
+  "Yes. Firmware can be a separate project on your existing hardware. If the change also needs a controller, console or integration, we identify that work and agree its scope with you.": [
+    "可以基于现有硬件单独委托固件项目。如果改动还涉及控制器、后台或系统集成，我们会说明相关工作，并与您确认范围。",
+    "可以基於現有硬件單獨委託韌體項目。如果改動亦涉及控制器、後台或系統整合，我們會說明相關工作，並與您確認範圍。"
+  ],
+  "Embedded firmware development for existing hardware.": [
+    "为现有硬件开发嵌入式固件。",
+    "為現有硬件開發嵌入式韌體。"
+  ],
+  "Develop or update the code that runs your device. We help define the change, assess the existing hardware and agree how to test the result.": [
+    "开发或修改运行设备的固件。我们协助明确所需改动、评估现有硬件，并约定验证方法。",
+    "開發或修改運行設備的韌體。我們協助釐清所需改動、評估現有硬件，並議定驗證方法。"
+  ],
+  "Prepare your firmware brief": [
+    "准备固件需求说明",
+    "準備韌體需求說明"
+  ],
+  "Tell us the device model and the function you need. Other project details can follow after the initial discussion.": [
+    "先说明设备型号和所需功能，其他项目细节可在首次沟通后补充。",
+    "先說明設備型號及所需功能，其他項目資料可於首次溝通後補充。"
+  ],
+  "Typical change": [
+    "常见改动",
+    "常見改動"
+  ],
+  "Change how a controller records readings, responds to an input or handles a lost connection.": [
+    "调整控制器记录读数、响应输入或处理连接中断的方式。",
+    "調整控制器記錄讀數、回應輸入或處理連線中斷的方式。"
+  ],
+  "Feasibility": [
+    "可行性",
+    "可行性"
+  ],
+  "Check whether the change can be built, installed and tested on your board with the materials available.": [
+    "根据现有资料，确认改动能否在您的板卡上完成构建、安装和测试。",
+    "根據現有資料，確認改動能否在您的板卡上完成建置、安裝及測試。"
+  ],
+  "Agree the firmware build, update instructions, test records and support included in the project.": [
+    "约定项目包含的固件版本、升级说明、测试记录和支持范围。",
+    "議定項目包含的韌體版本、更新說明、測試記錄及支援範圍。"
+  ],
+  "What to send for a firmware assessment": [
+    "评估固件项目需要哪些信息",
+    "評估韌體項目需要哪些資料"
+  ],
+  "Start with the model and the change you need. Use this checklist to add the details you already know.": [
+    "从型号和所需改动开始，再按这份清单补充已知信息即可。",
+    "從型號及所需改動開始，再按這份清單補充已知資料即可。"
+  ],
+  "Turn a change request into an acceptance test": [
+    "把变更需求写成可执行的验收测试",
+    "把變更需求寫成可執行的驗收測試"
+  ],
+  "For example, a device may need to retain readings during a network outage and upload them after reconnecting. The test should define which records must arrive and how the result will be checked.": [
+    "例如，设备需要在断网期间保留读数，恢复连接后再上传。测试应明确哪些记录需要到达，以及如何核对结果。",
+    "例如，設備需要在斷網期間保留讀數，恢復連線後再上載。測試應說明哪些記錄需要送達，以及如何核對結果。"
+  ],
+  "Illustrative test plan. This is a proposed method, with no claimed result for your device.": [
+    "以下为测试方案示例，尚未在您的设备上验证。",
+    "以下為測試方案示例，尚未在您的設備上驗證。"
+  ],
+  "See the equipment outage test and blank worksheet": [
+    "查看设备断网测试及空白记录表",
+    "查看設備斷網測試及空白記錄表"
+  ],
+  "Each of the ten readings reaches the server once, with its original ID and timestamp. Record the actual outcome and any exceptions against this expectation.": [
+    "十条读数均传至服务器，每条只出现一次，并保留原始编号和时间戳。按此预期记录实际结果及例外情况。",
+    "十筆讀數均送達伺服器，每筆只出現一次，並保留原始編號和時間戳記。按此預期記錄實際結果及例外情況。"
+  ],
+  "Review the example test steps": [
+    "查看示例测试步骤",
+    "查看示例測試步驟"
+  ],
+  "This example covers network recovery. Power loss, storage limits and other operating conditions need separate tests where relevant.": [
+    "此示例覆盖断网恢复。掉电、存储容量限制及其他运行条件，应按项目需要另行测试。",
+    "此示例涵蓋斷網復原。斷電、儲存容量限制及其他運作條件，應按項目需要另行測試。"
+  ],
+  "Discuss your firmware requirements": [
+    "讨论您的固件需求",
+    "討論您的韌體需求"
+  ],
+  "Before commissioning firmware development": [
+    "委托固件开发前需要确认什么",
+    "委託韌體開發前需要確認甚麼"
   ]
 }

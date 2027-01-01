@@ -11,7 +11,7 @@ export default function Home() {
       <HomeCarousel />
       <section className="section">
         <div className="container">
-          <h2>{t("Three ways to work with us")}</h2>
+          <h2>{t("What are you working on?")}</h2>
           <div className="ways">
             {ways.map((way) => (
               <article key={way.title}>
@@ -58,7 +58,7 @@ export default function Home() {
               ["/services#alarm-review", "Review an alarm summary"],
               ["/solutions/connected-equipment", "Connect existing equipment"],
               ["/services#hardware-engineering", "Customise a controller"],
-              ["/services#firmware", "Develop or update firmware"],
+              ["/services/firmware-development", "Develop or update firmware"],
               ["/technology", "Explore our engineering approach"],
             ].map(([href, label]) => <a key={href} className="text-link" href={localHref(href)}>{t(label)}<Arrow /></a>)}
           </nav>

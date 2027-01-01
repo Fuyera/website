@@ -9,6 +9,8 @@ import { Privacy, Terms, NotFound } from "./pages/Legal";
 import { Ambulance, IntelligentOperator, Canvas } from "./pages/Solutions";
 import { SolutionOverview, VehicleDisinfection } from "./pages/SolutionOverview";
 import ConnectedEquipment from "./pages/ConnectedEquipment";
+import { FleetMonitoring } from "./pages/FleetMonitoring";
+import { FirmwareDevelopment } from "./pages/FirmwareDevelopment";
 import type { PagePath } from "./content";
 import { LanguageContext, translate } from "./i18n";
 import type { Locale } from "./i18n";
@@ -17,6 +19,7 @@ const routes = {
   "/": Home,
   "/solutions": SolutionOverview,
   "/solutions/connected-equipment": ConnectedEquipment,
+  "/solutions/fleet-monitoring": FleetMonitoring,
   "/solutions/vehicle-disinfection": VehicleDisinfection,
   "/products": Products,
   "/products/anchor": Anchor,
@@ -24,6 +27,7 @@ const routes = {
   "/products/intelligent-operator": IntelligentOperator,
   "/products/laofu-canvas": Canvas,
   "/services": Services,
+  "/services/firmware-development": FirmwareDevelopment,
   "/technology": Technology,
   "/company": Company,
   "/contact": Contact,

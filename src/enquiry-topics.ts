@@ -10,6 +10,12 @@ const productionQuestions = [
 ];
 export const enquiryTopics = [
   { id: "", outline: generalOutline },
+  { id: "fleet-monitoring", name: "Fleet monitoring", outline: [
+    "How many vehicles are in the fleet, and where do they operate?",
+    "Which trackers or data feeds do you use, if any?",
+    "Which trip, location or temperature alert should the pilot cover?",
+    "What would a successful trial show? Please leave out driver details and live vehicle locations.",
+  ] },
   { id: "connected-equipment", outline: [
     "What equipment do you have, and what would you like to monitor or control?",
     "Which controller and interfaces does it use? Tell us what needs to stay in place.",

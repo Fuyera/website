@@ -1,6 +1,6 @@
 export const ways = [
-  { title: "Adapt an existing solution", body: "Tell us about your equipment, users and preferred language. We’ll review what needs to change for your site.", link: "Explore solutions", href: "/solutions" },
-  { title: "Build a custom system", body: "Start with one device or workflow. Define a useful first version and how to test it before extending the system.", link: "See development services", href: "/services" },
+  { title: "Explore fleet monitoring", body: "Follow 36 simulated vehicles in Singapore, replay trips and check cargo temperature alerts. The demo and source code are public.", link: "Try the fleet monitoring demo", href: "/solutions/fleet-monitoring" },
+  { title: "Keep your existing hardware", body: "Need a controller to record readings during a network outage? See how to specify a firmware change and test the result.", link: "Explore firmware development", href: "/services/firmware-development" },
   { title: "Browse hardware", body: "Browse modules, boards and industrial computers. The hardware store is in preview and is not taking orders yet.", link: "Preview the catalogue", href: "store" },
 ] as const;
 

@@ -75,7 +75,8 @@ for (const language of languages) {
     await current(page, "");
     const direct = await page.context().newPage();
     const topics = await page.locator(picker + " option").evaluateAll(nodes => nodes.map(node => node.value));
-    assert.equal(topics.length, 11);
+    assert.equal(topics.length, 12);
+    assert.ok(topics.includes("fleet-monitoring"));
     assert.ok(topics.includes("firmware"));
     const bodies = new Set();
     const panel = page.locator(".email-panel");
@@ -158,6 +159,7 @@ for (const mode of ["delayed", "blocked", "dictionary", "disabled"]) {
         for (const [id, expectedSubject] of [
           ["ambulance-ai", /Ambulance AI System|救护车|救護車/],
           ["vehicle-disinfection", /disinfection|消毒/i],
+          ["fleet-monitoring", /fleet|车队|車隊/i],
           ["firmware", /firmware|固件|韌體/i],
         ]) {
           await page.goto(base + prefix + "/contact?topic=" + id, { waitUntil: mode === "delayed" ? "commit" : "load" });
@@ -509,6 +511,29 @@ test("static product examples remain readable and interactive ones preserve the 
         await demo.locator(".field-confirmed").waitFor();
         assert.equal(await demo.locator("blockquote").innerText(), original);
       }
+    }
+  }
+});
+
+test("search landing pages lead to a matching project draft even without scripts", async t => {
+  const page = await mobile(t, { width: 390, disabled: true });
+  for (const lang of languages) {
+    for (const [path, topic, subject] of [
+      ["/services/firmware-development", "firmware", /firmware|固件|韌體/i],
+      ["/solutions/fleet-monitoring", "fleet-monitoring", /fleet|车队|車隊/i],
+    ]) {
+      await page.goto(base + (lang || "/"));
+      await page.locator(`main a[href="${lang}${path}"]`).first().tap();
+      await page.waitForURL(base + lang + path);
+      assert.equal(await page.locator("h1").count(), 1);
+      assert.equal(await page.locator("iframe").count(), 0);
+      const target = lang + "/contact?topic=" + topic;
+      await page.locator(`main a[href="${target}"]`).first().tap();
+      await page.waitForURL(base + target);
+      const draft = await readDraft(page.locator(".email-panel"));
+      assert.match(draft.subject, subject);
+      assert.match(draft.text, /hello@fuyera\.com/);
+      if (topic === "fleet-monitoring") assert.match(draft.body, /vehicles|车辆|車輛/);
     }
   }
 });

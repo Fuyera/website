@@ -1,5 +1,17 @@
+// These pages use the 1600 × 900 project header from the Fuyera Brand Kit.
+export const projectHeaders = ["fleet", "firmware"];
 // Shared by the PNG generator and HTML image descriptions.
 export const cards = {
+  fleet: {
+    en: ["Open-source fleet\nmonitoring", "LIVE DEMO · SIMULATED DATA"],
+    "zh-hans": ["开源车队监控\n与行程回放", "在线演示 · 模拟数据"],
+    "zh-hant": ["開源車隊監控\n與行程重溫", "網上示範 · 模擬數據"],
+  },
+  firmware: {
+    en: ["Embedded firmware\nfor existing hardware", "PROJECT CHECKLIST"],
+    "zh-hans": ["保留现有硬件\n开发嵌入式固件", "项目评估清单"],
+    "zh-hant": ["沿用現有硬件\n開發嵌入式韌體", "項目評估清單"],
+  },
   home: {
     en: ["Controllers, cloud software\nand AI for equipment.", "Custom engineering for equipment manufacturers and system integrators"],
     "zh-hans": ["控制器、云端软件\n与设备 AI", "为设备制造商和系统集成商提供定制开发服务"],

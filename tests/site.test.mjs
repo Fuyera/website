@@ -3,12 +3,13 @@ import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import { once } from "node:events";
 import sharp from "sharp";
-import { cards } from "../scripts/social-copy.mjs";
+import { cards, projectHeaders } from "../scripts/social-copy.mjs";
 import { validateProductionConfig, validateProductionArtifacts } from "../scripts/production-checks.mjs";
 const paths = [
   "/",
   "/solutions",
   "/solutions/connected-equipment",
+  "/solutions/fleet-monitoring",
   "/solutions/vehicle-disinfection",
   "/products",
   "/products/anchor",
@@ -16,6 +17,7 @@ const paths = [
   "/products/intelligent-operator",
   "/products/laofu-canvas",
   "/services",
+  "/services/firmware-development",
   "/technology",
   "/company",
   "/contact",
@@ -113,17 +115,30 @@ test("structured data matches the organisation, language and visible solution tr
         assert.ok(decodeText(section).includes(item.description), item.url);
       }
     }
-    if (path === "/solutions/connected-equipment") {
+    if (path === "/solutions/connected-equipment" || path === "/services/firmware-development") {
       assert.equal(page.mainEntity["@type"], "Service");
       assert.equal(page.mainEntity.url, page.url);
       assert.equal(page.mainEntity.provider["@id"], org["@id"]);
       assert.equal(page.mainEntity.description, page.description);
     }
-    if (path.startsWith("/solutions/")) {
+    if (path === "/solutions/fleet-monitoring") {
+      assert.equal(page.mainEntity["@type"], "SoftwareSourceCode");
+      assert.equal(page.mainEntity.name, "Fleet Platform");
+      for (const url of [page.mainEntity.codeRepository, page.mainEntity.url]) {
+        assert.ok(html.includes(`href="${url}"`));
+      }
+      assert.ok(html.includes("Apache 2.0"));
+      const poster = "/media/fleet-platform-poster.webp";
+      assert.ok(html.includes(`rel="preload" as="image" href="${poster}"`));
+      assert.equal((await fetch(base + poster)).status, 200);
+      assert.doesNotMatch(html, /<iframe\b/);
+    }
+    if (path.startsWith("/solutions/") || path.startsWith("/services/")) {
       assert.equal(breadcrumb["@type"], "BreadcrumbList");
       assert.equal(page.breadcrumb["@id"], breadcrumb["@id"]);
       const items = breadcrumb.itemListElement;
-      assert.deepEqual(items.map(i => i.item), [`https://fuyera.com${prefix}/solutions`, page.url]);
+      const parent = path.startsWith("/services/") ? "/services" : "/solutions";
+      assert.deepEqual(items.map(i => i.item), [`https://fuyera.com${prefix}${parent}`, page.url]);
       const visible = html.match(/class="equipment-breadcrumb"[^>]*>(.*?)<\/nav>/s)[1];
       for (const item of items) assert.ok(visible.includes(item.name));
     } else assert.equal(breadcrumb, undefined);
@@ -139,6 +154,9 @@ test("share cards match page language and have the advertised dimensions", async
     assert.ok(html.includes(`name="twitter:image" content="${url}"`));
     const locale = prefix || "en";
     const key = new URL(url).pathname.split("/").pop().slice(0, -(`-${locale}.png`.length));
+    const [width, height] = projectHeaders.includes(key) ? [1600, 900] : [1200, 630];
+    assert.ok(html.includes(`property="og:image:width" content="${width}"`));
+    assert.ok(html.includes(`property="og:image:height" content="${height}"`));
     const alt = cards[key][locale].join(" — ").replaceAll("\n", " ");
     for (const tag of ["og:image:alt", "twitter:image:alt"]) {
       assert.ok(decode(html).includes(`"${tag}" content="${alt}"`), path);
@@ -151,7 +169,7 @@ test("share cards match page language and have the advertised dimensions", async
   assert.equal(images.size, Object.keys(cards).length * 3);
   for (const path of images) {
     const { format, width, height } = await sharp("dist" + path).metadata();
-    assert.deepEqual([format, width, height], ["png", 1200, 630], path);
+    assert.deepEqual([format, width, height], /\/(fleet|firmware)-/.test(path) ? ["png", 1600, 900] : ["png", 1200, 630], path);
   }
 });
 test("every internal link, anchor and local asset resolves in the static output", async () => {
@@ -354,7 +372,7 @@ test("all project links have a selectable enquiry topic in each language", async
       }
     }
     assert.deepEqual(topics, incoming);
-    for (const id of ["workflow-engineering", "product-engineering", "ambulance-ai", "intelligent-operator", "ai-integration", "alarm-review", "firmware"]) {
+    for (const id of ["workflow-engineering", "product-engineering", "ambulance-ai", "intelligent-operator", "ai-integration", "alarm-review", "firmware", "fleet-monitoring"]) {
       assert.ok(topics.has(id), id);
     }
   }
@@ -465,7 +483,8 @@ test("both Chinese editions have translated static HTML, metadata and reciprocal
         assert.ok(html.includes(`hreflang="${lang}" href="https://fuyera.com${href}"`), route);
       }
       // All local navigation stays in the selected language except the explicit switcher.
-      const withoutSwitcher = html.replace(/<details class="language-switcher"[\s\S]*?<\/details>/g, "");
+      const withoutSwitcher = html.replace(/<details class="language-switcher"[\s\S]*?<\/details>/g, "")
+        .replace(/<link rel="preload" as="image" href="\/media\/[^"]+"[^>]*>/g, "");
       for (const [, href] of withoutSwitcher.matchAll(/href="(\/[^"\s]*)"/g)) {
         if (/^\/(assets|images|fonts)\//.test(href) || href === "/favicon.svg") continue;
         assert.ok(href.startsWith(`/${prefix}`), `${route}: ${href}`);

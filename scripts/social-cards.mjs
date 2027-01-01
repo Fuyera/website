@@ -2,10 +2,28 @@
 // outside the production build. Pass a licensed Chinese font file via --cjk-font.
 // Example on macOS: node scripts/social-cards.mjs --cjk-font '/System/Library/Fonts/Hiragino Sans GB.ttc'
 import sharp from "sharp";
-import { cards } from "./social-copy.mjs";
+import { cards, projectHeaders } from "./social-copy.mjs";
 import { mkdir, readFile, copyFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
+// Project covers keep the original kit artwork, type and positions. Provide a
+// copy of 06-Digital/SVG/Project-Header-1600x900.svg outside this public repo.
+const headerArg = process.argv.indexOf("--project-header");
+if (headerArg !== -1) {
+  const master = await readFile(process.argv[headerArg + 1], "utf8");
+  const fields = ["PROJECT BRIEF", "Connected equipment", "and edge AI"];
+  if (!fields.every(field => master.includes(">" + field + "</text>"))) throw new Error("Unexpected project header");
+  for (const key of projectHeaders) {
+    for (const [language, [title, label]] of Object.entries(cards[key])) {
+      const values = [label, ...title.split("\n")];
+      if (values.length !== fields.length) throw new Error("Expected two title lines");
+      const svg = fields.reduce((source, field, i) => source.replace(">" + field + "</text>",
+        () => ">" + values[i].replaceAll("&", "&amp;").replaceAll("<", "&lt;") + "</text>"), master);
+      await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(`public/images/social/${key}-${language}.png`);
+    }
+  }
+  process.exit(0);
+}
 const fontArgument = process.argv.indexOf("--cjk-font");
 const cjkFont = fontArgument === -1 ? undefined : process.argv[fontArgument + 1];
 if (!cjkFont) throw new Error("Pass --cjk-font followed by a licensed Chinese font file.");
@@ -31,6 +49,7 @@ await sharp(logo).resize(512, 512).png().toFile("public/images/fuyera-logo.png")
 const brand = await sharp(await readFile("public/images/fuyera-reverse.svg"), { density: 144 }).resize({ height: 58 }).png().toBuffer();
 const website = await textLayer("fuyera.com", 25, "en", muted);
 for (const [name, translations] of Object.entries(cards)) {
+  if (projectHeaders.includes(name)) continue;
   for (const [locale, [headline, subhead]] of Object.entries(translations)) {
     const title = await textLayer(headline, locale === "en" ? 68 : 70, locale, paper, true);
     const subtitle = await textLayer(subhead, 27, locale, muted);
@@ -49,4 +68,4 @@ for (const [name, translations] of Object.entries(cards)) {
 }
 // Preserve the existing URL for previously shared links and external references.
 await copyFile(`${output}/home-en.png`, "public/images/social-card.png");
-console.log(`Generated ${Object.keys(cards).length * 3} social cards and a 512 px logo.`);
+console.log(`Generated ${(Object.keys(cards).length - projectHeaders.length) * 3} social cards and a 512 px logo. Project covers use --project-header.`);

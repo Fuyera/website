@@ -67,14 +67,20 @@ export const storeLines = [
 
 export const pages = {
   "/": {
-    title: "Custom IoT controllers, cloud software & AI — Fuyera",
-    description: "Fuyera designs custom controllers, firmware and monitoring software for equipment manufacturers and system integrators. Explore remote monitoring and AI alarm review.",
+    title: "Custom IoT controllers, firmware & remote monitoring | Fuyera",
+    description: "Fuyera develops controllers, embedded firmware and remote monitoring software for equipment makers. Explore integration options and try a fleet tracking demo.",
     socialImage: "home",
   },
   "/solutions": {
-    title: "Equipment monitoring & ambulance disinfection — Fuyera",
-    description: "Connect existing equipment, track ambulance disinfection cycles or explore two prototypes for reviewing mission and emergency call records.",
+    title: "Equipment monitoring, fleet tracking & ambulance systems | Fuyera",
+    description: "Compare equipment monitoring options, try an open-source fleet tracking demo and see how ambulance teams can review disinfection cycles.",
     socialImage: "solutions",
+  },
+  "/solutions/fleet-monitoring": {
+    title: "Open-source fleet monitoring software & live demo | Fuyera",
+    description: "Explore a live map of 36 simulated vehicles in Singapore. Replay trips, investigate cargo temperature alerts and review the Apache 2.0 source code.",
+    socialImage: "fleet",
+    breadcrumb: "Fleet monitoring",
   },
   "/solutions/connected-equipment": {
     title: "Equipment connectivity & remote monitoring — Fuyera",
@@ -117,6 +123,12 @@ export const pages = {
     title: "Custom controller, firmware & software engineering — Fuyera",
     description: "Explore firmware development for existing hardware, custom controllers and software integration. See what we need, what we deliver and how to test it.",
     socialImage: "services",
+  },
+  "/services/firmware-development": {
+    title: "Embedded firmware development for existing hardware | Fuyera",
+    description: "Need new firmware for an existing board? See what to share for a quote, how to scope a change without source code and how to test recovery after a network outage.",
+    socialImage: "firmware",
+    breadcrumb: "Firmware development",
   },
   "/technology": {
     title: "Connected equipment engineering & validation — Fuyera",

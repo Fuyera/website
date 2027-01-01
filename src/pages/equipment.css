@@ -38,7 +38,7 @@
 .equipment-answers { margin: 0; }
 .equipment-answers > div { padding: 0 0 26px; }
 .equipment-answers > div + div { padding-top: 26px; border-top: 1px solid #c3ccd5; }
-.equipment-answers dt { font: 600 21px/1.4 Manrope, sans-serif; letter-spacing: -.02em; margin-bottom: 12px; }
+.equipment-answers dt { font: 600 21px/1.4 Arial, sans-serif; letter-spacing: -.02em; margin-bottom: 12px; }
 .equipment-answers dd { color: var(--muted); margin: 0; }
 .equipment-current { margin: 28px 0; padding: 20px 24px; background: #e9edf0; border-radius: 12px; }
 .equipment-current strong { display: block; margin-bottom: 8px; }
@@ -56,7 +56,7 @@
 .demo-video { margin: 0; }
 .demo-video iframe, .demo-video img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #0d1117; }
 .demo-video-load { position: relative; display: block; }
-.demo-video-load span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 22px; border-radius: 8px; background: #0d1117; color: #fff; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.demo-video-load span { position: absolute; left: 50%; top: 65%; transform: translate(-50%, -50%); padding: 10px 16px; border-radius: 8px; background: #0d1117; color: #fff; font-size: 16px; font-weight: 600; white-space: nowrap; }
 .demo-video-load:hover span, .demo-video-load:focus-visible span { text-decoration: underline; }
 .demo-video figcaption { margin-top: 15px; color: var(--muted); font-size: 14px; }
 #connected-equipment, #vehicle-disinfection, #emergency-records, #scope, #acceptance { scroll-margin-top: 24px; }

@@ -67,6 +67,9 @@ export function Services() {
                 {s.id === "hardware-engineering" && (
                   <a className="text-link" href="#firmware">{t("Firmware development")}<Arrow /></a>
                 )}
+                {s.id === "firmware" && (
+                  <LinkButton href="/services/firmware-development" secondary>{t("See the firmware checklist and test plan")}</LinkButton>
+                )}
               </div>
               <div className="service-details-body">
                 <dl className="service-spec">

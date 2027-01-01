@@ -94,7 +94,10 @@ export default function ConnectedEquipment() {
               <p>{t("Your project agreement sets out design ownership, access to source code, third-party costs and maintenance responsibilities. We discuss certification, moulds or other production tooling, and production quantities separately.")}</p>
             </details>
           </div>
-          <LinkButton href="/services#hardware-engineering" secondary>{t("See hardware and firmware development")}</LinkButton>
+          <div className="resource-links">
+            <LinkButton href="/services/firmware-development" secondary>{t("See the firmware checklist and test plan")}</LinkButton>
+            <LinkButton href="/services#hardware-engineering" secondary>{t("Hardware customisation")}</LinkButton>
+          </div>
         </div>
       </section>
       <section className="section" id="acceptance">

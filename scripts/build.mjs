@@ -1,6 +1,6 @@
 import { build } from "vite";
 import sharp from "sharp";
-import { readFile, writeFile, mkdir, rm, access, readdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, readdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { resolve, dirname } from "node:path";
 import { origin, validateProductionConfig, validateProductionArtifacts } from "./production-checks.mjs";
@@ -89,11 +89,21 @@ try {
           ? { mainEntity: { "@id": organization["@id"] } } : {}),
         inLanguage: locale, isPartOf: { "@id": `${origin}/#website` }, about: { "@id": organization["@id"] },
         ...(sourcePage.breadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
-        ...(basePath === "/solutions/connected-equipment" ? {
+        ...(basePath === "/solutions/connected-equipment" || basePath === "/services/firmware-development" ? {
           mainEntity: {
-            "@type": "Service", "@id": `${origin}${basePath}#service`, url,
+            "@type": "Service", "@id": basePath === "/services/firmware-development" ? `${origin}/services#firmware` : `${origin}${basePath}#service`, url,
             name: translate(sourcePage.breadcrumb, locale), description: page.description,
             provider: { "@id": organization["@id"] },
+          },
+        } : {}),
+        ...(basePath === "/solutions/fleet-monitoring" ? {
+          mainEntity: {
+            "@type": "SoftwareSourceCode", "@id": `${origin}${basePath}#source`,
+            name: "Fleet Platform", description: page.description,
+            codeRepository: "https://github.com/Fuyera/fleet-platform",
+            license: "https://www.apache.org/licenses/LICENSE-2.0",
+            url: "https://fleet.fuyera.com/", image: `${origin}/media/fleet-platform-poster.webp`,
+            mainEntityOfPage: { "@id": `${url}#webpage` },
           },
         } : {}),
         ...(softwareApplications[basePath] ? {
@@ -121,7 +131,9 @@ try {
       },
       ...(sourcePage.breadcrumb ? [{
         "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: [
-          { "@type": "ListItem", position: 1, name: translate("Solutions", locale), item: origin + localizedHref("/solutions", locale) },
+          { "@type": "ListItem", position: 1,
+            name: translate(basePath.startsWith("/services/") ? "Custom engineering" : "Solutions", locale),
+            item: origin + localizedHref(basePath.slice(0, basePath.lastIndexOf("/")), locale) },
           { "@type": "ListItem", position: 2, name: translate(sourcePage.breadcrumb, locale), item: url },
         ],
       }] : []),
@@ -138,7 +150,7 @@ try {
     const socialImage = `/images/social/${sourcePage.socialImage}-${locale.toLowerCase()}.png`;
     const imageDescription = cards[sourcePage.socialImage][locale.toLowerCase()].join(" — ").replaceAll("\n", " ");
     // Social images are authored and checked in. CI does not need Chinese fonts.
-    await access(`dist${socialImage}`);
+    const { width, height } = await sharp(`dist${socialImage}`).metadata();
     const head = [
       ...(basePath === "/" ? [`<style>${slidePreviews.join("")}</style>`] : []),
       `<meta name="description" content="${escape(page.description)}">`,
@@ -153,8 +165,8 @@ try {
       `<meta property="og:description" content="${escape(page.description)}">`,
       `<meta property="og:url" content="${url}">`,
       `<meta property="og:image" content="${origin}${socialImage}">`,
-      `<meta property="og:image:width" content="1200">`,
-      `<meta property="og:image:height" content="630">`,
+      `<meta property="og:image:width" content="${width}">`,
+      `<meta property="og:image:height" content="${height}">`,
       `<meta property="og:image:type" content="image/png">`,
       `<meta property="og:image:alt" content="${escape(imageDescription)}">`,
       `<meta name="twitter:card" content="summary_large_image">`,
